@@ -3,8 +3,14 @@
     "title": "WP Sitemap Control",
     "tagline": "WP Sitemap Control allow choosing which public post types or taxonomies should be able in the /wp-sitemap.xml",
     "description": "More control over post types on WordPress sitemap.xml.",
-    "version": "1.2.1",
-    "homepage": "https://github.com/iworks/wp-sitemap-control",
+    "version": "1.2.2",
+    "homepage": "http://iworks.pl/iw_plugin/wp-sitemap-control/",
+    "repository": {
+        "type": "git",
+        "url": "git@github.com:iworks/wp-sitemap-control.git",
+        "website": "https://github.com/iworks/wp-sitemap-control"
+    },
+    "author": "iworks",
     "tags": [
         "post type",
         "post types",
@@ -12,7 +18,7 @@
         "sitemap.xml",
         "taxonomies"
     ],
-    "author": [
+    "contributors": [
         {
             "name": "Marcin Pietrzak",
             "email": "marcin@iworks.pl",
@@ -28,7 +34,7 @@
         "PHP": "8.0"
     },
     "tested": {
-        "WordPress": "6.8"
+        "WordPress": "7.1"
     },
     "devDependencies": {
         "grunt": "^1",
@@ -50,12 +56,6 @@
         "grunt-potomo": "^3",
         "grunt-replace": "^1",
         "grunt-wp-i18n": "^1"
-    },
-    "keywords": [],
-    "repository": {
-        "type": "git",
-        "url": "git@github.com:iworks/wp-sitemap-control.git",
-        "website": "https://github.com/iworks/wp-sitemap-control"
     },
     "license": "GPL-3.0"
 }
