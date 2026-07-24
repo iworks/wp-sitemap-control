@@ -97,8 +97,9 @@ A sitemap is a file where you provide information about the pages, videos, and o
 
 Project maintained on github at [iworks/wp-sitemap-control](https://github.com/iworks/wp-sitemap-control).
 
-= 1.2.2 - 2026-06-17 =
-* **Dependencies**: Updated the [iWorks Options](https://github.com/iworks/wordpress-options-class) module to version 3.1.0 and the [iWorks Rate](https://github.com/iworks/iworks-rate) module to version 2.3.2.
+= 1.2.2 - 2026-07-24 =
+* **Dependencies**: Updated the [iWorks Options](https://github.com/iworks/wordpress-options-class) module to version 3.1.1 and the [iWorks Rate](https://github.com/iworks/iworks-rate) module to version 2.3.2.
+* **Improvements**: Improved build process for better performance and efficiency.
 
 = 1.2.1 (2025-10-16) =
 * Resolved an issue in which the option object was initialized prematurely. [#4](https://github.com/iworks/wp-sitemap-control/issues/4) & [#5](https://github.com/iworks/wp-sitemap-control/issues/5). Props for [Katarzyna Janoska](https://github.com/anoriell).
