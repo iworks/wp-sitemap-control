@@ -1,0 +1,357 @@
+/**
+ * Bun build pipeline — replaces Gruntfile.js
+ *
+ * Tasks:
+ *   bun run js           concat + minify admin script
+ *   bun run i18n         update .pot / .po / .mo
+ *   bun run build        wp.org release zip
+ *   bun run build:github GitHub release zip
+ *
+ * Pure Bun/Node: node:fs, node:path, tinyglobby, archiver.
+ */
+
+import { createWriteStream } from "node:fs";
+import {
+	existsSync,
+	mkdirSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	statSync,
+	writeFileSync,
+} from "node:fs";
+import path from "node:path";
+import { execSync } from "node:child_process";
+import { glob, globSync } from "tinyglobby";
+
+const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+
+const SLUG = pkg.name; // wp-sitemap-control
+const VERSION = pkg.version;
+const TITLE = pkg.title;
+const YEAR = new Date().getFullYear();
+const NOW = new Date().toISOString();
+const TIMESTAMP = Date.now();
+
+/** Chalk-free colored logging. */
+const log = (task: string, msg = "") =>
+	console.log(`\x1b[36m${task}\x1b[0m${msg ? `: ${msg}` : ""}`);
+
+// ---------------------------------------------------------------------------
+// Task: clean (build artifacts)
+// ---------------------------------------------------------------------------
+
+function cleanTemp(): void {
+	for (const f of globSync(["**/*.tmp", "**/.DS_Store"], { dot: true })) {
+		rmSync(f, { force: true });
+	}
+	log("clean", "temp files");
+}
+
+function cleanTarget(target: "wporg" | "github"): void {
+	rmSync(path.join("release", target, VERSION), { recursive: true, force: true });
+	rmSync(path.join("release", target, `${SLUG}.zip`), { force: true });
+	log("clean", target);
+}
+
+// ---------------------------------------------------------------------------
+// Task: js — concat + minify admin script (grunt concat + uglify)
+// ---------------------------------------------------------------------------
+
+const BANNER =
+	`/*! ${TITLE} - ${VERSION}\n` +
+	` * ${pkg.homepage}\n` +
+	` * Copyright (c) ${YEAR}\n` +
+	` * Licensed ${pkg.license} */\n`;
+
+async function buildJs(): Promise<void> {
+	const src = path.join("assets", "scripts", "admin", "src", "options.js");
+	const dist = path.join("assets", "scripts", "admin", `${SLUG}.js`);
+
+	mkdirSync(path.dirname(dist), { recursive: true });
+
+	// concat
+	const sources = [src]; // extend list here when new sources are added
+	const concatenated = sources
+		.map((f) => readFileSync(f, "utf8").replace(/^\/\*[\s\S]*?\*\//, "")) // strip file banners
+		.join("\n");
+	writeFileSync(dist, `${BANNER}${concatenated}`);
+
+	// minify via Bun.build
+	const result = await Bun.build({
+		entrypoints: [dist],
+		minify: true,
+		naming: `[dir]/[name].min.[ext]`,
+	});
+	if (!result.success) {
+		throw new Error(`js: minify failed\n${result.logs.join("\n")}`);
+	}
+	log("js", `${dist} + .min.js`);
+}
+
+// ---------------------------------------------------------------------------
+// Task: i18n — pot/po/mo via wp-cli + gettext (grunt makepot + potomo)
+// ---------------------------------------------------------------------------
+
+function buildI18n(): void {
+	const pot = path.join("languages", `${SLUG}.pot`);
+	execSync(
+		`wp i18n make-pot . "${pot}" --domain=${SLUG} --exclude=release,node_modules,tests,assets` +
+			` --headers='{"language-team":"iWorks <support@iworks.pl>","report-msgid-bugs-to":"http://iworks.pl"}'`,
+		{ stdio: "inherit" },
+	);
+	// update po files from the fresh pot (grunt-wp-i18n updatePoFiles)
+	for (const po of globSync(["languages/*.po"])) {
+		execSync(`msgmerge --update --backup=none "${po}" "${pot}"`, { stdio: "inherit" });
+	}
+	// compile mo (grunt potomo)
+	for (const po of globSync(["languages/*.po"])) {
+		const mo = po.replace(/\.po$/, ".mo");
+		execSync(`msgfmt -o "${mo}" "${po}"`, { stdio: "inherit" });
+	}
+	log("i18n", "pot/po/mo updated");
+}
+
+// ---------------------------------------------------------------------------
+// Task: copy — stage the release tree per target
+// ---------------------------------------------------------------------------
+
+/** Excludes shared by every target. */
+const BASE_EXCLUDES = [
+	"**/.git/**",
+	"**/.github/**",
+	"**/.gitignore",
+	"**/.gitattributes",
+	"**/.gitmodules",
+	"**/.gitlab-ci.yml",
+	"**/.bitbucket-pipelines.yml",
+	"**/.editorconfig",
+	"**/.DS_Store",
+	"**/.sass-cache/**",
+	"**/*.map",
+	"**/*.tmp",
+	"**/css/less/**",
+	"**/css/sass/**",
+	"**/css/src/**",
+	"**/img/src/**",
+	"**/js/src/**",
+	"**/node_modules/**",
+	"**/postcss.config.js",
+	"**/webpack.config.js",
+	"**/tests/**",
+	"**/Gruntfile.js",
+	"**/build.ts",
+	"**/package.json",
+	"**/package-lock.json",
+	"**/bun.lock",
+	"contributing.md",
+	"LICENSE",
+	"README.md",
+	"assets/scripts/src/**",
+	"assets/scripts/admin/src/**",
+	"assets/scss/**",
+	"includes/pro/**",
+	"release/**",
+];
+
+const TARGET_EXCLUDES: Record<"wporg" | "github", string[]> = {
+	// wp.org: no GitHub updater, no po/mo sources, no dev styles
+	wporg: [
+		"...base",
+		"includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-github.php",
+		"languages/*.po",
+		"languages/*.mo",
+		"assets/styles/frontend/**",
+	],
+	// github: no wp.org readme
+	github: ["...base", "readme.txt"],
+};
+
+function resolveExcludes(target: "wporg" | "github"): string[] {
+	return TARGET_EXCLUDES[target].map((p) => (p === "...base" ? BASE_EXCLUDES : [p])).flat();
+}
+
+async function copyTarget(target: "wporg" | "github"): Promise<string> {
+	const dest = path.join("release", target, VERSION, SLUG);
+	const files = await glob(["**/*"], {
+		dot: true,
+		ignore: resolveExcludes(target).map((p) => p.replace(/\/$/, "/**")),
+		globstar: true,
+	});
+	mkdirSync(dest, { recursive: true });
+	for (const rel of files) {
+		const from = path.resolve(rel);
+		const to = path.join(dest, rel);
+		mkdirSync(path.dirname(to), { recursive: true });
+		if (statSync(from).isDirectory()) {
+			mkdirSync(to, { recursive: true });
+			continue;
+		}
+		writeFileSync(to, readFileSync(from));
+	}
+	log("copy", `${target}: ${files.filter((f) => !statSync(f).isDirectory()).length} files -> ${dest}`);
+	return dest;
+}
+
+// ---------------------------------------------------------------------------
+// Task: replace — placeholder substitution (grunt replace)
+// ---------------------------------------------------------------------------
+
+type Pattern = [RegExp, string];
+
+const PATTERNS: Pattern[] = [
+	[/AUTHOR_NAME/g, pkg.contributors[0].name],
+	[/AUTHOR_URI/g, pkg.contributors[0].uri],
+	[/AUTHOR_URL/g, pkg.contributors[0].uri],
+	[/BUILDTIMESTAMP/g, String(TIMESTAMP)],
+	[/BUILDTIME/g, NOW],
+	[/IWORKS_RATE_TEXTDOMAIN/g, SLUG],
+	[/IWORKS_OPTIONS_TEXTDOMAIN/g, SLUG],
+	[/PLUGIN_DESCRIPTION/g, pkg.description],
+	[/PLUGIN_GITHUB_WEBSITE/g, pkg.repository.website],
+	[/PLUGIN_NAME/g, SLUG],
+	[/PLUGIN_REQUIRES_PHP/g, pkg.requires.PHP],
+	[/PLUGIN_REQUIRES_WORDPRESS/g, pkg.requires.WordPress],
+	[/PLUGIN_TESTED_WORDPRESS/g, pkg.tested.WordPress],
+	[/PLUGIN_TAGLINE/g, pkg.tagline],
+	[/PLUGIN_TAGS/g, pkg.tags.join(", ")],
+	[/PLUGIN_TILL_YEAR/g, String(YEAR)],
+	[/PLUGIN_TITLE/g, TITLE],
+	[/PLUGIN_URI/g, pkg.homepage],
+	[/PLUGIN_URL/g, pkg.homepage],
+	[/PLUGIN_VERSION/g, VERSION],
+	[/^Version: .*$/gm, `Version: ${VERSION}`],
+];
+
+function replacePlaceholders(stageDir: string): void {
+	let n = 0;
+	for (const rel of globSync(["**/*.php", "**/*.txt", "**/*.css", "**/*.js"], { cwd: stageDir, dot: true })) {
+		const file = path.join(stageDir, rel);
+		let content = readFileSync(file, "utf8");
+		let changed = false;
+		for (const [re, value] of PATTERNS) {
+			const next = content.replace(re, value);
+			if (next !== content) {
+				content = next;
+				changed = true;
+			}
+		}
+		if (changed) {
+			writeFileSync(file, content);
+			n++;
+		}
+	}
+	log("replace", `${n} files`);
+}
+
+// ---------------------------------------------------------------------------
+// Task: indexGuard — index.php guards in every release directory
+// ---------------------------------------------------------------------------
+
+const GUARD = `<?php\n// Silence is golden.\n`;
+
+function listDirs(root: string): string[] {
+	const out: string[] = [root];
+	for (const entry of readdirSync(root)) {
+		const p = path.join(root, entry);
+		if (statSync(p).isDirectory()) out.push(...listDirs(p));
+	}
+	return out;
+}
+
+function indexGuard(stageDir: string): void {
+	let n = 0;
+	for (const dir of listDirs(stageDir)) {
+		const guard = path.join(dir, "index.php");
+		if (!existsSync(guard)) {
+			writeFileSync(guard, GUARD);
+			n++;
+		}
+	}
+	log("indexGuard", `${n} guards`);
+}
+
+// ---------------------------------------------------------------------------
+// Task: verify — no git artifacts in the staged tree
+// ---------------------------------------------------------------------------
+
+const GIT_ARTIFACTS = [
+	"**/.git/**",
+	"**/.gitignore",
+	"**/.gitattributes",
+	"**/.gitmodules",
+	"**/.github/**",
+	"**/.gitlab-ci.yml",
+	"**/*.orig",
+	"**/*.rej",
+];
+
+function verifyStage(stageDir: string): void {
+	const leaked = globSync(GIT_ARTIFACTS, { cwd: stageDir, dot: true });
+	if (leaked.length > 0) {
+		throw new Error(`git artifacts in release: ${leaked.join(", ")}`);
+	}
+	log("verify", "no git artifacts");
+}
+
+// ---------------------------------------------------------------------------
+// Task: compress — zip with archiver (grunt compress)
+// ---------------------------------------------------------------------------
+
+async function compress(target: "wporg" | "github"): Promise<void> {
+	const out = path.join("release", target, `${SLUG}.zip`);
+	const { ZipArchive } = await import("archiver");
+	const archive = new ZipArchive({ zlib: { level: 9 } });
+	await new Promise<void>((resolve, reject) => {
+		const output = createWriteStream(out);
+		output.on("close", resolve);
+		output.on("error", reject);
+		archive.on("warning", (err: Error) => {
+			if ((err as NodeJS.ErrnoException).code !== "ENOENT") reject(err);
+		});
+		archive.on("error", reject);
+		archive.pipe(output);
+		archive.glob(`${SLUG}/**`, {
+			cwd: path.join("release", target, VERSION),
+			ignore: ["**/.DS_Store"],
+		});
+		void archive.finalize();
+	});
+	log("compress", `${out} (${(statSync(out).size / 1024).toFixed(1)} KiB)`);
+}
+
+// ---------------------------------------------------------------------------
+// Runners
+// ---------------------------------------------------------------------------
+
+async function build(target: "wporg" | "github"): Promise<void> {
+	cleanTemp();
+	await buildJs();
+	buildI18n();
+	cleanTarget(target);
+	const stageDir = await copyTarget(target);
+	replacePlaceholders(stageDir);
+	indexGuard(stageDir);
+	verifyStage(stageDir);
+	await compress(target);
+}
+
+const task = process.argv[2] ?? "build";
+
+switch (task) {
+	case "js":
+		await buildJs();
+		break;
+	case "i18n":
+		buildI18n();
+		break;
+	case "build":
+		await build("wporg");
+		break;
+	case "build:github":
+		await build("github");
+		break;
+	default:
+		console.error(`Unknown task: ${task}. Use: js | i18n | build | build:github`);
+		process.exit(1);
+}

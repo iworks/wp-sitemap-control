@@ -3,8 +3,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plugins - Sitemap Control - Development (trunk)\n"
-"Report-Msgid-Bugs-To: http://iworks.pl\n"
-"POT-Creation-Date: 2026-07-24 05:03:32+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dev-wp-sitemap-"
+"control\n"
+"POT-Creation-Date: 2026-12-06T11:22:05+00:00\n"
 "PO-Revision-Date: 2025-07-05 15:42:13+0000\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
@@ -14,8 +15,34 @@ msgstr ""
 "&& (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
 "X-Generator: GlotPress/4.0.2\n"
 
+#. Plugin Name of the plugin
+#: wp-sitemap-control.php includes/iworks/class-wp-sitemap-control.php:395
+#: includes/iworks/class-wp-sitemap-control.php:546
+msgid "Sitemap Control"
+msgstr "Sitemap Control"
+
+#. Plugin URI of the plugin
+#: wp-sitemap-control.php
+msgid "PLUGIN_URI"
+msgstr ""
+
+#. Description of the plugin
+#: wp-sitemap-control.php
+msgid "PLUGIN_DESCRIPTION"
+msgstr ""
+
+#. Author of the plugin
+#: wp-sitemap-control.php
+msgid "AUTHOR_NAME"
+msgstr ""
+
+#. Author URI of the plugin
+#: wp-sitemap-control.php
+msgid "AUTHOR_URI"
+msgstr ""
+
 #: etc/options.php:10
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:168
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:184
 msgid "Sitemap"
 msgstr "Mapa witryny"
 
@@ -76,345 +103,257 @@ msgid "Give it a five stars on WordPress.org"
 msgstr "Daj wtyczce pięć gwiazdek na WordPress.org"
 
 #: etc/options.php:181
-msgid "Link to it so others can easily find it"
-msgstr "Odnośnik do wtyczki - żeby łatwo było znaleźć"
-
-#: etc/options.php:196
-msgid "WordPress Help Forum"
-msgstr "Forum Pomocy WordPressa"
-
-#: includes/iworks/class-wp-sitemap-control.php:292
-#: includes/iworks/rate/rate.php:159
-msgid "Settings"
-msgstr "Ustawienia"
-
-#: includes/iworks/class-wp-sitemap-control.php:296
-msgid "Donate"
-msgstr "Złóż datek"
-
-#. Plugin Name of the plugin/theme
-msgid "Sitemap Control"
-msgstr "Sitemap Control"
-
-#: includes/iworks/class-wp-sitemap-control.php:437
-msgid "Include in sitemap"
-msgstr "Uwzględnij w mapie witryny"
-
-#: includes/iworks/class-wp-sitemap-control.php:447
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:111
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:131
-msgid "Exclude from sitemap"
-msgstr "Wyklucz z mapy witryny"
-
-#: includes/iworks/class-wp-sitemap-control.php:552
-msgid "WP Sitemap"
-msgstr "Mapa witryny WP"
-
-#: includes/iworks/class-wp-sitemap-control.php:564
-msgid "URL"
-msgstr "Adres url"
-
-#: includes/iworks/options/includes/class-iworks-options-logger.php:99
-msgid ""
-"Option \"{option_name}\" has been updated. From \"{old_value}\" to "
-"\"{new_value}\"."
-msgstr ""
-
-#: includes/iworks/options/options.php:247
-msgid "No Page Title"
-msgstr "Brak tytułu strony"
-
-#: includes/iworks/options/options.php:419
-msgid "An error occurred while getting the configuration."
-msgstr "Wystąpił błąd przy pobieraniu konfiguracji."
-
-#: includes/iworks/options/options.php:998
-#: includes/iworks/options/options.php:2388
-msgid "Select Image"
-msgstr "Wybierz obrazek"
-
-#: includes/iworks/options/options.php:1003
-msgid "Delete image"
-msgstr "Usuń obrazek"
-
-#: includes/iworks/options/options.php:1111
-msgid "Save Changes"
-msgstr "Zapisz zmiany"
-
-#: includes/iworks/options/options.php:2261
-msgid "Country"
-msgstr "Kraj"
-
-#: includes/iworks/options/options.php:2262
-msgid "City"
-msgstr "Miejscowość"
-
-#: includes/iworks/options/options.php:2263
-msgid "Street"
-msgstr "Ulica"
-
-#: includes/iworks/options/options.php:2264
-msgid "ZIP code"
-msgstr "Kod pocztowy"
-
-#: includes/iworks/options/options.php:2448
-msgid "OFF"
-msgstr "Wyłącz"
-
-#: includes/iworks/options/options.php:2449
-msgid "ON"
-msgstr "Włącz"
-
-#: includes/iworks/options/options.php:2514
-msgid "Failed Security Check"
-msgstr "Nieudana kontrola bezpieczeństwa"
-
-#: includes/iworks/rate/rate.php:173
-#: includes/iworks/rate/templates/thanks.php:39
-msgid "Provide us a coffee"
-msgstr "Postaw nam kawę"
-
-#. translators: %s: plugin id
-#: includes/iworks/rate/rate.php:626
-msgid "There is no plugin with id: %s."
-msgstr "Brak wtyczki o identyfikatorze %s."
-
-#: includes/iworks/rate/rate.php:800
-msgid "OpenGraph"
-msgstr "OpenGraph"
-
-#: includes/iworks/rate/rate.php:816
-msgid "OG — Better Share on Social Media"
-msgstr "OG — Lepsze udostępnianie w mediach społecznościowych"
-
-#: includes/iworks/rate/rate.php:817
-msgid "https://wordpress.org/plugins/og/"
-msgstr "https://pl.wordpress.org/plugins/og/"
-
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:19
-#: includes/iworks/rate/templates/happy-anniversary/first-year.php:21
-msgid "🎉 Happy Anniversary! 🎉"
-msgstr "🎉 Wszystkiego najlepszego z okazji rocznicy! 🎉"
-
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:21
-msgid ""
-"Wow, it’s already been a whole year since you’ve been using our plugin—thank "
-"you so much for being part of our journey! We truly appreciate your support "
-"and hope the plugin has made your work easier and more enjoyable."
-msgstr ""
-"Wow, minął już cały rok odkąd używasz naszej wtyczki — bardzo dziękujemy za "
-"bycie częścią naszej wspólnej przygody! Naprawdę doceniam Twoje wsparcie i "
-"mam nadzieję, że wtyczka ułatwiła Ci pracę i uczyniła ją przyjemniejszą."
-
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:22
-#: includes/iworks/rate/templates/happy-anniversary/first-year.php:24
-msgid ""
-"If you’ve found our plugin helpful and would like to support its continued "
-"development, we’d be incredibly grateful if you’d consider buying us a "
-"coffee. Every little bit helps us keep improving and adding new features for "
-"awesome users like you!"
-msgstr ""
-"Jeśli nasza wtyczka okazała się pomocna i chcesz wesprzeć jej dalszy rozwój, "
-"byłbym niezmiernie wdzięczny, gdybyś rozważyła lub rozważył postawienie mi "
-"kawy. Każda odrobina pomaga nam w ciągłym doskonaleniu i dodawaniu nowych "
-"funkcji dla wspaniałych użytkowników, takich jak Ty!"
-
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:23
-#: includes/iworks/rate/templates/happy-anniversary/first-year.php:25
-msgid "☕ Buy Me a Coffee"
-msgstr "☕ Kup mi kawę"
-
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:24
-#: includes/iworks/rate/templates/happy-anniversary/first-year.php:26
-msgid "Thank you for your support and for making this community amazing!"
-msgstr ""
-"Dziękuję za Twoje wsparcie i za to, że tworzysz niesamowitą społeczność!"
-
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:28
-#: includes/iworks/rate/templates/happy-anniversary/first-year.php:30
-msgid "With gratitude"
-msgstr "Z wdzięcznością"
-
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:32
-#: includes/iworks/rate/templates/happy-anniversary/first-year.php:34
-msgid "Marcin Pietrzak"
-msgstr "Marcin Pietrzak"
-
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:34
-#: includes/iworks/rate/templates/happy-anniversary/first-year.php:36
-msgid "Plugin Author"
-msgstr "Autor wtyczki"
-
-#: includes/iworks/rate/templates/happy-anniversary/first-year.php:23
-msgid ""
-"Wow, it’s already been a whole year since you started using our plugin—thank "
-"you so much for being part of our journey! We hope it’s made your work "
-"easier and more enjoyable."
-msgstr ""
-"Wow, minął już cały rok odkąd używasz naszej wtyczki — bardzo dziękujemy za "
-"bycie częścią naszej wspólnej przygody! Mam nadzieję, że wtyczka ułatwiła "
-"Twoją pracę i uczyniła ją przyjemniejszą."
-
-#: includes/iworks/rate/templates/plugins/og.php:4
-msgid "Would you like to boost your website sharing abilities?"
-msgstr "Czy chcesz zwiększyć możliwości dzielenia się witryną?"
-
-#. translators: %s is a plugin name with url
-#: includes/iworks/rate/templates/plugins/og.php:9
-msgid "Don't wait, install plugin %s!"
-msgstr "Nie czekaj, zainstaluj wtyczkę %s!"
-
-#. translators: %s is a plugin wp home name, %s plugin name
-#: includes/iworks/rate/templates/plugins/og.php:20
-msgid "Install"
-msgstr "Instaluj"
-
-#. translators: %s is a plugin name wrapped by strong html tag
-#: includes/iworks/rate/templates/thanks.php:23
-msgid "Thank you for using our plugin %s!"
-msgstr "Dziękujemy za używanie naszej wtyczki %s!"
-
-#. translators: %1$s: open anchor tag, %2$s: close anchor tag
-#: includes/iworks/rate/templates/thanks.php:31
-msgid ""
-"Please let us know what you think about our plugin. It is important that we "
-"can develop this tool. Thank you for all the ratings, reviews and donates. "
-"If you have a technical problem, please before you add a review %1$scheck "
-"our FAQ%2$s or contact us if you did not find help there. We will try to "
-"help you!"
-msgstr ""
-"Powiedz nam co myślisz o naszej wtyczce. To jest bardzo ważne dla nas i "
-"pozwoli nam ją rozwijać. Dziękujemy serdecznie za wszystkie oceny, recenzje "
-"i dodatkowe wsparcie. Jeżeli masz problem techniczny, prosimy zanim dodasz "
-"recenzję %1$ssprawdź nasze FAQ%2$s lub skontaktuj się z nami, jeżeli nie "
-"znajdziesz tam pomocy. Postaramy się tobie pomóc!"
-
-#: includes/iworks/rate/templates/thanks.php:35
-#: includes/iworks/rate/templates/widgets/support.php:21
-msgid "Get help"
-msgstr "Uzyskaj pomoc"
-
-#: includes/iworks/rate/templates/thanks.php:37
-#: includes/iworks/rate/templates/widgets/support.php:31
-msgid "Add review"
-msgstr "Dodaj recenzję"
-
-#: includes/iworks/rate/templates/thanks.php:41
-msgid "I added review, do not show again"
-msgstr "Recenzja została dodana, nie pokazuj ponownie"
-
-#: includes/iworks/rate/templates/widgets/donate.php:2
-msgid ""
-"However, working on plugins and technical support requires many hours of "
-"work. If you want to appreciate it, you can provide me a coffee."
-msgstr ""
-"Praca nad wtyczkami oraz świadczenie pomocy technicznej wymaga ode mnie "
-"wielu godzin ciężkiej pracy. Jeżeli chcesz to docenić, możesz postawić mi "
-"kawę."
-
-#: includes/iworks/rate/templates/widgets/donate.php:3
-msgid ""
-"If every plugin user did it, I could devote myself fully to working on this "
-"plugin. Thanks everyone!"
-msgstr ""
-"Gdyby każdy użytkownik wtyczki to zrobił, to mógłbym poświęcić cały swój "
-"czas pracy nad wtyczką. Dziękuję każdemu!"
-
-#: includes/iworks/rate/templates/widgets/donate.php:4
-msgid "Provide me a coffee"
-msgstr "Postaw mi kawę"
-
-#: includes/iworks/rate/templates/widgets/support.php:4
-msgid ""
-"Do you have a technical problem? Please contact us. We will be happy to help "
-"you. Or maybe you have an idea for a new feature? Please let us know about "
-"it by filling the support form. We will try to add it!"
-msgstr ""
-"Masz problem techniczny? Prosimy o kontakt z nami. Z przyjemnością tobie "
-"pomożemy. A może masz pomysł na nową funkcjonalność? Poinformuj nas o tym, "
-"dodając wątek na forum technicznym. Weźmiemy to pod uwagę!"
-
-#. translators: %1$s: open anchor tag, %2$s: close anchor tag, %3$s: open
-#. anchor tag, %4$s: close anchor tag
-#: includes/iworks/rate/templates/widgets/support.php:11
-msgid ""
-"Please %1$scheck our FAQ%2$s before adding a thread with technical problem. "
-"If you do not find help there, %3$scheck support forum%4$s for similar "
-"problems."
-msgstr ""
-"Zobacz %1$snasze FAQ%2$s zanim dodasz wątek w dziale pomocy technicznej. "
-"Jeżeli nie znajdziesz tam pomocy, sprawdź również %3$sforum techniczne%4$s "
-"pod kątem podobnych problemów."
-
-#: includes/iworks/rate/templates/widgets/support.php:26
-msgid ""
-"Do you like our plugin? Could you rate him? Please let us know what you "
-"think about our plugin. It is important that we can develop this tool. Thank "
-"you for all the ratings, reviews and donates."
-msgstr ""
-"Jak podoba się nasza wtyczka? Masz możliwość ją ocenić? Daj nam znać, co o "
-"niej myślisz. To dla nas bardzo ważne, aby móc ją rozwijać. Dziękujemy za "
-"wszystkie oceny, recenzje oraz dodatkowe wsparcie."
-
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:114
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:139
-msgid "Check this to exclude this term from the sitemap."
-msgstr "Zaznacz to pole, aby wykluczyć termin z mapy witryny."
-
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:136
-msgid "Exclude this term from the sitemap"
-msgstr "Wyklucz termin z mapy witryny"
-
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:184
-msgid "Excluded from sitemap"
-msgstr "Wyklucz z mapy witryny"
-
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:185
-msgid "Included in sitemap"
-msgstr "Uwzględnij w mapie witryny"
-
-#. Plugin URI of the plugin/theme
-msgid "PLUGIN_URI"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid "PLUGIN_DESCRIPTION"
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "AUTHOR_NAME"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "AUTHOR_URI"
-msgstr ""
-
-#: etc/options.php:181
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/wp-sitemap-control/"
 msgstr "https://pl.wordpress.org/plugins/wp-sitemap-control/"
+
+#: etc/options.php:181
+msgid "Link to it so others can easily find it"
+msgstr "Odnośnik do wtyczki - żeby łatwo było znaleźć"
 
 #: etc/options.php:196
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/wp-sitemap-control/"
 msgstr "https://wordpress.org/support/plugin/wp-sitemap-control/"
 
-#: includes/iworks/class-wp-sitemap-control.php:129
+#: etc/options.php:196
+msgid "WordPress Help Forum"
+msgstr "Forum Pomocy WordPressa"
+
+#: includes/iworks/class-wp-sitemap-control.php:128
 msgctxt "sitemap tag title in html head"
 msgid "Sitemap"
 msgstr "Mapa witryny"
 
-#. translators: %s: plugin slug
-#: includes/iworks/rate/rate.php:649
-msgctxt "plugins home"
-msgid "https://wordpress.org/plugins/%s"
-msgstr "https://pl.wordpress.org/plugins/%s"
+#: includes/iworks/class-wp-sitemap-control.php:291
+msgid "Settings"
+msgstr "Ustawienia"
 
-#. translators: %s: plugin slug
-#: includes/iworks/rate/rate.php:656
-msgctxt "plugins support home"
-msgid "https://wordpress.org/support/plugin/%s"
-msgstr "https://wordpress.org/support/plugin/%s"
+#: includes/iworks/class-wp-sitemap-control.php:295
+msgid "Donate"
+msgstr "Złóż datek"
+
+#: includes/iworks/class-wp-sitemap-control.php:436
+msgid "Include in sitemap"
+msgstr "Uwzględnij w mapie witryny"
+
+#: includes/iworks/class-wp-sitemap-control.php:446
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:119
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:140
+msgid "Exclude from sitemap"
+msgstr "Wyklucz z mapy witryny"
+
+#: includes/iworks/class-wp-sitemap-control.php:560
+msgid "WP Sitemap"
+msgstr "Mapa witryny WP"
+
+#: includes/iworks/class-wp-sitemap-control.php:572
+msgid "URL"
+msgstr "Adres url"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:122
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:148
+msgid "Check this to exclude this term from the sitemap."
+msgstr "Zaznacz to pole, aby wykluczyć termin z mapy witryny."
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:145
+msgid "Exclude this term from the sitemap"
+msgstr "Wyklucz termin z mapy witryny"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:200
+msgid "Excluded from sitemap"
+msgstr "Wyklucz z mapy witryny"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:201
+msgid "Included in sitemap"
+msgstr "Uwzględnij w mapie witryny"
+
+#~ msgid "No Page Title"
+#~ msgstr "Brak tytułu strony"
+
+#~ msgid "An error occurred while getting the configuration."
+#~ msgstr "Wystąpił błąd przy pobieraniu konfiguracji."
+
+#~ msgid "Select Image"
+#~ msgstr "Wybierz obrazek"
+
+#~ msgid "Delete image"
+#~ msgstr "Usuń obrazek"
+
+#~ msgid "Save Changes"
+#~ msgstr "Zapisz zmiany"
+
+#~ msgid "Country"
+#~ msgstr "Kraj"
+
+#~ msgid "City"
+#~ msgstr "Miejscowość"
+
+#~ msgid "Street"
+#~ msgstr "Ulica"
+
+#~ msgid "ZIP code"
+#~ msgstr "Kod pocztowy"
+
+#~ msgid "OFF"
+#~ msgstr "Wyłącz"
+
+#~ msgid "ON"
+#~ msgstr "Włącz"
+
+#~ msgid "Failed Security Check"
+#~ msgstr "Nieudana kontrola bezpieczeństwa"
+
+#~ msgid "Provide us a coffee"
+#~ msgstr "Postaw nam kawę"
+
+#~ msgid "There is no plugin with id: %s."
+#~ msgstr "Brak wtyczki o identyfikatorze %s."
+
+#~ msgid "OpenGraph"
+#~ msgstr "OpenGraph"
+
+#~ msgid "OG — Better Share on Social Media"
+#~ msgstr "OG — Lepsze udostępnianie w mediach społecznościowych"
+
+#~ msgid "https://wordpress.org/plugins/og/"
+#~ msgstr "https://pl.wordpress.org/plugins/og/"
+
+#~ msgid "🎉 Happy Anniversary! 🎉"
+#~ msgstr "🎉 Wszystkiego najlepszego z okazji rocznicy! 🎉"
+
+#~ msgid ""
+#~ "Wow, it’s already been a whole year since you’ve been using our plugin—"
+#~ "thank you so much for being part of our journey! We truly appreciate your "
+#~ "support and hope the plugin has made your work easier and more enjoyable."
+#~ msgstr ""
+#~ "Wow, minął już cały rok odkąd używasz naszej wtyczki — bardzo dziękujemy "
+#~ "za bycie częścią naszej wspólnej przygody! Naprawdę doceniam Twoje "
+#~ "wsparcie i mam nadzieję, że wtyczka ułatwiła Ci pracę i uczyniła ją "
+#~ "przyjemniejszą."
+
+#~ msgid ""
+#~ "If you’ve found our plugin helpful and would like to support its "
+#~ "continued development, we’d be incredibly grateful if you’d consider "
+#~ "buying us a coffee. Every little bit helps us keep improving and adding "
+#~ "new features for awesome users like you!"
+#~ msgstr ""
+#~ "Jeśli nasza wtyczka okazała się pomocna i chcesz wesprzeć jej dalszy "
+#~ "rozwój, byłbym niezmiernie wdzięczny, gdybyś rozważyła lub rozważył "
+#~ "postawienie mi kawy. Każda odrobina pomaga nam w ciągłym doskonaleniu i "
+#~ "dodawaniu nowych funkcji dla wspaniałych użytkowników, takich jak Ty!"
+
+#~ msgid "☕ Buy Me a Coffee"
+#~ msgstr "☕ Kup mi kawę"
+
+#~ msgid "Thank you for your support and for making this community amazing!"
+#~ msgstr ""
+#~ "Dziękuję za Twoje wsparcie i za to, że tworzysz niesamowitą społeczność!"
+
+#~ msgid "With gratitude"
+#~ msgstr "Z wdzięcznością"
+
+#~ msgid "Marcin Pietrzak"
+#~ msgstr "Marcin Pietrzak"
+
+#~ msgid "Plugin Author"
+#~ msgstr "Autor wtyczki"
+
+#~ msgid ""
+#~ "Wow, it’s already been a whole year since you started using our plugin—"
+#~ "thank you so much for being part of our journey! We hope it’s made your "
+#~ "work easier and more enjoyable."
+#~ msgstr ""
+#~ "Wow, minął już cały rok odkąd używasz naszej wtyczki — bardzo dziękujemy "
+#~ "za bycie częścią naszej wspólnej przygody! Mam nadzieję, że wtyczka "
+#~ "ułatwiła Twoją pracę i uczyniła ją przyjemniejszą."
+
+#~ msgid "Would you like to boost your website sharing abilities?"
+#~ msgstr "Czy chcesz zwiększyć możliwości dzielenia się witryną?"
+
+#~ msgid "Don't wait, install plugin %s!"
+#~ msgstr "Nie czekaj, zainstaluj wtyczkę %s!"
+
+#~ msgid "Install"
+#~ msgstr "Instaluj"
+
+#~ msgid "Thank you for using our plugin %s!"
+#~ msgstr "Dziękujemy za używanie naszej wtyczki %s!"
+
+#~ msgid ""
+#~ "Please let us know what you think about our plugin. It is important that "
+#~ "we can develop this tool. Thank you for all the ratings, reviews and "
+#~ "donates. If you have a technical problem, please before you add a review "
+#~ "%1$scheck our FAQ%2$s or contact us if you did not find help there. We "
+#~ "will try to help you!"
+#~ msgstr ""
+#~ "Powiedz nam co myślisz o naszej wtyczce. To jest bardzo ważne dla nas i "
+#~ "pozwoli nam ją rozwijać. Dziękujemy serdecznie za wszystkie oceny, "
+#~ "recenzje i dodatkowe wsparcie. Jeżeli masz problem techniczny, prosimy "
+#~ "zanim dodasz recenzję %1$ssprawdź nasze FAQ%2$s lub skontaktuj się z "
+#~ "nami, jeżeli nie znajdziesz tam pomocy. Postaramy się tobie pomóc!"
+
+#~ msgid "Get help"
+#~ msgstr "Uzyskaj pomoc"
+
+#~ msgid "Add review"
+#~ msgstr "Dodaj recenzję"
+
+#~ msgid "I added review, do not show again"
+#~ msgstr "Recenzja została dodana, nie pokazuj ponownie"
+
+#~ msgid ""
+#~ "However, working on plugins and technical support requires many hours of "
+#~ "work. If you want to appreciate it, you can provide me a coffee."
+#~ msgstr ""
+#~ "Praca nad wtyczkami oraz świadczenie pomocy technicznej wymaga ode mnie "
+#~ "wielu godzin ciężkiej pracy. Jeżeli chcesz to docenić, możesz postawić mi "
+#~ "kawę."
+
+#~ msgid ""
+#~ "If every plugin user did it, I could devote myself fully to working on "
+#~ "this plugin. Thanks everyone!"
+#~ msgstr ""
+#~ "Gdyby każdy użytkownik wtyczki to zrobił, to mógłbym poświęcić cały swój "
+#~ "czas pracy nad wtyczką. Dziękuję każdemu!"
+
+#~ msgid "Provide me a coffee"
+#~ msgstr "Postaw mi kawę"
+
+#~ msgid ""
+#~ "Do you have a technical problem? Please contact us. We will be happy to "
+#~ "help you. Or maybe you have an idea for a new feature? Please let us know "
+#~ "about it by filling the support form. We will try to add it!"
+#~ msgstr ""
+#~ "Masz problem techniczny? Prosimy o kontakt z nami. Z przyjemnością tobie "
+#~ "pomożemy. A może masz pomysł na nową funkcjonalność? Poinformuj nas o "
+#~ "tym, dodając wątek na forum technicznym. Weźmiemy to pod uwagę!"
+
+#~ msgid ""
+#~ "Please %1$scheck our FAQ%2$s before adding a thread with technical "
+#~ "problem. If you do not find help there, %3$scheck support forum%4$s for "
+#~ "similar problems."
+#~ msgstr ""
+#~ "Zobacz %1$snasze FAQ%2$s zanim dodasz wątek w dziale pomocy technicznej. "
+#~ "Jeżeli nie znajdziesz tam pomocy, sprawdź również %3$sforum "
+#~ "techniczne%4$s pod kątem podobnych problemów."
+
+#~ msgid ""
+#~ "Do you like our plugin? Could you rate him? Please let us know what you "
+#~ "think about our plugin. It is important that we can develop this tool. "
+#~ "Thank you for all the ratings, reviews and donates."
+#~ msgstr ""
+#~ "Jak podoba się nasza wtyczka? Masz możliwość ją ocenić? Daj nam znać, co "
+#~ "o niej myślisz. To dla nas bardzo ważne, aby móc ją rozwijać. Dziękujemy "
+#~ "za wszystkie oceny, recenzje oraz dodatkowe wsparcie."
+
+#~ msgctxt "plugins home"
+#~ msgid "https://wordpress.org/plugins/%s"
+#~ msgstr "https://pl.wordpress.org/plugins/%s"
+
+#~ msgctxt "plugins support home"
+#~ msgid "https://wordpress.org/support/plugin/%s"
+#~ msgstr "https://wordpress.org/support/plugin/%s"
 
 #~ msgid "https://github.com/iworks/wp-sitemap-control"
 #~ msgstr "https://github.com/iworks/wp-sitemap-control"

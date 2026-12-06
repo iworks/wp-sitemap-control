@@ -4,6 +4,7 @@
 # Node artifact files
 node_modules/
 dist/
+bun.lock
 
 # Compiled files
 .sass-cache
