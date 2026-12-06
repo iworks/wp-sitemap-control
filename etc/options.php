@@ -1,8 +1,24 @@
 <?php
+/**
+ * Options configuration for Sitemap Control.
+ *
+ * Defines the options schema consumed by the iworks_options library and
+ * the settings-page metabox callbacks.
+ *
+ * @package wp-sitemap-control
+ */
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Define the plugin's options schema.
+ *
+ * @since 1.0.0
+ *
+ * @return array Options groups (index, sitemaps, ...) with field definitions.
+ */
 function sitemap_control_options() {
 	$options = array();
 	/**
@@ -176,6 +192,16 @@ function sitemap_control_options() {
 	return $options;
 }
 
+/**
+ * Render the "loved this plugin" settings metabox.
+ *
+ * Prints filtered content through wp_kses_post, or a fallback link list.
+ *
+ * @since 1.0.0
+ *
+ * @param object $iworks_wp_sitemap_control Options object.
+ * @return void
+ */
 function iworks_wp_sitemap_control_options_loved_this_plugin( $iworks_wp_sitemap_control ) {
 	$content = apply_filters( 'iworks_rate_love', '', 'wp-sitemap-control' );
 	if ( ! empty( $content ) ) {
@@ -191,6 +217,16 @@ function iworks_wp_sitemap_control_options_loved_this_plugin( $iworks_wp_sitemap
 	<?php
 }
 
+/**
+ * Render the "need assistance" settings metabox.
+ *
+ * Prints filtered content through wp_kses_post, or a fallback support link.
+ *
+ * @since 1.0.0
+ *
+ * @param object $iworks_wp_sitemap_controls Options object.
+ * @return void
+ */
 function iworks_wp_sitemap_controls_options_need_assistance( $iworks_wp_sitemap_controls ) {
 	$content = apply_filters( 'iworks_rate_assistance', '', 'wp-sitemap-control' );
 	if ( ! empty( $content ) ) {

@@ -47,6 +47,20 @@ bun test           # run unit tests
 The security suite is source-level (no WordPress runtime needed): if a nonce,
 capability check, or escaper is removed or reordered, `bun test` fails.
 
+## Code Style
+
+All plugin-owned PHP files follow the WordPress PHP documentation standard:
+
+- Every class has a class-level docblock (`@package wp-sitemap-control`).
+- Every property has a `@var` tag; every method a description, `@since`,
+  and full `@param`/`@return` tags — including `void` methods and hooks.
+- Hook callbacks document the filter/action they implement and the exact
+  expected types (`WP_Post`, `WP_Term`, `WP_Sitemaps_Provider`, …).
+- `@since` values match the changelog in `readme.txt`.
+
+Run `php -l` on touched files after editing; `bun run build` re-runs the
+full test suite before packaging.
+
 ## Plugin Check
 
 Before a release, run [Plugin Check](https://wordpress.org/plugins/plugin-check/)

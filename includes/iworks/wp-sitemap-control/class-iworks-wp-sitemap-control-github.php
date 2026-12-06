@@ -62,6 +62,11 @@ class iworks_wp_sitemap_control_github {
 	 */
 	private $github_response;
 
+	/**
+	 * Register hooks for the GitHub-based updater (github target only).
+	 *
+	 * @since 1.0.0
+	 */
 	public function __construct() {
 		/**
 		 * WordPress Hooks
@@ -73,9 +78,10 @@ class iworks_wp_sitemap_control_github {
 	}
 
 	/**
-	 * i18n
+	 * Load the plugin textdomain.
 	 *
 	 * @since 1.0.0
+	 * @return void
 	 */
 	public function action_init_load_plugin_textdomain() {
 		$dir = plugin_basename( dirname( __DIR__, 3 ) ) . '/languages';
@@ -83,11 +89,11 @@ class iworks_wp_sitemap_control_github {
 	}
 
 	/**
-	 * Get the latest release from the selected repository
+	 * Get the latest release from the configured GitHub repository.
 	 *
 	 * @since 1.0.0
 	 * @version 1.0.0
-	 * @return array
+	 * @return array Latest release data, or an empty array on failure.
 	 */
 	private function get_latest_repository_release(): array {
 		// Create the request URI
@@ -117,11 +123,11 @@ class iworks_wp_sitemap_control_github {
 	}
 
 	/**
-	 * Private method to get repository information for a plugin
+	 * Get repository release information, cached per request.
 	 *
 	 * @since 1.0.0
 	 * @version 1.0.0
-	 * @return array $response
+	 * @return array Release data, or an empty array on failure.
 	 */
 	private function get_repository_info(): array {
 		if ( ! empty( $this->github_response ) ) {
@@ -139,14 +145,14 @@ class iworks_wp_sitemap_control_github {
 	}
 
 	/**
-	 * Add details to the plugin popup
+	 * Add release details to the plugins_api "View details" popup.
 	 *
 	 * @since 1.0.0
 	 * @version 1.0.0
-	 * @param boolean $result
-	 * @param string $action
-	 * @param object $args
-	 * @return boolean|object|array $result
+	 * @param false|object|array $result Plugin info result.
+	 * @param string             $action Requested action.
+	 * @param object             $args   Request args (uses `slug`).
+	 * @return false|object|array Plugin info for this plugin, else the passed result.
 	 */
 	public function plugin_popup( $result, $action, $args ) {
 		if ( $action !== 'plugin_information' ) {
@@ -183,12 +189,16 @@ class iworks_wp_sitemap_control_github {
 	}
 
 	/**
-	 * Modify transient for module
+	 * Update the update-plugins transient with the latest GitHub release.
+	 *
+	 * Compares the release tag with the installed version and injects a
+	 * new-update record when a newer release exists.
 	 *
 	 * @since 1.0.0
 	 * @version 1.0.0
-	 * @param object $transient
-	 * @return object
+	 *
+	 * @param object $transient `update_plugins` transient.
+	 * @return object Modified transient.
 	 */
 	public function modify_transient( object $transient ): object {
 		// Stop if the transient does not have a checked property
@@ -245,14 +255,18 @@ class iworks_wp_sitemap_control_github {
 	}
 
 	/**
-	 * Install the plugin from GitHub
+	 * Rename the unzipped update folder on `upgrader_post_install`.
+	 *
+	 * Only acts when the upgrade targets this plugin (checked via
+	 * `hook_extra.plugin`); moves the unzipped source into the plugin
+	 * directory using WP_Filesystem.
 	 *
 	 * @since 1.0.0
 	 * @version 1.0.0
-	 * @param boolean $response
-	 * @param array $hook_extra
-	 * @param array $result
-	 * @return boolean|array $result
+	 * @param bool|\WP_Upgrader $response   Upgrade response.
+	 * @param array             $hook_extra Upgrade metadata (`plugin` basename).
+	 * @param array             $result     Install result (`destination_name`, ...).
+	 * @return bool|array The passed result when untouched, else array with `destination`.
 	 */
 	public function install_update( $response, $hook_extra, $result ) {
 		/**

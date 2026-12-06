@@ -60,9 +60,13 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		}
 
 		/**
-		 * Exclude terms from the sitemap.
+		 * Exclude terms marked "exclude" from the sitemap term query.
 		 *
-		 * @param WP_Term_Query $query The term query object.
+		 * @since 1.2.0
+		 *
+		 * @param array        $args     Query args for the sitemap taxonomies query.
+		 * @param string|array $taxonomy Taxonomy name(s) being queried.
+		 * @return array Modified query args.
 		 */
 		public function filter_wp_sitemaps_taxonomies_query_args( $args, $taxonomy ) {
 			$term_query_args = array(
@@ -86,9 +90,11 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		}
 
 		/**
-		 * Register term meta for our custom field.
+		 * Register term meta fields, columns, and form hooks for
+		 * available public taxonomies.
 		 *
 		 * @since 1.2.0
+		 * @return void
 		 */
 		public function register_term_meta() {
 			$taxonomies = $this->get_available_taxonomies();
@@ -108,7 +114,10 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		/**
 		 * Add field to add new taxonomy term form.
 		 *
+		 * @since 1.2.0
+		 *
 		 * @param string $taxonomy Taxonomy slug.
+		 * @return void
 		 */
 		public function add_taxonomy_field( $taxonomy ) {
 			wp_nonce_field( 'wpsmc_term_exclude', $this->nonce_name );
@@ -128,8 +137,11 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		/**
 		 * Add field to edit taxonomy term form.
 		 *
+		 * @since 1.2.0
+		 *
 		 * @param WP_Term $term     Current taxonomy term object.
 		 * @param string  $taxonomy Current taxonomy slug.
+		 * @return void
 		 */
 		public function edit_taxonomy_field( $term, $taxonomy ) {
 			$exclude = get_term_meta( $term->term_id, $this->exclude_meta_key, true );
@@ -155,9 +167,15 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		/**
 		 * Save the custom field value.
 		 *
+		 * Requires a valid nonce and `edit_term` capability; writes or
+		 * deletes the exclusion meta accordingly.
+		 *
+		 * @since 1.2.0
+		 *
 		 * @param int    $term_id  Term ID.
 		 * @param int    $tt_id    Term taxonomy ID.
 		 * @param string $taxonomy Taxonomy slug.
+		 * @return void
 		 */
 		public function save_taxonomy_meta( $term_id, $tt_id = '', $taxonomy = '' ) {
 			if ( ! isset( $_POST[ $this->nonce_name ] )

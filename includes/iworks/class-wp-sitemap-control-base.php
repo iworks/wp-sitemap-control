@@ -27,15 +27,37 @@ if ( class_exists( 'iworks' ) ) {
 	return;
 }
 
+/**
+ * Base class shared by Sitemap Control classes: asset versioning,
+ * meta-name helpers and shared admin HTML.
+ *
+ * @package wp-sitemap-control
+ */
 class iworks_wp_sitemap_control_base {
 
+	/** Asset suffix: '.min' normally, '' in dev mode. @var string */
 	protected $dev;
+
+	/** Meta key prefix. @var string */
 	protected $meta_prefix = '_';
+
+	/** Plugin base directory path. @var string */
 	protected $base;
+
+	/** Plugin directory name. @var string */
 	protected $dir;
+
+	/** Plugin version. @var string */
 	protected $version;
+
+	/** Plugin basename (dir/wp-sitemap-control.php). @var string */
 	protected $plugin_file;
 
+	/**
+	 * Set up static paths and the plugin basename.
+	 *
+	 * @since 1.0.0
+	 */
 	public function __construct() {
 		/**
 		 * static settings
@@ -49,26 +71,76 @@ class iworks_wp_sitemap_control_base {
 		$this->plugin_file = plugin_basename( dirname( $this->base ) . '/wp-sitemap-control.php' );
 	}
 
+	/**
+	 * Build the prefixed meta key for a name.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $name Meta name.
+	 * @return string Meta key like `_include`.
+	 */
 	public function get_meta_name( $name ) {
 		return sprintf( '%s_%s', $this->meta_prefix, sanitize_title( $name ) );
 	}
 
+	/**
+	 * Get the post type assigned in child classes.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string|null Post type or null when unset.
+	 */
 	public function get_post_type() {
 		return $this->post_type;
 	}
 
+	/**
+	 * Get the capability required for the settings page.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return string Capability name.
+	 */
 	public function get_this_capability() {
 		return $this->capability;
 	}
 
+	/**
+	 * Build a lowercase, dash-separated option/hook identifier.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $name Identifier name.
+	 * @return string e.g. `iworks_wp_sitemap_control_base_foo-bar`.
+	 */
 	private function slug_name( $name ) {
 		return preg_replace( '/[_ ]+/', '-', strtolower( __CLASS__ . '_' . $name ) );
 	}
 
+	/**
+	 * Get a prefixed post meta value for a post.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param int    $post_id  Post ID.
+	 * @param string $meta_key Unprefixed meta name.
+	 * @return mixed Meta value (single).
+	 */
 	public function get_post_meta( $post_id, $meta_key ) {
 		return get_post_meta( $post_id, $this->get_meta_name( $meta_key ), true );
 	}
 
+	/**
+	 * Get the asset version string.
+	 *
+	 * In dev mode returns an md5 of the asset file (cache busting), or a
+	 * random number when no file is given; otherwise the plugin version.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string|null $file Optional asset path relative to the plugin base.
+	 * @return string|int Version string or dev-mode cache buster.
+	 */
 	public function get_version( $file = null ) {
 		if ( defined( 'IWORKS_DEV_MODE' ) && IWORKS_DEV_MODE ) {
 			if ( null != $file ) {
@@ -82,6 +154,15 @@ class iworks_wp_sitemap_control_base {
 		return $this->version;
 	}
 
+	/**
+	 * Print an admin table body of meta fields (number/date inputs).
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param int   $post_id Post ID whose meta values are shown.
+	 * @param array $fields  Field definitions keyed by name (type, title, placeholder, min/max/step).
+	 * @return void
+	 */
 	protected function print_table_body( $post_id, $fields ) {
 		echo '<table class="widefat striped"><tbody>';
 		foreach ( $fields as $name => $data ) {
@@ -135,6 +216,15 @@ class iworks_wp_sitemap_control_base {
 		echo '</tbody></table>';
 	}
 
+	/**
+	 * Resolve an absolute path to a module file.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $filename Module file name without extension.
+	 * @param string $vendor   Vendor directory under the plugin base.
+	 * @return string|false Absolute file path or false when missing.
+	 */
 	protected function get_module_file( $filename, $vendor = 'iworks' ) {
 		return realpath(
 			sprintf(
@@ -147,15 +237,27 @@ class iworks_wp_sitemap_control_base {
 		);
 	}
 
+	/**
+	 * Print an admin page heading, escaped.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $text Heading text.
+	 * @return void
+	 */
 	protected function html_title( $text ) {
 		printf( '<h1 class="wp-heading-inline">%s</h1>', esc_html( $text ) );
 	}
 
 
 	/**
-	 * check option object
+	 * Ensure the options object is loaded.
+	 *
+	 * Lazily instantiates the options object via
+	 * sitemap_control_get_options_object() when missing.
 	 *
 	 * @since 1.2.1
+	 * @return void
 	 */
 	protected function check_option_object() {
 		if ( is_a( $this->options, 'iworks_options' ) ) {

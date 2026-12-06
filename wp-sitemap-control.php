@@ -58,6 +58,13 @@ if ( ! class_exists( 'iworks_options' ) ) {
 global $sitemap_control_options;
 $sitemap_control_options = null;
 
+	/**
+	 * Get (and lazily create) the shared options object.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @return iworks_options Configured options object.
+	 */
 function sitemap_control_get_options_object() {
 	global $sitemap_control_options;
 	if ( is_object( $sitemap_control_options ) ) {
@@ -72,11 +79,23 @@ function sitemap_control_get_options_object() {
 	return $sitemap_control_options;
 }
 
+/**
+ * Initialize the options library (registers settings-page hooks).
+ *
+ * @since 1.0.0
+ * @return void
+ */
 function sitemap_control_options_init() {
 	global $sitemap_control_options;
 	$sitemap_control_options->options_init();
 }
 
+/**
+ * Plugin activation: register default options and instantiate the plugin.
+ *
+ * @since 1.0.0
+ * @return void
+ */
 function sitemap_control_activate() {
 	$sitemap_control_options = new iworks_options();
 	$sitemap_control_options->set_option_function_name( 'sitemap_control_options' );
@@ -88,11 +107,16 @@ function sitemap_control_activate() {
 	$sitemap_control = new sitemap_control;
 }
 
+/**
+ * Plugin deactivation: flush rewrite rules only.
+ *
+ * Data deletion happens in uninstall.php only (never on deactivation),
+ * so users can deactivate the plugin without losing their configuration.
+ *
+ * @since 1.0.0
+ * @return void
+ */
 function sitemap_control_deactivate() {
-	/**
-	 * Data deletion happens in uninstall.php only (never on deactivation),
-	 * so users can deactivate the plugin without losing their configuration.
-	 */
 	global $wp_rewrite;
 	if ( isset( $wp_rewrite ) ) {
 		$wp_rewrite->flush_rules();

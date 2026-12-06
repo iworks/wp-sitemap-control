@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T11:27:18+00:00\n"
+"POT-Creation-Date: 2026-12-06T12:05:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "language-team: iWorks <support@iworks.pl>\n"
@@ -18,8 +18,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-sitemap-control.php
-#: includes/iworks/class-wp-sitemap-control.php:395
-#: includes/iworks/class-wp-sitemap-control.php:546
+#: includes/iworks/class-wp-sitemap-control.php:465
+#: includes/iworks/class-wp-sitemap-control.php:657
 msgid "Sitemap Control"
 msgstr ""
 
@@ -43,135 +43,135 @@ msgstr ""
 msgid "AUTHOR_URI"
 msgstr ""
 
-#: etc/options.php:14
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:184
+#: etc/options.php:30
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:202
 msgid "Sitemap"
 msgstr ""
 
-#: etc/options.php:22
-#: etc/options.php:202
+#: etc/options.php:38
+#: etc/options.php:238
 msgid "We are waiting for your message"
 msgstr ""
 
-#: etc/options.php:28
+#: etc/options.php:44
 msgid "I love what I do!"
 msgstr ""
 
-#: etc/options.php:40
+#: etc/options.php:56
 msgid "Post Types"
 msgstr ""
 
-#: etc/options.php:45
-#: etc/options.php:118
+#: etc/options.php:61
+#: etc/options.php:134
 msgid "Switch all"
 msgstr ""
 
-#: etc/options.php:62
-#: etc/options.php:94
-#: etc/options.php:131
+#: etc/options.php:78
+#: etc/options.php:110
+#: etc/options.php:147
 msgid "Enable"
 msgstr ""
 
-#: etc/options.php:70
-#: etc/options.php:102
+#: etc/options.php:86
+#: etc/options.php:118
 msgid "Allow exclusion"
 msgstr ""
 
-#: etc/options.php:81
+#: etc/options.php:97
 msgid "Media"
 msgstr ""
 
-#: etc/options.php:113
+#: etc/options.php:129
 msgid "Taxonomies"
 msgstr ""
 
-#: etc/options.php:142
-#: etc/options.php:146
+#: etc/options.php:158
+#: etc/options.php:162
 msgid "Misc"
 msgstr ""
 
-#: etc/options.php:151
+#: etc/options.php:167
 msgid "Users"
 msgstr ""
 
-#: etc/options.php:159
+#: etc/options.php:175
 msgid "Last modified"
 msgstr ""
 
-#: etc/options.php:163
+#: etc/options.php:179
 msgid "Add the last modified date for entries."
 msgstr ""
 
-#: etc/options.php:186
+#: etc/options.php:212
 msgid "Below are some links to help spread this plugin to other users"
 msgstr ""
 
-#: etc/options.php:188
+#: etc/options.php:214
 msgid "Give it a five stars on WordPress.org"
 msgstr ""
 
-#: etc/options.php:189
+#: etc/options.php:215
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/wp-sitemap-control/"
 msgstr ""
 
-#: etc/options.php:189
+#: etc/options.php:215
 msgid "Link to it so others can easily find it"
 msgstr ""
 
-#: etc/options.php:204
+#: etc/options.php:240
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/wp-sitemap-control/"
 msgstr ""
 
-#: etc/options.php:204
+#: etc/options.php:240
 msgid "WordPress Help Forum"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:128
+#: includes/iworks/class-wp-sitemap-control.php:151
 msgctxt "sitemap tag title in html head"
 msgid "Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:291
+#: includes/iworks/class-wp-sitemap-control.php:344
 msgid "Settings"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:295
+#: includes/iworks/class-wp-sitemap-control.php:348
 msgid "Donate"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:436
+#: includes/iworks/class-wp-sitemap-control.php:525
 msgid "Include in sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:446
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:119
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:140
+#: includes/iworks/class-wp-sitemap-control.php:535
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:128
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:152
 msgid "Exclude from sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:560
+#: includes/iworks/class-wp-sitemap-control.php:675
 msgid "WP Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:572
+#: includes/iworks/class-wp-sitemap-control.php:687
 msgid "URL"
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:122
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:148
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:131
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:160
 msgid "Check this to exclude this term from the sitemap."
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:145
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:157
 msgid "Exclude this term from the sitemap"
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:200
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:218
 msgid "Excluded from sitemap"
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:201
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:219
 msgid "Included in sitemap"
 msgstr ""

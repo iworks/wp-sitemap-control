@@ -27,37 +27,51 @@ if ( class_exists( 'sitemap_control' ) ) {
 
 require_once __DIR__ . '/class-wp-sitemap-control-base.php';
 
+/**
+ * Main plugin class: filters the WordPress built-in sitemap (wp-sitemap.xml)
+ * according to the plugin settings and per-entry meta values.
+ *
+ * @package wp-sitemap-control
+ */
 class sitemap_control extends iworks_wp_sitemap_control_base {
 
 	/**
-	 * Capability for the plugin.
+	 * Capability required to access the plugin settings page.
 	 *
 	 * @since 1.0.0
+	 * @var string
 	 */
 	private $capability;
 
 	/**
-	 * Option class object.
+	 * Option class object (iworks_options).
 	 *
 	 * @since 1.0.2
+	 * @var iworks_options
 	 */
 	protected $options;
 
 	/**
-	 * Nonce name
+	 * Nonce name used on entry edit forms.
 	 *
 	 * @since 1.0.2
+	 * @var string
 	 */
 	private $nonce_name = 'iworks_wp_sitemap_control_nonce';
 
-
 	/**
-	 * Mata name for sitemap.xml include/exclude.
+	 * Meta name for sitemap.xml include/exclude.
 	 *
 	 * @since 1.0.2
+	 * @var string
 	 */
 	private $meta_name;
 
+	/**
+	 * Register hooks and load modular classes.
+	 *
+	 * @since 1.0.0
+	 */
 	public function __construct() {
 		parent::__construct();
 		$this->base       = dirname( __DIR__, 1 );
@@ -113,15 +127,24 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * init options setup - it have to be init after translations are loaded
+	 * Init options setup and compute the meta name.
+	 *
+	 * Has to run on `init`, after translations are loaded.
 	 *
 	 * @since 1.2.1
+	 * @return void
 	 */
 	public function action_init_setup() {
 		$this->check_option_object();
 		$this->meta_name = $this->get_meta_name( $this->options->get_option_name( 'include' ) );
 	}
 
+	/**
+	 * Add a sitemap link tag to the HTML head.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
 	public function wp_head_add_sitemap() {
 		printf(
 			'<link rel="sitemap" type="application/xml" title="%s" href="%s" />%s',
@@ -132,9 +155,16 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * Show attachements
+	 * Include attachments (media) in the posts sitemap.
+	 *
+	 * Changes the query to use the `inherit` post status so attachment
+	 * entries appear in the sitemap.
 	 *
 	 * @since 1.0.0
+	 *
+	 * @param array  $args      Query args for the sitemap posts query.
+	 * @param string $post_type Post type being queried.
+	 * @return array Modified query args.
 	 */
 	public function attachments( $args, $post_type ) {
 		if ( 'attachment' !== $post_type ) {
@@ -145,9 +175,12 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * handle post types
+	 * Add or remove post types from the sitemap according to settings.
 	 *
 	 * @since 1.0.0
+	 *
+	 * @param array $elements Post types currently present in the sitemap (WP_Post_Type[]).
+	 * @return array Filtered post types.
 	 */
 	public function post_types( $elements ) {
 		$this->check_option_object();
@@ -167,9 +200,12 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * handle taxonomies
+	 * Add or remove taxonomies from the sitemap according to settings.
 	 *
 	 * @since 1.0.0
+	 *
+	 * @param array $elements Taxonomies currently present in the sitemap (WP_Taxonomy[]).
+	 * @return array Filtered taxonomies.
 	 */
 	public function taxonomies( $elements ) {
 		$this->check_option_object();
@@ -188,12 +224,25 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		return $elements;
 	}
 
+	/**
+	 * Init the settings page and register admin hooks.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
 	public function admin_init() {
 		sitemap_control_options_init();
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
 		add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
 	}
 
+	/**
+	 * Register and enqueue admin assets (styles, select2, datepicker,
+	 * admin scripts) on the plugin settings page.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
 	public function admin_enqueue_scripts() {
 		$screen = get_current_screen();
 		/**
@@ -275,9 +324,13 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * Plugin row data
+	 * Add a Settings link to the plugin row on the Plugins screen.
 	 *
 	 * @since 1.0.0
+	 *
+	 * @param array  $links Plugin action links.
+	 * @param string $file  Plugin basename for the current row.
+	 * @return array Filtered action links.
 	 */
 	public function plugin_row_meta( $links, $file ) {
 		if ( $this->dir . '/wp-sitemap-control.php' == $file ) {
@@ -303,8 +356,9 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 *
 	 * @since 1.0.1
 	 *
-	 * @param string $logo Logo, can be empty.
-	 * @param object $plugin Plugin basic data.
+	 * @param string       $logo   Logo, can be empty.
+	 * @param object|array $plugin Plugin basic data.
+	 * @return string Logo URL for this plugin, or the passed value.
 	 */
 	public function filter_plugin_logo( $logo, $plugin ) {
 		if ( is_object( $plugin ) ) {
@@ -317,9 +371,13 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * Add lastmod to entry
+	 * Add the post last-modified date to a sitemap entry.
 	 *
 	 * @since 1.0.0
+	 *
+	 * @param array   $entry Sitemap entry.
+	 * @param WP_Post $post  Post the entry refers to.
+	 * @return array Entry with `lastmod` added when the option is enabled.
 	 */
 	public function add_last_mod( $entry, $post ) {
 		$this->check_option_object();
@@ -330,9 +388,13 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * Handle provider
+	 * Remove the users (authors) sitemap provider when the option is off.
 	 *
 	 * @since 1.0.0
+	 *
+	 * @param WP_Sitemaps_Provider|string $provider Provider being added.
+	 * @param string                      $name     Provider name.
+	 * @return WP_Sitemaps_Provider|string|false False to remove the provider.
 	 */
 	public function provider( $provider, $name ) {
 		$this->check_option_object();
@@ -349,9 +411,10 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * Register assets
+	 * Register the settings-page script.
 	 *
 	 * @since 1.0.3
+	 * @return void
 	 */
 	public function register() {
 		/**
@@ -376,14 +439,21 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * Enqueue assets
+	 * Enqueue the settings-page script.
 	 *
 	 * @since 1.0.3
+	 * @return void
 	 */
 	public function admin_enqueue() {
 		wp_enqueue_script( 'wp-sitemap-control-admin' );
 	}
 
+	/**
+	 * Register the entry metabox for post types with per-entry control on.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
 	public function add_meta_boxes() {
 		$post_type = get_post_type();
 		$this->check_option_object();
@@ -400,6 +470,14 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		);
 	}
 
+	/**
+	 * Sanitize the include/exclude value against the allowlist.
+	 *
+	 * @since 1.0.2
+	 *
+	 * @param mixed $value Value from meta or request.
+	 * @return string 'include' or 'exclude'.
+	 */
 	private function sanitize_include_exclude_value( $value ) {
 		if ( empty( $value ) ) {
 			return 'include';
@@ -410,6 +488,14 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		return 'include';
 	}
 
+	/**
+	 * Get the sanitized include/exclude value for a post.
+	 *
+	 * @since 1.0.2
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string 'include' or 'exclude'.
+	 */
 	private function get_include_exclude_value_by_post_meta( $post_id ) {
 		$value = get_post_meta( $post_id, $this->meta_name, true );
 		$value = $this->sanitize_include_exclude_value( $value );
@@ -417,9 +503,12 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * entry metabox html content
+	 * Render the entry metabox: include/exclude radios plus a nonce.
 	 *
 	 * @since 1.0.0
+	 *
+	 * @param WP_Post $post Current post.
+	 * @return void
 	 */
 	public function meta_box_html( $post ) {
 		$value = $this->get_include_exclude_value_by_post_meta( $post->ID );
@@ -450,18 +539,25 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * generate nonce
+	 * Print the nonce field for the entry metabox.
 	 *
 	 * @since 1.0.2
+	 * @return void
 	 */
 	private function add_nonce() {
 		wp_nonce_field( __CLASS__, $this->nonce_name );
 	}
 
 	/**
-	 * Save entry meta for sitemap.xml
+	 * Save the entry include/exclude meta on `save_post`.
+	 *
+	 * Skips autosaves and revisions, and requires a valid nonce and
+	 * `edit_post` capability for the specific post.
 	 *
 	 * @since 1.0.2
+	 *
+	 * @param int $post_id Post ID being saved.
+	 * @return void
 	 */
 	public function save_data( $post_id ) {
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
@@ -482,9 +578,11 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * Check nonce.
+	 * Verify the metabox nonce from the request.
 	 *
 	 * @since 1.0.2
+	 *
+	 * @return bool|int False on invalid/missing nonce, else the nonce check result.
 	 */
 	private function check_nonce() {
 		$value = filter_input( INPUT_POST, $this->nonce_name );
@@ -495,9 +593,14 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * Update single meta post value.
+	 * Add or update a single post meta value; delete when empty.
 	 *
 	 * @since 1.0.2
+	 *
+	 * @param int    $post_ID    Post ID.
+	 * @param string $meta_key   Meta key.
+	 * @param string $meta_value Sanitized meta value.
+	 * @return void
 	 */
 	private function update_single_post_meta( $post_ID, $meta_key, $meta_value ) {
 		if ( empty( $meta_value ) ) {
@@ -511,9 +614,16 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * Filter entries on sitemap.xml
+	 * Exclude posts marked "exclude" from the sitemap query.
+	 *
+	 * Runs a lookup for excluded posts of the given type and adds them
+	 * to `post__not_in`.
 	 *
 	 * @since 1.0.2
+	 *
+	 * @param array  $args      Query args for the sitemap posts query.
+	 * @param string $post_type Post type being queried.
+	 * @return array Modified query args.
 	 */
 	public function filter_wp_sitemaps_posts_query_args( $args, $post_type ) {
 		$local_args = array(
@@ -532,9 +642,10 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * register plugin to iWorks Rate Helper
+	 * Register the plugin with the iWorks Rate Helper library.
 	 *
 	 * @since 1.0.0
+	 * @return void
 	 */
 	public function action_init_register_iworks_rate() {
 		if ( ! class_exists( 'iworks_rate' ) ) {
@@ -549,11 +660,15 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	}
 
 	/**
-	 * Filter options
+	 * Append sitemap URL info to the options list.
+	 *
+	 * Adds a subheading and an info block listing the sitemap URLs.
 	 *
 	 * @since 1.1.3
+	 *
+	 * @param array $etc_options Options page field definitions.
+	 * @return array Extended field definitions.
 	 */
-
 	public function filter_options( $etc_options ) {
 		$etc_options[] = array(
 			'type'  => 'subheading',
