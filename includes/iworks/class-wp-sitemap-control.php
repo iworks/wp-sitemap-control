@@ -226,7 +226,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		/**
 		 * select2
 		 */
-		wp_register_script( 'select2', plugins_url( 'assets/externals/select2/js/select2.full.min.js', $this->base ), array(), '4.0.3' );
+		wp_register_script( 'select2', plugins_url( 'assets/externals/select2/js/select2.full.min.js', $this->base ), array(), '4.0.3', true );
 		/**
 		 * Admin scripts
 		 */

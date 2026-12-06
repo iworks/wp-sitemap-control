@@ -123,7 +123,8 @@ describe("resolveExcludes", () => {
 			expect(excludes).toContain("**/.github/**");
 			expect(excludes).toContain("**/package.json");
 			expect(excludes).toContain("**/node_modules/**");
-			expect(excludes).toContain("README.md");
+			expect(excludes).toContain("**/README.md");
+			expect(excludes).toContain("**/LICENSE*");
 		}
 	});
 });
@@ -160,6 +161,42 @@ describe("indexGuard", () => {
 		expect(() => indexGuard(workDir)).not.toThrow();
 		expect(readFileSync(path.join(workDir, "index.php"), "utf8")).toContain(
 			"Silence is golden",
+		);
+	});
+});
+
+// ---------------------------------------------------------------------------
+// Placeholder-leak detection (via replaceContent round-trip contract)
+// ---------------------------------------------------------------------------
+
+describe("placeholder substitution completeness", () => {
+	const SHIPPED_TOKENS = [
+		"PLUGIN_TITLE",
+		"PLUGIN_VERSION",
+		"PLUGIN_DESCRIPTION",
+		"PLUGIN_TAGLINE",
+		"PLUGIN_REQUIRES_WORDPRESS",
+		"PLUGIN_REQUIRES_PHP",
+		"PLUGIN_TESTED_WORDPRESS",
+		"PLUGIN_NAME",
+		"AUTHOR_NAME",
+		"AUTHOR_URI",
+		"IWORKS_RATE_TEXTDOMAIN",
+		"IWORKS_OPTIONS_TEXTDOMAIN",
+		"BUILDTIME",
+		"BUILDTIMESTAMP",
+	];
+
+	test("every shipped placeholder token is substituted", () => {
+		for (const token of SHIPPED_TOKENS) {
+			expect(replaceContent(token)).not.toBe(token);
+		}
+	});
+
+	test("placeholder substitution produces no residual tokens", () => {
+		const sample = SHIPPED_TOKENS.map((t) => `${t} ${t}`).join("\n");
+		expect(replaceContent(sample)).not.toMatch(
+			/\b(PLUGIN_[A-Z_]+|AUTHOR_(?:NAME|URI|URL)|IWORKS_(?:RATE|OPTIONS)_TEXTDOMAIN|BUILDTIME(?:STAMP)?)\b/,
 		);
 	});
 });

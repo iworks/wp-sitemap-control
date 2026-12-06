@@ -3,7 +3,7 @@
     "title": "Sitemap Control",
     "tagline": "Decide what appears in your WordPress sitemap — and what doesn't.",
     "description": "More control over post types on WordPress sitemap.xml.",
-    "version": "1.2.2",
+    "version": "1.2.3",
     "homepage": "http://iworks.pl/iw_plugin/wp-sitemap-control/",
     "repository": {
         "type": "git",
@@ -41,7 +41,7 @@
         "i18n": "bun build.ts i18n",
         "build": "bun build.ts build",
         "build:github": "bun build.ts build:github",
-        "test": "bun test"
+        "test": "bun tests/report.ts"
     },
     "devDependencies": {
         "archiver": "^8.0.0",

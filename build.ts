@@ -33,9 +33,11 @@ const YEAR = new Date().getFullYear();
 const NOW = new Date().toISOString();
 const TIMESTAMP = Date.now();
 
-/** Chalk-free colored logging. */
-const log = (task: string, msg = "") =>
+/** Chalk-free colored logging. Suppressed during unit tests (WPSMC_QUIET). */
+const log = (task: string, msg = "") => {
+	if (process.env.WPSMC_QUIET === "1") return;
 	console.log(`\x1b[36m${task}\x1b[0m${msg ? `: ${msg}` : ""}`);
+};
 
 // ---------------------------------------------------------------------------
 // Task: clean (build artifacts)
@@ -95,21 +97,41 @@ async function buildJs(): Promise<void> {
 
 function buildI18n(): void {
 	const pot = path.join("languages", `${SLUG}.pot`);
+	const potTmp = pot + ".tmp";
 	execSync(
-		`wp i18n make-pot . "${pot}" --domain=${SLUG} --exclude=release,node_modules,tests,assets` +
+		`wp i18n make-pot . "${potTmp}" --domain=${SLUG} --exclude=release,node_modules,tests,assets` +
 			` --headers='{"language-team":"iWorks <support@iworks.pl>","report-msgid-bugs-to":"http://iworks.pl"}'`,
 		{ stdio: "inherit" },
 	);
-	// update po files from the fresh pot (grunt-wp-i18n updatePoFiles)
-	for (const po of globSync(["languages/*.po"])) {
-		execSync(`msgmerge --update --backup=none "${po}" "${pot}"`, { stdio: "inherit" });
+	/**
+	 * POT hygiene (i18n skill): a date/location-only diff is not a reason to
+	 * touch the POT. Compare with date headers stripped and keep the existing
+	 * file when nothing translatable changed.
+	 */
+	const stripDates = (s: string) =>
+		s.replace(/^"(POT-Creation-Date|PO-Revision-Date):.*$\n?/gm, "");
+	const newPot = readFileSync(potTmp, "utf8");
+	const oldPot = existsSync(pot) ? readFileSync(pot, "utf8") : null;
+	const potChanged = oldPot === null || stripDates(newPot) !== stripDates(oldPot);
+
+	if (potChanged) {
+		writeFileSync(pot, newPot);
+		// update po files from the fresh pot (grunt-wp-i18n updatePoFiles)
+		for (const po of globSync(["languages/*.po"])) {
+			execSync(`msgmerge --update --backup=none "${po}" "${pot}"`, { stdio: "inherit" });
+		}
+		log("i18n", "pot/po updated (translatable content changed)");
+	} else {
+		log("i18n", "pot unchanged (date-only diff ignored)");
 	}
-	// compile mo (grunt potomo)
+	rmSync(potTmp, { force: true });
+
+	// compile mo (grunt potomo) — always, so po edits reach the .mo files
 	for (const po of globSync(["languages/*.po"])) {
 		const mo = po.replace(/\.po$/, ".mo");
 		execSync(`msgfmt -o "${mo}" "${po}"`, { stdio: "inherit" });
 	}
-	log("i18n", "pot/po/mo updated");
+	log("i18n", "mo compiled");
 }
 
 // ---------------------------------------------------------------------------
@@ -144,9 +166,23 @@ const BASE_EXCLUDES = [
 	"**/package.json",
 	"**/package-lock.json",
 	"**/bun.lock",
+	"**/AGENTS.md",
+	"**/CLAUDE.md",
+	"**/GEMINI.md",
+	"**/.cursorrules",
+	"**/.cursor/**",
+	"**/.aider*",
+	"**/.opencode*",
+	"**/.windsurfrules",
+	"**/mcp.json",
+	"**/llms*.txt",
+	"**/copilot-instructions.md",
+	"**/*.log",
 	"contributing.md",
+	"**/contributing.md",
 	"LICENSE",
-	"README.md",
+	"**/LICENSE*",
+	"**/README.md",
 	"assets/scripts/src/**",
 	"assets/scripts/admin/src/**",
 	"assets/scss/**",
@@ -273,8 +309,21 @@ export function indexGuard(stageDir: string): void {
 	log("indexGuard", `${n} guards`);
 }
 
+async function runTests(): Promise<void> {
+	// dots reporter: compact progress during builds (titles via `bun run test`)
+	const proc = Bun.spawnSync(["bun", "test", "--dots"], {
+		stdout: "pipe",
+		stderr: "inherit",
+	});
+	if (proc.exitCode !== 0) {
+		process.stdout.write(proc.stdout.toString());
+		throw new Error("unit tests failed — build aborted");
+	}
+	log("test", "all suites passed");
+}
+
 // ---------------------------------------------------------------------------
-// Task: verify — no git artifacts in the staged tree
+// Task: verify — no git artifacts or leftover placeholders in the staged tree
 // ---------------------------------------------------------------------------
 
 const GIT_ARTIFACTS = [
@@ -293,7 +342,20 @@ export function verifyStage(stageDir: string): void {
 	if (leaked.length > 0) {
 		throw new Error(`git artifacts in release: ${leaked.join(", ")}`);
 	}
-	log("verify", "no git artifacts");
+	/**
+	 * Fail the build when an unsubstituted placeholder token reaches the
+	 * release tree (i18n/wp-plugin-header hygiene).
+	 */
+	const placeholderRe =
+		/\b(PLUGIN_[A-Z_]+|AUTHOR_(?:NAME|URI|URL)|IWORKS_(?:RATE|OPTIONS)_TEXTDOMAIN|BUILDTIME(?:STAMP)?)\b/;
+	for (const rel of globSync(["**/*.php", "**/*.txt", "**/*.css", "**/*.js"], { cwd: stageDir, dot: true })) {
+		const content = readFileSync(path.join(stageDir, rel), "utf8");
+		const hit = placeholderRe.exec(content);
+		if (hit) {
+			throw new Error(`unsubstituted placeholder "${hit[1]}" in ${rel}`);
+		}
+	}
+	log("verify", "no git artifacts, no leftover placeholders");
 }
 
 // ---------------------------------------------------------------------------
@@ -323,10 +385,24 @@ async function compress(target: "wporg" | "github"): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
+// Task: verifyZip — artifact exists, non-empty (post-compress check)
+// ---------------------------------------------------------------------------
+
+function verifyZip(target: "wporg" | "github"): void {
+	const zip = path.join("release", target, `${SLUG}.zip`);
+	const stat = statSync(zip);
+	if (stat.size === 0) {
+		throw new Error(`empty release zip: ${zip}`);
+	}
+	log("verifyZip", `${(stat.size / 1024).toFixed(1)} KiB`);
+}
+
+// ---------------------------------------------------------------------------
 // Runners
 // ---------------------------------------------------------------------------
 
 async function build(target: "wporg" | "github"): Promise<void> {
+	await runTests();
 	cleanTemp();
 	await buildJs();
 	buildI18n();
@@ -336,6 +412,7 @@ async function build(target: "wporg" | "github"): Promise<void> {
 	indexGuard(stageDir);
 	verifyStage(stageDir);
 	await compress(target);
+	verifyZip(target);
 }
 
 const task = process.argv[2] ?? "build";

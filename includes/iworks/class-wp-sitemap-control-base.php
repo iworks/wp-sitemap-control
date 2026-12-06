@@ -49,19 +49,6 @@ class iworks_wp_sitemap_control_base {
 		$this->plugin_file = plugin_basename( dirname( $this->base ) . '/wp-sitemap-control.php' );
 	}
 
-	public function get_version( $file = null ) {
-		if ( defined( 'IWORKS_DEV_MODE' ) && IWORKS_DEV_MODE ) {
-			if ( null != $file ) {
-				$file = dirname( $this->base ) . $file;
-				if ( is_file( $file ) ) {
-					return md5_file( $file );
-				}
-			}
-			return rand( 0, PHP_INT_MAX );
-		}
-		return $this->version;
-	}
-
 	public function get_meta_name( $name ) {
 		return sprintf( '%s_%s', $this->meta_prefix, sanitize_title( $name ) );
 	}
@@ -82,25 +69,39 @@ class iworks_wp_sitemap_control_base {
 		return get_post_meta( $post_id, $this->get_meta_name( $meta_key ), true );
 	}
 
+	public function get_version( $file = null ) {
+		if ( defined( 'IWORKS_DEV_MODE' ) && IWORKS_DEV_MODE ) {
+			if ( null != $file ) {
+				$file = dirname( $this->base ) . $file;
+				if ( is_file( $file ) ) {
+					return md5_file( $file );
+				}
+			}
+			return wp_rand( 0, PHP_INT_MAX );
+		}
+		return $this->version;
+	}
+
 	protected function print_table_body( $post_id, $fields ) {
 		echo '<table class="widefat striped"><tbody>';
 		foreach ( $fields as $name => $data ) {
 			$key   = $this->get_meta_name( $name );
 			$value = $this->get_post_meta( $post_id, $name );
 			/**
-			 * extra
+			 * extra attributes - escaped at build time: placeholder via
+			 * esc_attr(), numeric values via intval(); printed as-is below.
 			 */
 			$extra = isset( $data['placeholder'] ) ? sprintf( ' placeholder="%s" ', esc_attr( $data['placeholder'] ) ) : '';
 			foreach ( array( 'placeholder', 'style', 'class', 'id' ) as $extra_key ) {
 				if ( isset( $data[ $extra_key ] ) ) {
-					$extra .= sprintf( ' min="%d" ', esc_attr( $data[ $extra_key ] ) );
+					$extra .= sprintf( ' min="%d" ', intval( $data[ $extra_key ] ) );
 				}
 			}
 			/**
 			 * start row
 			 */
 			echo '<tr>';
-			printf( '<th scope="row" style="width: 130px">%s</th>', $data['title'] );
+			printf( '<th scope="row" style="width: 130px">%s</th>', esc_html( $data['title'] ) );
 			echo '<td>';
 			switch ( $data['type'] ) {
 				case 'number':
@@ -109,7 +110,7 @@ class iworks_wp_sitemap_control_base {
 							$extra .= sprintf( ' min="%d" ', intval( $data[ $extra_key ] ) );
 						}
 					}
-					printf(
+					printf( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $extra is fully escaped at build time (esc_attr/intval above).
 						'<input type="number" name="%s" value="%d" %s />',
 						esc_attr( $key ),
 						intval( $value ),
@@ -123,8 +124,8 @@ class iworks_wp_sitemap_control_base {
 					}
 					printf(
 						'<input type="text" class="datepicker" name="%s" value="%s" />',
-						$this->get_meta_name( $name ),
-						$date
+						esc_attr( $this->get_meta_name( $name ) ),
+						esc_attr( $date )
 					);
 					break;
 			}

@@ -179,14 +179,14 @@ function sitemap_control_options() {
 function iworks_wp_sitemap_control_options_loved_this_plugin( $iworks_wp_sitemap_control ) {
 	$content = apply_filters( 'iworks_rate_love', '', 'wp-sitemap-control' );
 	if ( ! empty( $content ) ) {
-		echo $content;
+		echo wp_kses_post( $content );
 		return;
 	}
 	?>
-<p><?php _e( 'Below are some links to help spread this plugin to other users', 'wp-sitemap-control' ); ?></p>
+<p><?php esc_html_e( 'Below are some links to help spread this plugin to other users', 'wp-sitemap-control' ); ?></p>
 <ul>
-	<li><a href="https://wordpress.org/support/plugin/wp-sitemap-control/reviews/#new-post"><?php _e( 'Give it a five stars on WordPress.org', 'wp-sitemap-control' ); ?></a></li>
-	<li><a href="<?php _ex( 'https://wordpress.org/plugins/wp-sitemap-control/', 'plugin home page on WordPress.org', 'wp-sitemap-control' ); ?>"><?php _e( 'Link to it so others can easily find it', 'wp-sitemap-control' ); ?></a></li>
+	<li><a href="https://wordpress.org/support/plugin/wp-sitemap-control/reviews/#new-post"><?php esc_html_e( 'Give it a five stars on WordPress.org', 'wp-sitemap-control' ); ?></a></li>
+	<li><a href="<?php echo esc_url( _ex( 'https://wordpress.org/plugins/wp-sitemap-control/', 'plugin home page on WordPress.org', 'wp-sitemap-control' ) ); ?>"><?php esc_html_e( 'Link to it so others can easily find it', 'wp-sitemap-control' ); ?></a></li>
 </ul>
 	<?php
 }
@@ -194,14 +194,14 @@ function iworks_wp_sitemap_control_options_loved_this_plugin( $iworks_wp_sitemap
 function iworks_wp_sitemap_controls_options_need_assistance( $iworks_wp_sitemap_controls ) {
 	$content = apply_filters( 'iworks_rate_assistance', '', 'wp-sitemap-control' );
 	if ( ! empty( $content ) ) {
-		echo $content;
+		echo wp_kses_post( $content );
 		return;
 	}
 
 	?>
-<p><?php _e( 'We are waiting for your message', 'wp-sitemap-control' ); ?></p>
+<p><?php esc_html_e( 'We are waiting for your message', 'wp-sitemap-control' ); ?></p>
 <ul>
-	<li><a href="<?php _ex( 'https://wordpress.org/support/plugin/wp-sitemap-control/', 'link to support forum on WordPress.org', 'wp-sitemap-control' ); ?>"><?php _e( 'WordPress Help Forum', 'wp-sitemap-control' ); ?></a></li>
+	<li><a href="<?php echo esc_url( _ex( 'https://wordpress.org/support/plugin/wp-sitemap-control/', 'link to support forum on WordPress.org', 'wp-sitemap-control' ) ); ?>"><?php esc_html_e( 'WordPress Help Forum', 'wp-sitemap-control' ); ?></a></li>
 </ul>
 	<?php
 }

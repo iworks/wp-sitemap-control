@@ -47,6 +47,22 @@ bun test           # run unit tests
 The security suite is source-level (no WordPress runtime needed): if a nonce,
 capability check, or escaper is removed or reordered, `bun test` fails.
 
+## Plugin Check
+
+Before a release, run [Plugin Check](https://wordpress.org/plugins/plugin-check/)
+against the built zip (requires a local WordPress with the Plugin Check plugin):
+
+```bash
+unzip release/wporg/wp-sitemap-control.zip -d /tmp/pcp
+cp -r /tmp/pcp/wp-sitemap-control /path/to/wordpress/wp-content/plugins/pcp-tmp
+wp plugin check pcp-tmp --slug=wp-sitemap-control
+rm -rf /path/to/wordpress/wp-content/plugins/pcp-tmp
+```
+
+The goal is zero errors in plugin-owned code (vendored `includes/iworks/`
+libraries are upstream). Warnings on vendored code and query-performance
+notes are assessed per release.
+
 The GitHub updater has a behavioral suite (`tests/github.test.ts` +
 `tests/fixtures/github-class-test.php`): the real PHP class is loaded under
 `php` with a stubbed WordPress layer (no HTTP, no database) and tested for

@@ -89,8 +89,14 @@ function sitemap_control_activate() {
 }
 
 function sitemap_control_deactivate() {
-	global $sitemap_control_options;
-	$sitemap_control_options->deactivate();
+	/**
+	 * Data deletion happens in uninstall.php only (never on deactivation),
+	 * so users can deactivate the plugin without losing their configuration.
+	 */
+	global $wp_rewrite;
+	if ( isset( $wp_rewrite ) ) {
+		$wp_rewrite->flush_rules();
+	}
 }
 
 global $sitemap_control;
