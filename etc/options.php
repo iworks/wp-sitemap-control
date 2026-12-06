@@ -178,6 +178,15 @@ function sitemap_control_options() {
 		'classes'           => array( 'switch-button' ),
 		'description'       => __( 'Add the last modified date for entries.', 'wp-sitemap-control' ),
 	);
+	$options['index']['options'][] = array(
+		'name'              => 'respect_noindex_ssi',
+		'type'              => 'checkbox',
+		'th'                => __( 'Respect noindex (Simple SEO Improvements)', 'wp-sitemap-control' ),
+		'default'           => 0,
+		'sanitize_callback' => 'absint',
+		'classes'           => array( 'switch-button' ),
+		'description'       => __( 'Exclude entries marked "noindex" by the Simple SEO Improvements plugin from the sitemap.', 'wp-sitemap-control' ),
+	);
 	/**
 	 * Filter options
 	 *

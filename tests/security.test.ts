@@ -144,6 +144,30 @@ describe("excluded-posts lookup cache", () => {
 	test("uninstall removes the cache transient", () => {
 		expect(src("uninstall.php")).toContain("delete_transient( 'wpsmc_excluded_post_ids' )");
 	});
+
+	test("noindex integration is gated by its option, then a generic filter", () => {
+		const body = functionBody(main(), "get_excluded_post_ids");
+		expect(body).toContain("should_respect_noindex_integration");
+		expect(body).toContain("apply_filters( 'sitemap_control_excluded_post_ids'");
+		expect(body.indexOf("should_respect_noindex_integration")).toBeGreaterThan(
+			body.indexOf("new WP_Query"),
+		);
+		expect(body.indexOf("should_respect_noindex_integration")).toBeLessThan(
+			body.indexOf("set_transient"),
+		);
+	});
+
+	test("no SSI class is referenced in plugin-owned code", () => {
+		for (const rel of SOURCES) {
+			expect(src(rel)).not.toContain("iworks_simple_seo_improvements");
+		}
+	});
+
+	test("the respect_noindex_ssi option has a sanitize callback", () => {
+		const options = src("etc/options.php");
+		const entry = options.slice(options.indexOf("'respect_noindex_ssi'"));
+		expect(entry).toContain("'sanitize_callback' => 'absint'");
+	});
 });
 
 // ---------------------------------------------------------------------------

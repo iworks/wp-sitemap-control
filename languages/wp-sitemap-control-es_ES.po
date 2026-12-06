@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Plugins - Sitemap Control - Development (trunk)\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dev-wp-sitemap-"
 "control\n"
-"POT-Creation-Date: 2026-12-06T12:44:58+00:00\n"
+"POT-Creation-Date: 2026-12-06T12:55:51+00:00\n"
 "PO-Revision-Date: 2025-07-07 21:47:03+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-sitemap-control.php includes/iworks/class-wp-sitemap-control.php:484
-#: includes/iworks/class-wp-sitemap-control.php:716
+#: includes/iworks/class-wp-sitemap-control.php:747
 msgid "Sitemap Control"
 msgstr "Sitemap Control"
 
@@ -45,7 +45,7 @@ msgstr ""
 msgid "Sitemap"
 msgstr "Mapa del sitio"
 
-#: etc/options.php:38 etc/options.php:238
+#: etc/options.php:38 etc/options.php:247
 msgid "We are waiting for your message"
 msgstr ""
 
@@ -93,29 +93,39 @@ msgstr "Última modificación"
 msgid "Add the last modified date for entries."
 msgstr "Añade a los registros la fecha de la última modificación."
 
-#: etc/options.php:212
+#: etc/options.php:184
+msgid "Respect noindex (Simple SEO Improvements)"
+msgstr ""
+
+#: etc/options.php:188
+msgid ""
+"Exclude entries marked \"noindex\" by the Simple SEO Improvements plugin "
+"from the sitemap."
+msgstr ""
+
+#: etc/options.php:221
 msgid "Below are some links to help spread this plugin to other users"
 msgstr ""
 
-#: etc/options.php:214
+#: etc/options.php:223
 msgid "Give it a five stars on WordPress.org"
 msgstr ""
 
-#: etc/options.php:215
+#: etc/options.php:224
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/wp-sitemap-control/"
 msgstr ""
 
-#: etc/options.php:215
+#: etc/options.php:224
 msgid "Link to it so others can easily find it"
 msgstr ""
 
-#: etc/options.php:240
+#: etc/options.php:249
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/wp-sitemap-control/"
 msgstr ""
 
-#: etc/options.php:240
+#: etc/options.php:249
 msgid "WordPress Help Forum"
 msgstr ""
 
@@ -142,11 +152,11 @@ msgstr ""
 msgid "Exclude from sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:734
+#: includes/iworks/class-wp-sitemap-control.php:765
 msgid "WP Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:746
+#: includes/iworks/class-wp-sitemap-control.php:777
 msgid "URL"
 msgstr ""
 

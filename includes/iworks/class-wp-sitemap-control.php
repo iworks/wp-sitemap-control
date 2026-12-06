@@ -658,7 +658,10 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * using and populating the transient cache.
 	 *
 	 * An empty result is cached too, so sitemap requests on sites with
-	 * no exclusions never hit the lookup query.
+	 * no exclusions never hit the lookup query. When the
+	 * `respect_noindex_ssi` option is on, integrations (e.g. Simple SEO
+	 * Improvements noindex) may add IDs via the
+	 * `sitemap_control_excluded_post_ids` filter.
 	 *
 	 * @since 1.2.4
 	 *
@@ -680,10 +683,38 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		);
 		$query = new WP_Query( $local_args );
 		$ids   = isset( $query->posts ) ? array_map( 'intval', (array) $query->posts ) : array();
+		/**
+		 * Allow integrations to add excluded post IDs (e.g. entries
+		 * marked "noindex" by Simple SEO Improvements).
+		 *
+		 * Runs only when the `respect_noindex_ssi` option is on, so the
+		 * extra lookup happens solely on cache misses of the enabled
+		 * configuration.
+		 *
+		 * @since 1.2.4
+		 *
+		 * @param int[]  $ids       Excluded post IDs.
+		 * @param string $post_type Post type being queried.
+		 */
+		if ( $this->should_respect_noindex_integration() ) {
+			$ids = apply_filters( 'sitemap_control_excluded_post_ids', $ids, $post_type );
+		}
 		$cache = is_array( $cache ) ? $cache : array();
 		$cache[ $post_type ] = $ids;
 		set_transient( $this->cache_key, $cache, 12 * HOUR_IN_SECONDS );
 		return $ids;
+	}
+
+	/**
+	 * Check whether noindex integrations should contribute excluded IDs.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @return bool True when the `respect_noindex_ssi` option is on.
+	 */
+	private function should_respect_noindex_integration() {
+		$this->check_option_object();
+		return (bool) $this->options->get_option( 'respect_noindex_ssi' );
 	}
 
 	/**

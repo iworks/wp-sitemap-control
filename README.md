@@ -81,9 +81,19 @@ The sitemap exclusion lookup (excluded post IDs per post type, used in
 included, so sites without exclusions never run the lookup. The cache
 is flushed on `save_post`, `deleted_post`, and
 `added/updated/deleted_post_meta`; `uninstall.php` removes the
-transient. When adding new exclusion sources (e.g. noindex bridges),
-fold them into the same cached lookup rather than adding a second
-per-request query.
+transient. When adding new exclusion sources, fold them into the same
+cached lookup rather than adding a second per-request query.
+
+### Integrations
+
+Other plugins can contribute excluded post IDs via the
+`sitemap_control_excluded_post_ids` filter (args: `int[] $ids`,
+`string $post_type`). The filter only fires on cache misses and only
+when the **"Respect noindex (Simple SEO Improvements)"** option is on;
+merge your IDs and return the array. Simple SEO Improvements 2.4.0+
+uses it to exclude entries marked `noindex`. Any post-meta your
+callback relies on is already covered by the cache invalidation hooks
+above (they fire on all post-meta changes).
 
 ## Plugin Check
 
