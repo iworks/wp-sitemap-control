@@ -125,6 +125,11 @@ describe("resolveExcludes", () => {
 			expect(excludes).toContain("**/node_modules/**");
 			expect(excludes).toContain("**/README.md");
 			expect(excludes).toContain("**/LICENSE*");
+			// tooling configs must never ship
+			expect(excludes).toContain("**/bunfig.toml");
+			expect(excludes).toContain("**/bun.lock");
+			expect(excludes).toContain("**/build.ts");
+			expect(excludes).toContain("**/tests/**");
 		}
 	});
 });

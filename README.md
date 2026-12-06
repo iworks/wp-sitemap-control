@@ -51,7 +51,10 @@ and pull request:
   configuration: nonce + capability checks on every state-changing handler
   (in the correct order), output escaping, safe HTTP transport, absence of
   dangerous sinks (`eval`, `unserialize`, raw queries), direct-access guards,
-  and sanitize callbacks on every option.
+  and sanitize callbacks on every option. Also guards the excluded-posts
+  lookup cache: the sitemap query-args filter must read via the cached
+  helper (never a direct `WP_Query`), empty results must be cached too,
+  and all five invalidation hooks must be registered.
 
 The security suite is source-level (no WordPress runtime needed): if a nonce,
 capability check, or escaper is removed or reordered, `bun test` fails.
@@ -69,6 +72,18 @@ All plugin-owned PHP files follow the WordPress PHP documentation standard:
 
 Run `php -l` on touched files after editing; `bun run build` re-runs the
 full test suite before packaging.
+
+## Performance
+
+The sitemap exclusion lookup (excluded post IDs per post type, used in
+`wp_sitemaps_posts_query_args`) is cached in the
+`wpsmc_excluded_post_ids` transient for 12 hours — empty results
+included, so sites without exclusions never run the lookup. The cache
+is flushed on `save_post`, `deleted_post`, and
+`added/updated/deleted_post_meta`; `uninstall.php` removes the
+transient. When adding new exclusion sources (e.g. noindex bridges),
+fold them into the same cached lookup rather than adding a second
+per-request query.
 
 ## Plugin Check
 

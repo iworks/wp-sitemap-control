@@ -68,6 +68,15 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	private $meta_name;
 
 	/**
+	 * Transient key holding the cached excluded-post-IDs map
+	 * (post type => IDs), so sitemap requests skip the lookup query.
+	 *
+	 * @since 1.2.4
+	 * @var string
+	 */
+	private $cache_key = 'wpsmc_excluded_post_ids';
+
+	/**
 	 * Register hooks and load modular classes.
 	 *
 	 * @since 1.0.0
@@ -89,6 +98,16 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		add_action( 'load-settings_page_wpsmc_index', array( $this, 'admin_enqueue' ) );
 		add_action( 'save_post', array( $this, 'save_data' ) );
 		add_filter( 'wp_sitemaps_posts_query_args', array( $this, 'filter_wp_sitemaps_posts_query_args' ), 10, 2 );
+		/**
+		 * Invalidate the excluded-posts cache on any post/meta change.
+		 *
+		 * @since 1.2.4
+		 */
+		add_action( 'save_post', array( $this, 'flush_excluded_post_ids_cache' ), 1 );
+		add_action( 'deleted_post', array( $this, 'flush_excluded_post_ids_cache' ) );
+		add_action( 'added_post_meta', array( $this, 'flush_excluded_post_ids_cache' ) );
+		add_action( 'updated_post_meta', array( $this, 'flush_excluded_post_ids_cache' ) );
+		add_action( 'deleted_post_meta', array( $this, 'flush_excluded_post_ids_cache' ) );
 		/**
 		 * hooks
 		 */
@@ -616,8 +635,9 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	/**
 	 * Exclude posts marked "exclude" from the sitemap query.
 	 *
-	 * Runs a lookup for excluded posts of the given type and adds them
-	 * to `post__not_in`.
+	 * Adds the excluded posts of the given type to `post__not_in`. The
+	 * lookup runs once per post type and is cached in a transient; the
+	 * cache is flushed on any post or post-meta change.
 	 *
 	 * @since 1.0.2
 	 *
@@ -626,6 +646,30 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * @return array Modified query args.
 	 */
 	public function filter_wp_sitemaps_posts_query_args( $args, $post_type ) {
+		$excluded_ids = $this->get_excluded_post_ids( $post_type );
+		if ( ! empty( $excluded_ids ) ) {
+			$args['post__not_in'] = $excluded_ids;
+		}
+		return $args;
+	}
+
+	/**
+	 * Get the IDs of posts excluded from the sitemap for a post type,
+	 * using and populating the transient cache.
+	 *
+	 * An empty result is cached too, so sitemap requests on sites with
+	 * no exclusions never hit the lookup query.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @param string $post_type Post type being queried.
+	 * @return int[] Excluded post IDs (possibly empty).
+	 */
+	private function get_excluded_post_ids( $post_type ) {
+		$cache = get_transient( $this->cache_key );
+		if ( is_array( $cache ) && array_key_exists( $post_type, $cache ) ) {
+			return array_map( 'intval', $cache[ $post_type ] );
+		}
 		$local_args = array(
 			'fields'      => 'ids',
 			'meta_key'    => $this->meta_name,
@@ -634,11 +678,26 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 			'post_status' => 'any',
 			'post_type'   => $post_type,
 		);
-		$query      = new WP_Query( $local_args );
-		if ( isset( $query->posts ) && ! empty( $query->posts ) ) {
-			$args['post__not_in'] = $query->posts;
-		}
-		return $args;
+		$query = new WP_Query( $local_args );
+		$ids   = isset( $query->posts ) ? array_map( 'intval', (array) $query->posts ) : array();
+		$cache = is_array( $cache ) ? $cache : array();
+		$cache[ $post_type ] = $ids;
+		set_transient( $this->cache_key, $cache, 12 * HOUR_IN_SECONDS );
+		return $ids;
+	}
+
+	/**
+	 * Flush the excluded-post-IDs cache.
+	 *
+	 * Hooked to post and post-meta changes so sitemap exclusions stay
+	 * in sync without running the lookup on every request.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @return void
+	 */
+	public function flush_excluded_post_ids_cache() {
+		delete_transient( $this->cache_key );
 	}
 
 	/**

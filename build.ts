@@ -166,6 +166,7 @@ const BASE_EXCLUDES = [
 	"**/package.json",
 	"**/package-lock.json",
 	"**/bun.lock",
+	"**/bunfig.toml",
 	"**/AGENTS.md",
 	"**/CLAUDE.md",
 	"**/GEMINI.md",

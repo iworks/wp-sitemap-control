@@ -191,11 +191,11 @@ class iworks_wp_sitemap_control_base {
 							$extra .= sprintf( ' min="%d" ', intval( $data[ $extra_key ] ) );
 						}
 					}
-					printf( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $extra is fully escaped at build time (esc_attr/intval above).
+					printf(
 						'<input type="number" name="%s" value="%d" %s />',
 						esc_attr( $key ),
 						intval( $value ),
-						$extra
+						$extra // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $extra is fully escaped at build time (esc_attr/intval above).
 					);
 					break;
 				case 'date':

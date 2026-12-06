@@ -112,6 +112,41 @@ describe("per-post sitemap-exclusion save", () => {
 });
 
 // ---------------------------------------------------------------------------
+// Excluded-posts cache (performance)
+// ---------------------------------------------------------------------------
+
+describe("excluded-posts lookup cache", () => {
+	const main = () => src("includes/iworks/class-wp-sitemap-control.php");
+
+	test("sitemap query-args filter reads from the cache helper, not WP_Query directly", () => {
+		const body = functionBody(main(), "filter_wp_sitemaps_posts_query_args");
+		expect(body).toContain("get_excluded_post_ids");
+		expect(body).not.toContain("new WP_Query");
+	});
+
+	test("get_excluded_post_ids caches results, including empty sets", () => {
+		const body = functionBody(main(), "get_excluded_post_ids");
+		expect(body).toContain("get_transient");
+		expect(body).toContain("set_transient");
+		expect(body.indexOf("get_transient")).toBeLessThan(body.indexOf("new WP_Query"));
+		expect(body.indexOf("array_key_exists")).toBeLessThan(body.indexOf("new WP_Query"));
+	});
+
+	test("cache is flushed on post and post-meta changes", () => {
+		const file = main();
+		for (const hook of ["save_post", "deleted_post", "added_post_meta", "updated_post_meta", "deleted_post_meta"]) {
+			expect(file).toContain(`add_action( '${hook}', array( $this, 'flush_excluded_post_ids_cache' )`);
+		}
+		const body = functionBody(main(), "flush_excluded_post_ids_cache");
+		expect(body).toContain("delete_transient");
+	});
+
+	test("uninstall removes the cache transient", () => {
+		expect(src("uninstall.php")).toContain("delete_transient( 'wpsmc_excluded_post_ids' )");
+	});
+});
+
+// ---------------------------------------------------------------------------
 // Output escaping
 // ---------------------------------------------------------------------------
 

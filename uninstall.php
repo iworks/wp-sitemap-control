@@ -57,6 +57,11 @@ function wpsmc_uninstall_delete_data() {
 	 * Delete the per-term exclusion meta.
 	 */
 	delete_metadata( 'term', 0, 'exclude_from_sitemap', '', true );
+
+	/**
+	 * Delete the excluded-post-IDs cache.
+	 */
+	delete_transient( 'wpsmc_excluded_post_ids' );
 }
 
 wpsmc_uninstall_delete_data();

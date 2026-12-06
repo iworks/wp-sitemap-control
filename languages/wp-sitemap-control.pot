@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T12:05:56+00:00\n"
+"POT-Creation-Date: 2026-12-06T12:44:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "language-team: iWorks <support@iworks.pl>\n"
@@ -18,8 +18,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-sitemap-control.php
-#: includes/iworks/class-wp-sitemap-control.php:465
-#: includes/iworks/class-wp-sitemap-control.php:657
+#: includes/iworks/class-wp-sitemap-control.php:484
+#: includes/iworks/class-wp-sitemap-control.php:716
 msgid "Sitemap Control"
 msgstr ""
 
@@ -128,34 +128,34 @@ msgstr ""
 msgid "WordPress Help Forum"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:151
+#: includes/iworks/class-wp-sitemap-control.php:170
 msgctxt "sitemap tag title in html head"
 msgid "Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:344
+#: includes/iworks/class-wp-sitemap-control.php:363
 msgid "Settings"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:348
+#: includes/iworks/class-wp-sitemap-control.php:367
 msgid "Donate"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:525
+#: includes/iworks/class-wp-sitemap-control.php:544
 msgid "Include in sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:535
+#: includes/iworks/class-wp-sitemap-control.php:554
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:128
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:152
 msgid "Exclude from sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:675
+#: includes/iworks/class-wp-sitemap-control.php:734
 msgid "WP Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:687
+#: includes/iworks/class-wp-sitemap-control.php:746
 msgid "URL"
 msgstr ""
 
