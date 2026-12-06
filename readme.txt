@@ -21,6 +21,7 @@ Sitemap Control allows you to easily manage which post types and taxonomies are 
 - Exclude individual entries, such as the Privacy Policy page, from the sitemap.
 - Bulk actions ("Exclude from sitemap" / "Include in sitemap"), a "Sitemap" column, quick edit, and one-click row actions on the entries and terms list tables.
 - Optional integration with [Simple SEO Improvements][]: entries marked "noindex" are automatically excluded from the sitemap.
+- Search-engine notifications: "Sitemap:" line in robots.txt and IndexNow pings (Bing, Yandex, Seznam, Naver, Yep) when entries change.
 - Include or exclude the authors (users) sitemap.
 - Optionally add the last modified date (`lastmod`) to sitemap entries.
 - Fast on large sites: exclusion lookups are cached and invalidated automatically when content changes.
@@ -115,6 +116,7 @@ Project maintained on github at [iworks/wp-sitemap-control](https://github.com/i
 * **Performance**: The sitemap exclusion lookup is now cached in a transient (invalidated on post and meta changes) instead of running a query on every sitemap request.
 * **Security**: Added nonce verification and a capability check (`edit_term`) when saving the term "exclude from sitemap" setting, preventing CSRF.
 * **Security**: The per-entry "exclude from sitemap" meta is now saved only after checking `edit_post` capability, autosaves, and revisions.
+* **New**: Search-engine integration: a "Sitemap:" line is added to robots.txt (used by Google, Bing, and others to discover the sitemap), and changed entries are pushed to IndexNow (Bing, Yandex, Seznam, Naver, Yep). Both are separate switches in the settings.
 * **Dependencies**: Updated the [iWorks Options module][] to version 3.1.2 and the [iWorks Rate module][] to version 2.3.3.
 * **Fix**: The GitHub updater no longer interferes with updates of other plugins or themes - it only acts on its own upgrade and no longer moves unrelated download directories.
 * **Fix**: Hardened the updater HTTP transport (`wp_safe_remote_get` with a timeout) and fixed the plugin details popup path.

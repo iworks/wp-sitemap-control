@@ -62,6 +62,9 @@ function wp_sitemap_control_uninstall_delete_data() {
 	 * Delete the excluded-post-IDs cache.
 	 */
 	delete_transient( 'wpsmc_excluded_post_ids' );
+	delete_transient( 'wpsmc_indexnow_queue' );
+	delete_transient( 'wpsmc_indexnow_lock' );
+	wp_clear_scheduled_hook( 'wpsmc_indexnow_submit' );
 }
 
 wp_sitemap_control_uninstall_delete_data();

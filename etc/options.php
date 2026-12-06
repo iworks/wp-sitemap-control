@@ -188,6 +188,33 @@ function sitemap_control_options() {
 		'description'       => __( 'Exclude entries marked "noindex" by the Simple SEO Improvements plugin from the sitemap.', 'wp-sitemap-control' ),
 	);
 	/**
+	 * Search engines
+	 *
+	 * @since 1.2.4
+	 */
+	$options['index']['options'][] = array(
+		'type'  => 'heading',
+		'label' => __( 'Search engines', 'wp-sitemap-control' ),
+	);
+	$options['index']['options'][] = array(
+		'name'              => 'robots_txt_sitemap',
+		'type'              => 'checkbox',
+		'th'                => __( 'Sitemap line in robots.txt', 'wp-sitemap-control' ),
+		'default'           => 1,
+		'sanitize_callback' => 'absint',
+		'classes'           => array( 'switch-button' ),
+		'description'       => __( 'Add a "Sitemap:" line to robots.txt pointing to wp-sitemap.xml. Used by Google, Bing, and other search engines to discover the sitemap.', 'wp-sitemap-control' ),
+	);
+	$options['index']['options'][] = array(
+		'name'              => 'indexnow',
+		'type'              => 'checkbox',
+		'th'                => __( 'IndexNow notifications', 'wp-sitemap-control' ),
+		'default'           => 1,
+		'sanitize_callback' => 'absint',
+		'classes'           => array( 'switch-button' ),
+		'description'       => __( 'Notify IndexNow search engines (Bing, Yandex, Seznam, Naver, Yep) when entries change. Google does not participate; it reads the sitemap and the robots.txt line above.', 'wp-sitemap-control' ),
+	);
+	/**
 	 * Filter options
 	 *
 	 * @since 1.1.3

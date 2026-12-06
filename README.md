@@ -102,6 +102,26 @@ uses it to exclude entries marked `noindex`. Any post-meta your
 callback relies on is already covered by the cache invalidation hooks
 above (they fire on all post-meta changes).
 
+### Search engines
+
+New module `class-iworks-wp-sitemap-control-search-engines.php`:
+
+- **robots.txt** — appends `Sitemap: <home>/wp-sitemap.xml` via the core
+  `robots_txt` filter (public sites only, no duplicate lines). Option:
+  `robots_txt_sitemap` (default on).
+- **IndexNow** — changed/deleted entry URLs are queued (deduplicated,
+  capped at the 10 000-URL protocol limit), batched through a single
+  60-second cron event (`wpsmc_indexnow_submit`), and submitted to
+  `api.indexnow.org` via `wp_safe_remote_post`. Only URLs under
+  `home_url()` are accepted, validated both at enqueue and submit time.
+  The verification key is generated lazily, stored as an option, and
+  served at `/{key}.txt` on an exact `hash_equals` match. Option:
+  `indexnow` (default on).
+- Legacy Google/Bing sitemap-ping endpoints are deprecated (404/410)
+  and intentionally not used; hooks `sitemap_control_indexnow_submitted`
+  (code, urls, response) allow logging.
+- Uninstall clears the queue/lock transients and the scheduled event.
+
 ## Plugin Check
 
 Before a release, run [Plugin Check](https://wordpress.org/plugins/plugin-check/)

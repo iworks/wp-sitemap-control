@@ -17,11 +17,13 @@ const ROOT = path.resolve(import.meta.dir, "..");
 /** Plugin-owned sources only — vendored iWorks libs are out of scope. */
 const SOURCES = [
 	"wp-sitemap-control.php",
+	"uninstall.php",
+	"etc/options.php",
 	"includes/iworks/class-wp-sitemap-control-base.php",
 	"includes/iworks/class-wp-sitemap-control.php",
 	"includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-github.php",
 	"includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php",
-	"etc/options.php",
+	"includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-search-engines.php",
 ];
 
 const src = (rel: string) => readFileSync(path.join(ROOT, rel), "utf8");
@@ -251,6 +253,65 @@ describe("bulk exclusion", () => {
 		expect(body).toMatch(/current_user_can\(\s*'edit_term',\s*\$term_id\s*\)/);
 		expect(body).toContain("sanitize_key");
 		expect(body).toContain("wp_safe_redirect");
+	});
+});
+
+// ---------------------------------------------------------------------------
+// Search-engine integration: robots.txt + IndexNow
+// ---------------------------------------------------------------------------
+
+describe("search engines: robots.txt + IndexNow", () => {
+	const se = () =>
+		src("includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-search-engines.php");
+
+	test("robots.txt line is added via the core robots_txt filter, public sites only", () => {
+		expect(se()).toContain("add_filter( 'robots_txt'");
+		const body = functionBody(se(), "robots_txt");
+		expect(body.indexOf("$public")).toBeLessThan(body.indexOf("home_url"));
+		expect(body).toContain("wp-sitemap.xml");
+	});
+
+	test("IndexNow requests are safe, timed, and allowlisted to the endpoint host", () => {
+		const file = se();
+		expect(file).toContain("wp_safe_remote_post");
+		expect(file).not.toMatch(/(?<!safe_)wp_remote_post/);
+		expect(file).toContain("api.indexnow.org");
+		expect(functionBody(se(), "submit_queue")).toContain("'timeout'");
+	});
+
+	test("the key file is served only on an exact, constant-time key match", () => {
+		const body = functionBody(se(), "serve_key_file");
+		expect(body).toContain("hash_equals");
+		expect(body).toContain("exit");
+	});
+
+	test("the stored key format is validated before use", () => {
+		const body = functionBody(se(), "get_key");
+		expect(body).toMatch(/\[0-9A-Za-z-\]\{8,128\}/);
+		expect(body).toContain("wp_generate_password");
+	});
+
+	test("only this site's URLs are queued and submitted", () => {
+		const queue = functionBody(se(), "queue");
+		expect(queue).toContain("strpos( $url, $home )");
+		const submit = functionBody(se(), "submit_queue");
+		expect(submit).toContain("strpos( $url, $home )");
+	});
+
+	test("cron submissions are batched via a single scheduled event", () => {
+		const file = se();
+		expect(file).toContain("wp_schedule_single_event");
+		expect(file).toContain("wpsmc_indexnow_submit");
+	});
+
+	test("new options have sanitize callbacks", () => {
+		const file = src("etc/options.php");
+		for (const name of ["robots_txt_sitemap", "indexnow"]) {
+			const index = file.indexOf(`'name'              => '${name}'`);
+			expect(index).toBeGreaterThan(-1);
+			const chunk = file.slice(index, index + 300);
+			expect(chunk).toContain("'sanitize_callback' => 'absint'");
+		}
 	});
 });
 
@@ -513,7 +574,8 @@ describe("bootstrap hardening", () => {
 	test("every PHP file guards against direct access", () => {
 		for (const rel of SOURCES) {
 			const file = src(rel);
-			expect(/ABSPATH|WPINC/.test(file)).toBe(true);
+			// uninstall.php is guarded by the core WP_UNINSTALL_PLUGIN constant.
+			expect(/ABSPATH|WPINC|WP_UNINSTALL_PLUGIN/.test(file)).toBe(true);
 		}
 	});
 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T15:29:29+00:00\n"
+"POT-Creation-Date: 2026-12-06T15:37:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "language-team: iWorks <support@iworks.pl>\n"
@@ -18,8 +18,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-sitemap-control.php
-#: includes/iworks/class-wp-sitemap-control.php:787
-#: includes/iworks/class-wp-sitemap-control.php:1053
+#: includes/iworks/class-wp-sitemap-control.php:788
+#: includes/iworks/class-wp-sitemap-control.php:1054
 msgid "Sitemap Control"
 msgstr ""
 
@@ -44,14 +44,14 @@ msgid "AUTHOR_URI"
 msgstr ""
 
 #: etc/options.php:30
-#: includes/iworks/class-wp-sitemap-control.php:352
-#: includes/iworks/class-wp-sitemap-control.php:402
+#: includes/iworks/class-wp-sitemap-control.php:353
+#: includes/iworks/class-wp-sitemap-control.php:403
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:339
 msgid "Sitemap"
 msgstr ""
 
 #: etc/options.php:38
-#: etc/options.php:247
+#: etc/options.php:274
 msgid "We are waiting for your message"
 msgstr ""
 
@@ -112,41 +112,61 @@ msgstr ""
 msgid "Exclude entries marked \"noindex\" by the Simple SEO Improvements plugin from the sitemap."
 msgstr ""
 
-#: etc/options.php:221
+#: etc/options.php:197
+msgid "Search engines"
+msgstr ""
+
+#: etc/options.php:202
+msgid "Sitemap line in robots.txt"
+msgstr ""
+
+#: etc/options.php:206
+msgid "Add a \"Sitemap:\" line to robots.txt pointing to wp-sitemap.xml. Used by Google, Bing, and other search engines to discover the sitemap."
+msgstr ""
+
+#: etc/options.php:211
+msgid "IndexNow notifications"
+msgstr ""
+
+#: etc/options.php:215
+msgid "Notify IndexNow search engines (Bing, Yandex, Seznam, Naver, Yep) when entries change. Google does not participate; it reads the sitemap and the robots.txt line above."
+msgstr ""
+
+#: etc/options.php:248
 msgid "Below are some links to help spread this plugin to other users"
 msgstr ""
 
-#: etc/options.php:223
+#: etc/options.php:250
 msgid "Give it a five stars on WordPress.org"
 msgstr ""
 
-#: etc/options.php:224
+#: etc/options.php:251
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/wp-sitemap-control/"
 msgstr ""
 
-#: etc/options.php:224
+#: etc/options.php:251
 msgid "Link to it so others can easily find it"
 msgstr ""
 
-#: etc/options.php:249
+#: etc/options.php:276
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/wp-sitemap-control/"
 msgstr ""
 
-#: etc/options.php:249
+#: etc/options.php:276
 msgid "WordPress Help Forum"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:170
+#: includes/iworks/class-wp-sitemap-control.php:171
 msgctxt "sitemap tag title in html head"
 msgid "Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:303
-#: includes/iworks/class-wp-sitemap-control.php:405
-#: includes/iworks/class-wp-sitemap-control.php:522
-#: includes/iworks/class-wp-sitemap-control.php:857
+#: includes/iworks/class-wp-sitemap-control.php:304
+#: includes/iworks/class-wp-sitemap-control.php:406
+#: includes/iworks/class-wp-sitemap-control.php:523
+#: includes/iworks/class-wp-sitemap-control.php:858
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:133
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:207
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:265
@@ -154,50 +174,50 @@ msgstr ""
 msgid "Exclude from sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:304
-#: includes/iworks/class-wp-sitemap-control.php:404
-#: includes/iworks/class-wp-sitemap-control.php:521
-#: includes/iworks/class-wp-sitemap-control.php:847
+#: includes/iworks/class-wp-sitemap-control.php:305
+#: includes/iworks/class-wp-sitemap-control.php:405
+#: includes/iworks/class-wp-sitemap-control.php:522
+#: includes/iworks/class-wp-sitemap-control.php:848
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:134
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:206
 msgid "Include in sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:375
+#: includes/iworks/class-wp-sitemap-control.php:376
 msgctxt "sitemap state in list table"
 msgid "Excluded"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:376
+#: includes/iworks/class-wp-sitemap-control.php:377
 msgctxt "sitemap state in list table"
 msgid "Included"
 msgstr ""
 
 #. translators: %d: number of entries updated.
-#: includes/iworks/class-wp-sitemap-control.php:430
+#: includes/iworks/class-wp-sitemap-control.php:431
 #, php-format
 msgid "%d entry sitemap state updated."
 msgid_plural "%d entries sitemap state updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/iworks/class-wp-sitemap-control.php:547
+#: includes/iworks/class-wp-sitemap-control.php:548
 msgid "You are not allowed to edit this entry."
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:666
+#: includes/iworks/class-wp-sitemap-control.php:667
 msgid "Settings"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:670
+#: includes/iworks/class-wp-sitemap-control.php:671
 msgid "Donate"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:1071
+#: includes/iworks/class-wp-sitemap-control.php:1072
 msgid "WP Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:1083
+#: includes/iworks/class-wp-sitemap-control.php:1084
 msgid "URL"
 msgstr ""
 
