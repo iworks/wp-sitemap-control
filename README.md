@@ -34,6 +34,15 @@ bun test           # run unit tests
 
 ## Tests
 
+CI runs on GitHub Actions (`.github/workflows/tests.yml`) on every push
+and pull request:
+
+- **`unit-tests`** — `bun test` matrix on PHP 8.3–8.6 (security-supported
+  per [php.net/supported-versions.php](https://www.php.net/supported-versions.php)),
+  so the GitHub-updater behavioral suite runs with real PHP.
+- **`lint-minimum-php`** — syntax-only `php -l` pass on the declared
+  minimum (PHP 8.0), which is EOL and cannot run the suite.
+
 `bun test` runs the suites in `tests/`:
 
 - **build.test.ts** — placeholder substitution, per-target release excludes
