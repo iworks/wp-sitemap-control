@@ -47,6 +47,13 @@ bun test           # run unit tests
 The security suite is source-level (no WordPress runtime needed): if a nonce,
 capability check, or escaper is removed or reordered, `bun test` fails.
 
+The GitHub updater has a behavioral suite (`tests/github.test.ts` +
+`tests/fixtures/github-class-test.php`): the real PHP class is loaded under
+`php` with a stubbed WordPress layer (no HTTP, no database) and tested for
+update offering/downgrade protection, popup gating, upgrade scoping
+(other plugins' upgrades are never touched), and hook registration. The
+suite skips automatically when PHP is not available.
+
 Release zips get version placeholders (version, tagline, tested-up-to) filled
 from `package.json` and an `index.php` guard in every directory.
 
