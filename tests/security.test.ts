@@ -171,6 +171,230 @@ describe("excluded-posts lookup cache", () => {
 });
 
 // ---------------------------------------------------------------------------
+// Bulk exclusion (list tables)
+// ---------------------------------------------------------------------------
+
+describe("bulk exclusion", () => {
+	const main = () => src("includes/iworks/class-wp-sitemap-control.php");
+	const tax = () =>
+		src("includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php");
+
+	test("post bulk handler checks edit_post per ID before writing meta", () => {
+		const body = functionBody(main(), "handle_bulk_actions");
+		expect(body).toMatch(/current_user_can\(\s*'edit_post',\s*\$post_id\s*\)/);
+		expect(body.indexOf("current_user_can")).toBeLessThan(body.indexOf("update_post_meta"));
+		expect(body).toContain("absint");
+	});
+
+	test("post bulk actions only process known slugs", () => {
+		const body = functionBody(main(), "handle_bulk_actions");
+		expect(body).toMatch(/in_array\(\s*\$doaction,\s*array\(\s*'wpsmc_exclude',\s*'wpsmc_include'/);
+	});
+
+	test("quick edit reuses the metabox nonce and meta name", () => {
+		const body = functionBody(main(), "quick_edit_box");
+		expect(body).toContain("add_nonce");
+		expect(body).toContain("esc_attr( $this->meta_name )");
+	});
+
+	test("quick edit renders only for enabled post types", () => {
+		const body = functionBody(main(), "quick_edit_box");
+		expect(body).toContain("get_bulk_post_types");
+	});
+
+	test("column output is escaped and exposes the value for quick edit", () => {
+		const body = functionBody(main(), "column_content");
+		expect(body).toContain("esc_attr( $value )");
+		expect(body).toContain("esc_html(");
+		expect(body).toContain("wpsmc-value");
+	});
+
+	test("bulk result notice reads the count via filter_input and escapes output", () => {
+		const body = functionBody(main(), "admin_notice_bulk");
+		expect(body).toContain("filter_input( INPUT_GET, 'wpsmc_bulk', FILTER_VALIDATE_INT )");
+		expect(body).toContain("esc_html");
+	});
+
+	test("term bulk handler checks edit_term per ID and uses term meta", () => {
+		const body = functionBody(tax(), "handle_term_bulk_actions");
+		expect(body).toMatch(/current_user_can\(\s*'edit_term',\s*\$term_id\s*\)/);
+		expect(body.indexOf("current_user_can")).toBeLessThan(body.indexOf("update_term_meta"));
+		expect(body).toContain("absint");
+	});
+
+	test("term bulk actions only process known slugs", () => {
+		const body = functionBody(tax(), "handle_term_bulk_actions");
+		expect(body).toMatch(
+			/in_array\(\s*\$doaction,\s*array\(\s*'wpsmc_exclude_term',\s*'wpsmc_include_term'/,
+		);
+	});
+
+	test("post row action link is nonced, capability-gated, and escaped", () => {
+		const body = functionBody(main(), "add_row_actions");
+		expect(body).toMatch(/current_user_can\(\s*'edit_post',\s*\$post->ID\s*\)/);
+		expect(body).toContain("wp_nonce_url");
+		expect(body).toContain("esc_url");
+		expect(body).toContain("get_bulk_post_types");
+	});
+
+	test("post row-action handler verifies nonce and capability before meta write", () => {
+		const body = functionBody(main(), "handle_post_row_action");
+		expect(body.indexOf("check_admin_referer")).toBeLessThan(body.indexOf("update_post_meta"));
+		expect(body).toMatch(/current_user_can\(\s*'edit_post',\s*\$post_id\s*\)/);
+		expect(body).toContain("wp_safe_redirect");
+	});
+
+	test("term row-action handler verifies nonce, taxonomy allowlist, and capability", () => {
+		const body = functionBody(tax(), "handle_term_row_action");
+		expect(body.indexOf("check_admin_referer")).toBeLessThan(body.indexOf("update_term_meta"));
+		expect(body).toContain("get_available_taxonomies");
+		expect(body).toMatch(/current_user_can\(\s*'edit_term',\s*\$term_id\s*\)/);
+		expect(body).toContain("sanitize_key");
+		expect(body).toContain("wp_safe_redirect");
+	});
+});
+
+// ---------------------------------------------------------------------------
+// Include/exclude fields: full security sweep
+// ---------------------------------------------------------------------------
+
+describe("include/exclude fields security sweep", () => {
+	const main = () => src("includes/iworks/class-wp-sitemap-control.php");
+	const tax = () =>
+		src("includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php");
+
+	test("every accepted value comes from the allowlist regex", () => {
+		const body = functionBody(main(), "sanitize_include_exclude_value");
+		expect(body).toMatch(/\^\(include\|exclude\)\$/);
+		expect(body).toContain("return 'include'"); // empty/invalid fall back to default
+	});
+
+	test("posts: all write paths store only allowlisted values", () => {
+		// metabox save: sanitized before write
+		const save = functionBody(main(), "save_data");
+		expect(save.indexOf("sanitize_include_exclude_value")).toBeLessThan(
+			save.indexOf("update_single_post_meta"),
+		);
+		// bulk handler: literal 'exclude' only, include deletes the meta
+		const bulk = functionBody(main(), "handle_bulk_actions");
+		expect(bulk).toContain("update_post_meta( $post_id, $this->meta_name, 'exclude' )");
+		expect(bulk).toContain("delete_post_meta( $post_id, $this->meta_name )");
+		// row-action toggle: writes via the same sanitized reader
+		const toggle = functionBody(main(), "handle_post_row_action");
+		expect(toggle).toContain("get_include_exclude_value_by_post_meta");
+	});
+
+	test("terms: all write paths store only allowlisted values", () => {
+		// term form save: literal '1' or delete
+		const save = functionBody(tax(), "save_taxonomy_meta");
+		expect(save).toContain("update_term_meta( $term_id, $this->exclude_meta_key, '1' )");
+		expect(save).toContain("delete_term_meta( $term_id, $this->exclude_meta_key )");
+		// bulk handler: same literals
+		const bulk = functionBody(tax(), "handle_term_bulk_actions");
+		expect(bulk).toContain("update_term_meta( $term_id, $this->exclude_meta_key, '1' )");
+		expect(bulk).toContain("delete_term_meta( $term_id, $this->exclude_meta_key )");
+	});
+
+	test("every include/exclude write handler checks a capability", () => {
+		for (const [file, fn, cap] of [
+			[main(), "save_data", "edit_post"],
+			[main(), "handle_bulk_actions", "edit_post"],
+			[main(), "handle_post_row_action", "edit_post"],
+			[tax(), "save_taxonomy_meta", "edit_term"],
+			[tax(), "handle_term_bulk_actions", "edit_term"],
+			[tax(), "handle_term_row_action", "edit_term"],
+		] as const) {
+			expect(functionBody(file, fn)).toMatch(new RegExp(`current_user_can\\(\\s*'${cap}'`));
+		}
+	});
+
+	test("every include/exclude write handler verifies a nonce (bulk delegates to core)", () => {
+		expect(functionBody(main(), "save_data")).toContain("check_nonce");
+		expect(functionBody(main(), "handle_post_row_action")).toContain(
+			"check_admin_referer( 'wpsmc_toggle_post' )",
+		);
+		const save = functionBody(tax(), "save_taxonomy_meta");
+		expect(save).toContain("wp_verify_nonce");
+		expect(save).toContain("sanitize_text_field( wp_unslash(");
+		expect(functionBody(tax(), "handle_term_row_action")).toContain(
+			"check_admin_referer( 'wpsmc_toggle_term' )",
+		);
+		// bulk handlers rely on core's bulk-posts / bulk-tags checks: documented
+		expect(main()).toContain("`bulk-posts` nonce");
+		expect(tax()).toContain("`bulk-tags` nonce");
+	});
+
+	test("the nonce is verified before any meta write in every handler", () => {
+		const save = functionBody(main(), "save_data");
+		expect(save.indexOf("check_nonce")).toBeLessThan(save.indexOf("update_single_post_meta"));
+		const termSave = functionBody(tax(), "save_taxonomy_meta");
+		expect(termSave.indexOf("wp_verify_nonce")).toBeLessThan(termSave.indexOf("update_term_meta"));
+		const postToggle = functionBody(main(), "handle_post_row_action");
+		expect(postToggle.indexOf("check_admin_referer")).toBeLessThan(
+			postToggle.indexOf("update_post_meta"),
+		);
+		const termToggle = functionBody(tax(), "handle_term_row_action");
+		expect(termToggle.indexOf("check_admin_referer")).toBeLessThan(
+			termToggle.indexOf("update_term_meta"),
+		);
+	});
+
+	test("the metabox meta name is always escaped when printed", () => {
+		const box = functionBody(main(), "meta_box_html");
+		expect((box.match(/esc_attr\( \$this->meta_name \)/g) ?? []).length).toBe(2);
+		expect((box.match(/checked\(/g) ?? []).length).toBe(2);
+		const quickEdit = functionBody(main(), "quick_edit_box");
+		expect(quickEdit).toContain("esc_attr( $this->meta_name )");
+	});
+
+	test("include/exclude state columns and row actions escape their output", () => {
+		const column = functionBody(main(), "column_content");
+		expect(column).toContain("esc_attr( $value )");
+		expect(column).toContain("esc_html(");
+		for (const [file, fn] of [
+			[main(), "add_row_actions"],
+			[tax(), "add_term_row_actions"],
+		] as const) {
+			const body = functionBody(file, fn);
+			expect(body).toContain("esc_url( $url )");
+			expect(body).toContain("esc_html(");
+		}
+		const termColumn = functionBody(tax(), "manage_term_column");
+		expect((termColumn.match(/esc_attr__/g) ?? []).length).toBe(2);
+	});
+
+	test("meta names are prefixed via sanitize_title, keys are constants", () => {
+		const base = src("includes/iworks/class-wp-sitemap-control-base.php");
+		expect(functionBody(base, "get_meta_name")).toContain("sanitize_title");
+		expect(main()).toContain("get_meta_name( $this->options->get_option_name( 'include' ) )");
+		expect(tax()).toContain("$exclude_meta_key = 'exclude_from_sitemap'");
+		expect(tax().match(/exclude_meta_key\s*=/g) ?? []).toHaveLength(1); // never overwritten
+	});
+
+	test("direct $_POST reads are unslashed and sanitized", () => {
+		const termSave = functionBody(tax(), "save_taxonomy_meta");
+		expect(termSave).toMatch(
+			/sanitize_text_field\( wp_unslash\( \$_POST\[ \$this->nonce_name \] \) \)/,
+		);
+		// and nowhere else in plugin-owned code is $_POST value read raw
+		// (isset() presence checks are fine - the value is never consumed)
+		for (const rel of SOURCES) {
+			const file = src(rel);
+			const reads = (file.match(/(?<!isset\( )\$_POST\[[^\]]*\]/g) ?? []);
+			for (const occurrence of reads) {
+				expect(file).toContain(`sanitize_text_field( wp_unslash( ${occurrence} ) )`);
+			}
+		}
+	});
+
+	test("no raw GET/REQUEST superglobals in include/exclude sources", () => {
+		for (const rel of SOURCES) {
+			expect(src(rel)).not.toMatch(/\$_(GET|REQUEST)\[/);
+		}
+	});
+});
+
+// ---------------------------------------------------------------------------
 // Output escaping
 // ---------------------------------------------------------------------------
 

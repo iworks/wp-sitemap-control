@@ -56,6 +56,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 			add_action( 'created_term', array( $this, 'save_taxonomy_meta' ), 10, 3 );
 			add_action( 'edited_term', array( $this, 'save_taxonomy_meta' ), 10, 3 );
 			add_action( 'admin_init', array( $this, 'register_term_meta' ) );
+			add_action( 'admin_post_wpsmc_term_toggle', array( $this, 'handle_term_row_action' ) );
 			add_filter( 'wp_sitemaps_taxonomies_query_args', array( $this, 'filter_wp_sitemaps_taxonomies_query_args' ), 10, 2 );
 		}
 
@@ -108,7 +109,141 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 				// Add column to term list table
 				add_filter( 'manage_edit-' . $taxonomy->name . '_columns', array( $this, 'add_term_column' ) );
 				add_filter( 'manage_' . $taxonomy->name . '_custom_column', array( $this, 'manage_term_column' ), 10, 3 );
+
+				// Bulk actions on the term list table
+				add_filter( 'bulk_actions-edit-' . $taxonomy->name, array( $this, 'add_term_bulk_actions' ) );
+				add_filter( 'handle_bulk_actions-edit-' . $taxonomy->name, array( $this, 'handle_term_bulk_actions' ), 10, 3 );
+
+				// Toggle row action on the term list table
+				add_filter( $taxonomy->name . '_row_actions', array( $this, 'add_term_row_actions' ), 10, 2 );
 			}
+		}
+
+	/**
+	 * Add sitemap include/exclude bulk actions to a term list table.
+		 *
+		 * @since 1.2.4
+		 *
+		 * @param array $actions Bulk actions.
+		 * @return array Actions with the sitemap actions appended.
+		 */
+		public function add_term_bulk_actions( $actions ) {
+			$actions['wpsmc_exclude_term'] = __( 'Exclude from sitemap', 'wp-sitemap-control' );
+			$actions['wpsmc_include_term'] = __( 'Include in sitemap', 'wp-sitemap-control' );
+			return $actions;
+		}
+
+		/**
+		 * Apply the sitemap bulk action to the selected terms.
+		 *
+		 * Core already verifies the `bulk-tags` nonce for custom actions;
+		 * this handler additionally requires `edit_term` for every ID.
+		 * "Include" deletes the meta (default state), "exclude" stores it.
+		 *
+		 * @since 1.2.4
+		 *
+		 * @param string $redirect_to Redirect URL after the bulk action.
+		 * @param string $doaction    Selected bulk action slug.
+		 * @param int[]  $term_ids    Selected term IDs.
+		 * @return string Redirect URL with an updated count.
+		 */
+		public function handle_term_bulk_actions( $redirect_to, $doaction, $term_ids ) {
+			if ( ! in_array( $doaction, array( 'wpsmc_exclude_term', 'wpsmc_include_term' ), true ) ) {
+				return $redirect_to;
+			}
+			$exclude = 'wpsmc_exclude_term' === $doaction;
+			$updated = 0;
+			foreach ( $term_ids as $term_id ) {
+				$term_id = absint( $term_id );
+				if ( ! $term_id || ! current_user_can( 'edit_term', $term_id ) ) {
+					continue;
+				}
+				if ( $exclude ) {
+					update_term_meta( $term_id, $this->exclude_meta_key, '1' );
+				} else {
+					delete_term_meta( $term_id, $this->exclude_meta_key );
+				}
+				$updated++;
+			}
+			return add_query_arg( 'wpsmc_bulk', $updated, $redirect_to );
+		}
+
+		/**
+		 * Add a toggle row action to a term list table row.
+		 *
+		 * Shows "Exclude from sitemap" or "Include in sitemap" depending
+		 * on the current meta value. Only for users who can edit the term.
+		 *
+		 * @since 1.2.4
+		 *
+		 * @param string[] $actions Row actions.
+		 * @param WP_Term  $tag     Term of the current row.
+		 * @return string[] Actions with the sitemap toggle appended.
+		 */
+		public function add_term_row_actions( $actions, $tag ) {
+			if ( ! current_user_can( 'edit_term', $tag->term_id ) ) {
+				return $actions;
+			}
+			$excluded = (bool) get_term_meta( $tag->term_id, $this->exclude_meta_key, true );
+			$url      = wp_nonce_url(
+				add_query_arg(
+					array(
+						'action'   => 'wpsmc_term_toggle',
+						'term'     => $tag->term_id,
+						'taxonomy' => $tag->taxonomy,
+					),
+					admin_url( 'admin-post.php' )
+				),
+				'wpsmc_toggle_term'
+			);
+			$actions['wpsmc_toggle'] = sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( $url ),
+				esc_html(
+					$excluded
+						? __( 'Include in sitemap', 'wp-sitemap-control' )
+						: __( 'Exclude from sitemap', 'wp-sitemap-control' )
+				)
+			);
+			return $actions;
+		}
+
+		/**
+		 * Handle the term list-table row-action toggle.
+		 *
+		 * Requires the `wpsmc_toggle_term` nonce and `edit_term`
+		 * capability for the specific term; toggles the exclusion meta
+		 * and redirects back to the list table.
+		 *
+		 * @since 1.2.4
+		 *
+		 * @return void
+		 */
+		public function handle_term_row_action() {
+			check_admin_referer( 'wpsmc_toggle_term' );
+			$term_id  = filter_input( INPUT_GET, 'term', FILTER_VALIDATE_INT );
+			$taxonomy = sanitize_key( filter_input( INPUT_GET, 'taxonomy', FILTER_DEFAULT ) ?? '' );
+			$registered = wp_list_pluck( $this->get_available_taxonomies(), 'name' );
+			if (
+				! $term_id
+				|| ! $taxonomy
+				|| ! in_array( $taxonomy, $registered, true )
+				|| ! current_user_can( 'edit_term', $term_id )
+				|| ! term_exists( $term_id, $taxonomy )
+			) {
+				wp_die( esc_html__( 'You are not allowed to edit this term.', 'wp-sitemap-control' ) );
+			}
+			if ( get_term_meta( $term_id, $this->exclude_meta_key, true ) ) {
+				delete_term_meta( $term_id, $this->exclude_meta_key );
+			} else {
+				update_term_meta( $term_id, $this->exclude_meta_key, '1' );
+			}
+			$redirect = wp_get_referer();
+			if ( ! $redirect ) {
+				$redirect = add_query_arg( 'taxonomy', $taxonomy, admin_url( 'edit-tags.php' ) );
+			}
+			wp_safe_redirect( add_query_arg( 'wpsmc_bulk', 1, $redirect ) );
+			exit;
 		}
 
 		/**

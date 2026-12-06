@@ -54,7 +54,12 @@ and pull request:
   and sanitize callbacks on every option. Also guards the excluded-posts
   lookup cache: the sitemap query-args filter must read via the cached
   helper (never a direct `WP_Query`), empty results must be cached too,
-  and all five invalidation hooks must be registered.
+  and all five invalidation hooks must be registered. A dedicated
+  **include/exclude fields sweep** covers every write path (metabox save,
+  bulk actions, row-action toggles, term form) for value allowlists,
+  capability + nonce checks with nonce-before-write ordering, escaped
+  list-table output, prefixed meta names, and the absence of raw
+  `$_GET`/`$_REQUEST` or unsanitized `$_POST` reads.
 
 The security suite is source-level (no WordPress runtime needed): if a nonce,
 capability check, or escaper is removed or reordered, `bun test` fails.

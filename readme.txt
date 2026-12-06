@@ -101,6 +101,7 @@ A sitemap is a file where you provide information about the pages, videos, and o
 Project maintained on github at [iworks/wp-sitemap-control](https://github.com/iworks/wp-sitemap-control).
 
 = 1.2.3 - 2026-xx-xx =
+* **New**: Bulk actions "Exclude from sitemap" / "Include in sitemap" on the posts and terms list tables, a "Sitemap" column with quick-edit support on posts lists, and toggle row actions on both lists.
 * **New**: Optional integration with the Simple SEO Improvements plugin - entries marked "noindex" can be automatically excluded from the sitemap, via the new `sitemap_control_excluded_post_ids` filter (requires Simple SEO Improvements 2.4.0+).
 * **Performance**: The sitemap exclusion lookup is now cached in a transient (invalidated on post and meta changes) instead of running a query on every sitemap request.
 * **Security**: Added nonce verification and a capability check (`edit_term`) when saving the term "exclude from sitemap" setting, preventing CSRF.

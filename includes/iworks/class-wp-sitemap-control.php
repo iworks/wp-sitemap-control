@@ -253,6 +253,308 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		sitemap_control_options_init();
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue_scripts' ) );
 		add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
+		/**
+		 * Bulk exclusion and quick edit on list tables of post types
+		 * with per-entry control enabled.
+		 *
+		 * @since 1.2.4
+		 */
+		foreach ( $this->get_bulk_post_types() as $post_type ) {
+			add_filter( 'bulk_actions-edit-' . $post_type, array( $this, 'bulk_actions' ) );
+			add_filter( 'handle_bulk_actions-edit-' . $post_type, array( $this, 'handle_bulk_actions' ), 10, 3 );
+			add_filter( 'manage_' . $post_type . '_posts_columns', array( $this, 'add_column' ) );
+			add_action( 'manage_' . $post_type . '_posts_custom_column', array( $this, 'column_content' ), 10, 2 );
+		}
+		add_action( 'quick_edit_custom_box', array( $this, 'quick_edit_box' ), 10, 2 );
+		add_action( 'admin_notices', array( $this, 'admin_notice_bulk' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_list_table_assets' ) );
+		add_filter( 'post_row_actions', array( $this, 'add_row_actions' ), 10, 2 );
+		add_filter( 'page_row_actions', array( $this, 'add_row_actions' ), 10, 2 );
+		add_action( 'admin_post_wpsmc_post_toggle', array( $this, 'handle_post_row_action' ) );
+	}
+
+	/**
+	 * Get post types with per-entry sitemap control enabled.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @return string[] Post type slugs with the `single_{type}` option on.
+	 */
+	private function get_bulk_post_types() {
+		$this->check_option_object();
+		$post_types = array();
+		foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $slug => $obj ) {
+			if ( $this->options->get_option( 'single_' . $slug ) ) {
+				$post_types[] = $slug;
+			}
+		}
+		return $post_types;
+	}
+
+	/**
+	 * Add sitemap include/exclude bulk actions to a posts list table.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @param array $actions Bulk actions.
+	 * @return array Actions with the sitemap actions appended.
+	 */
+	public function bulk_actions( $actions ) {
+		$actions['wpsmc_exclude'] = __( 'Exclude from sitemap', 'wp-sitemap-control' );
+		$actions['wpsmc_include'] = __( 'Include in sitemap', 'wp-sitemap-control' );
+		return $actions;
+	}
+
+	/**
+	 * Apply the sitemap bulk action to the selected posts.
+	 *
+	 * Core already verifies the `bulk-posts` nonce for custom actions;
+	 * this handler additionally requires `edit_post` for every ID.
+	 * "Include" deletes the meta (default state), "exclude" stores it.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @param string $redirect_to Redirect URL after the bulk action.
+	 * @param string $doaction    Selected bulk action slug.
+	 * @param int[]  $post_ids    Selected post IDs.
+	 * @return string Redirect URL with an updated count.
+	 */
+	public function handle_bulk_actions( $redirect_to, $doaction, $post_ids ) {
+		if ( ! in_array( $doaction, array( 'wpsmc_exclude', 'wpsmc_include' ), true ) ) {
+			return $redirect_to;
+		}
+		$exclude = 'wpsmc_exclude' === $doaction;
+		$updated = 0;
+		foreach ( $post_ids as $post_id ) {
+			$post_id = absint( $post_id );
+			if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+				continue;
+			}
+			if ( $exclude ) {
+				update_post_meta( $post_id, $this->meta_name, 'exclude' );
+			} else {
+				delete_post_meta( $post_id, $this->meta_name );
+			}
+			$updated++;
+		}
+		return add_query_arg( 'wpsmc_bulk', $updated, $redirect_to );
+	}
+
+	/**
+	 * Add the sitemap state column to a posts list table.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @param array $columns List table columns.
+	 * @return array Columns with the sitemap column appended.
+	 */
+	public function add_column( $columns ) {
+		$columns['wpsmc'] = __( 'Sitemap', 'wp-sitemap-control' );
+		return $columns;
+	}
+
+	/**
+	 * Render the sitemap state column, exposing the value to quick edit.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @param string $column  Column name.
+	 * @param int    $post_id Post ID.
+	 * @return void
+	 */
+	public function column_content( $column, $post_id ) {
+		if ( 'wpsmc' !== $column ) {
+			return;
+		}
+		$value = $this->get_include_exclude_value_by_post_meta( $post_id );
+		printf(
+			'<span class="wpsmc-value" data-value="%s">%s</span>',
+			esc_attr( $value ),
+			esc_html(
+				'exclude' === $value
+					? _x( 'Excluded', 'sitemap state in list table', 'wp-sitemap-control' )
+					: _x( 'Included', 'sitemap state in list table', 'wp-sitemap-control' )
+			)
+		);
+	}
+
+	/**
+	 * Render the quick-edit field for the sitemap state column.
+	 *
+	 * The field reuses the metabox meta name and nonce, so the existing
+	 * `save_data()` handler saves it without changes.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @param string $column_name Column name.
+	 * @param string $post_type   Post type being quick-edited.
+	 * @return void
+	 */
+	public function quick_edit_box( $column_name, $post_type ) {
+		if ( 'wpsmc' !== $column_name || ! in_array( $post_type, $this->get_bulk_post_types(), true ) ) {
+			return;
+		}
+		$this->add_nonce();
+		?>
+		<fieldset class="inline-edit-col-left">
+			<div class="inline-edit-col">
+				<label class="inline-edit-group">
+					<span class="title"><?php esc_html_e( 'Sitemap', 'wp-sitemap-control' ); ?></span>
+					<select name="<?php echo esc_attr( $this->meta_name ); ?>">
+						<option value="include"><?php esc_html_e( 'Include in sitemap', 'wp-sitemap-control' ); ?></option>
+						<option value="exclude"><?php esc_html_e( 'Exclude from sitemap', 'wp-sitemap-control' ); ?></option>
+					</select>
+				</label>
+			</div>
+		</fieldset>
+		<?php
+	}
+
+	/**
+	 * Print the bulk-action result notice.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @return void
+	 */
+	public function admin_notice_bulk() {
+		$count = filter_input( INPUT_GET, 'wpsmc_bulk', FILTER_VALIDATE_INT );
+		if ( ! $count || $count < 1 ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-success is-dismissible"><p>%s</p></div>',
+			esc_html(
+				sprintf(
+					/* translators: %d: number of entries updated. */
+					_n(
+						'%d entry sitemap state updated.',
+						'%d entries sitemap state updated.',
+						$count,
+						'wp-sitemap-control'
+					),
+					$count
+				)
+			)
+		);
+	}
+
+	/**
+	 * Inline script that preselects the quick-edit sitemap value from
+	 * the list-table column.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @return string JavaScript.
+	 */
+	private function get_quick_edit_script() {
+		$meta_name = wp_json_encode( $this->meta_name );
+		$script    = 'jQuery( function( $ ) {' . PHP_EOL;
+		$script   .= "\tif ( typeof inlineEditPost === 'undefined' ) { return; }" . PHP_EOL;
+		$script   .= "\t\$( '#the-list' ).on( 'click', 'button.editinline', function() {" . PHP_EOL;
+		$script   .= "\t\tvar value = \$( this ).closest( 'tr' ).find( '.wpsmc-value' ).attr( 'data-value' ) || 'include';" . PHP_EOL;
+		$script   .= "\t\twindow.setTimeout( function() {" . PHP_EOL;
+		$script   .= "\t\t\t\$( 'tr.inline-edit-row select[name=" . $meta_name . "]' ).val( value );" . PHP_EOL;
+		$script   .= "\t\t}, 100 );" . PHP_EOL;
+		$script   .= "\t} );" . PHP_EOL;
+		$script   .= '} );';
+		return $script;
+	}
+
+	/**
+	 * Attach the quick-edit script on list-table screens of post types
+	 * with per-entry control enabled.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @param string $hook Current admin page hook suffix.
+	 * @return void
+	 */
+	public function enqueue_list_table_assets( $hook ) {
+		if ( 'edit.php' !== $hook ) {
+			return;
+		}
+		$screen = get_current_screen();
+		if ( ! $screen || ! in_array( $screen->post_type, $this->get_bulk_post_types(), true ) ) {
+			return;
+		}
+		wp_enqueue_script( 'jquery' );
+		wp_add_inline_script( 'jquery', $this->get_quick_edit_script() );
+	}
+
+	/**
+	 * Add a toggle row action to a posts list table row.
+	 *
+	 * Shows "Exclude from sitemap" or "Include in sitemap" depending on
+	 * the current meta value. Only for post types with per-entry control
+	 * enabled and users who can edit the post.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @param string[] $actions Row actions.
+	 * @param WP_Post  $post    Post of the current row.
+	 * @return string[] Actions with the sitemap toggle appended.
+	 */
+	public function add_row_actions( $actions, $post ) {
+		if ( ! in_array( $post->post_type, $this->get_bulk_post_types(), true ) ) {
+			return $actions;
+		}
+		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+			return $actions;
+		}
+		$excluded = 'exclude' === $this->get_include_exclude_value_by_post_meta( $post->ID );
+		$url      = wp_nonce_url(
+			add_query_arg(
+				array(
+					'action' => 'wpsmc_post_toggle',
+					'post'   => $post->ID,
+				),
+				admin_url( 'admin-post.php' )
+			),
+			'wpsmc_toggle_post'
+		);
+		$actions['wpsmc_toggle'] = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( $url ),
+			esc_html(
+				$excluded
+					? __( 'Include in sitemap', 'wp-sitemap-control' )
+					: __( 'Exclude from sitemap', 'wp-sitemap-control' )
+			)
+		);
+		return $actions;
+	}
+
+	/**
+	 * Handle the posts list-table row-action toggle.
+	 *
+	 * Requires the `wpsmc_toggle_post` nonce and `edit_post` capability
+	 * for the specific post; toggles the exclusion meta and redirects
+	 * back to the list table.
+	 *
+	 * @since 1.2.4
+	 *
+	 * @return void
+	 */
+	public function handle_post_row_action() {
+		check_admin_referer( 'wpsmc_toggle_post' );
+		$post_id = filter_input( INPUT_GET, 'post', FILTER_VALIDATE_INT );
+		if (
+			! $post_id
+			|| ! current_user_can( 'edit_post', $post_id )
+			|| ! in_array( get_post_type( $post_id ), $this->get_bulk_post_types(), true )
+		) {
+			wp_die( esc_html__( 'You are not allowed to edit this entry.', 'wp-sitemap-control' ) );
+		}
+		if ( 'exclude' === $this->get_include_exclude_value_by_post_meta( $post_id ) ) {
+			delete_post_meta( $post_id, $this->meta_name );
+		} else {
+			update_post_meta( $post_id, $this->meta_name, 'exclude' );
+		}
+		wp_safe_redirect(
+			add_query_arg( 'wpsmc_bulk', 1, wp_get_referer() ? wp_get_referer() : admin_url( 'edit.php' ) )
+		);
+		exit;
 	}
 
 	/**
