@@ -640,6 +640,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		wp_localize_script(
 			'sitemap-admin',
 			__CLASS__,
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- public filter since 1.0.3; renaming would break third-party code.
 			apply_filters( 'wp_localize_script_sitemap_admin', $data )
 		);
 	}
@@ -950,6 +951,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	public function filter_wp_sitemaps_posts_query_args( $args, $post_type ) {
 		$excluded_ids = $this->get_excluded_post_ids( $post_type );
 		if ( ! empty( $excluded_ids ) ) {
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- bounded ID list from the cached lookup; the only way to exclude specific posts from a sitemap query.
 			$args['post__not_in'] = $excluded_ids;
 		}
 		return $args;
@@ -977,7 +979,9 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		}
 		$local_args = array(
 			'fields'      => 'ids',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- exact-match lookup on the plugin's own meta, runs at most once per 12h (transient cache).
 			'meta_key'    => $this->meta_name,
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- exact match on the allowlisted 'exclude' literal.
 			'meta_value'  => 'exclude',
 			'nopaging'    => true,
 			'post_status' => 'any',

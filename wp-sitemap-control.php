@@ -31,24 +31,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'WPSMC_VERSION', 'PLUGIN_VERSION' );
 define( 'WPSMC_PREFIX', 'wpsmc_' );
 
-$base     = dirname( __FILE__ );
-$includes = $base . '/includes';
+$wpsmc_base     = dirname( __FILE__ );
+$wpsmc_includes = $wpsmc_base . '/includes';
 
 /**
  * require: Iworkssitemap Class
  */
 if ( ! class_exists( 'sitemap_control' ) ) {
-	require_once $includes . '/iworks/class-wp-sitemap-control.php';
+	require_once $wpsmc_includes . '/iworks/class-wp-sitemap-control.php';
 }
 /**
  * configuration
  */
-require_once $base . '/etc/options.php';
+require_once $wpsmc_base . '/etc/options.php';
 /**
  * require: IworksOptions Class
  */
 if ( ! class_exists( 'iworks_options' ) ) {
-	require_once $includes . '/iworks/options/options.php';
+	require_once $wpsmc_includes . '/iworks/options/options.php';
 }
 
 /**

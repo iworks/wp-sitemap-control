@@ -15,7 +15,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 /**
  * Collect and delete everything the plugin stored.
  */
-function wpsmc_uninstall_delete_data() {
+function wp_sitemap_control_uninstall_delete_data() {
 	$prefix       = 'wpsmc_';
 	$option_names = array();
 
@@ -64,4 +64,4 @@ function wpsmc_uninstall_delete_data() {
 	delete_transient( 'wpsmc_excluded_post_ids' );
 }
 
-wpsmc_uninstall_delete_data();
+wp_sitemap_control_uninstall_delete_data();

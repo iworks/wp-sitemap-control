@@ -6,12 +6,17 @@
  *   bun run i18n         update .pot / .po / .mo
  *   bun run build        wp.org release zip
  *   bun run build:github GitHub release zip
+ *   bun run update-libs  refresh vendored iWorks modules from GitHub
+ *   bun run plugin-check run WordPress.org Plugin Check on the staged build
+ *                        (override the local WP install with WPSMC_LOCAL_WP)
  *
- * Pure Bun/Node: node:fs, node:path, tinyglobby, archiver.
+ * Pure Bun/Node: node:fs, node:path, tinyglobby, archiver, fflate.
  */
 
 import { createWriteStream } from "node:fs";
 import {
+	copyFileSync,
+	cpSync,
 	existsSync,
 	mkdirSync,
 	readdirSync,
@@ -399,6 +404,85 @@ function verifyZip(target: "wporg" | "github"): void {
 }
 
 // ---------------------------------------------------------------------------
+// Task: update-libs — advance vendored iWorks submodule pointers
+// ---------------------------------------------------------------------------
+
+/**
+ * Vendored iWorks modules (git submodules under includes/iworks/), keyed by
+ * the iWorks naming used in plugin changelogs ("iWorks Options module",
+ * "iWorks Rate module").
+ */
+const IWORKS_MODULES: Record<string, string> = {
+	options: "includes/iworks/options",
+	rate: "includes/iworks/rate",
+};
+
+/** Read the module version from a submodule's plugin-style file header. */
+function libVersion(dir: string): string {
+	const file = path.join(dir, "options.php");
+	if (existsSync(file)) {
+		return (/^\s*\*\s*@version\s+(.+)$/m.exec(readFileSync(file, "utf8")) ?? [])[1] ?? "?";
+	}
+	return (
+		(/^Version:\s*(.+)$/m.exec(readFileSync(path.join(dir, "rate.php"), "utf8")) ?? [])[1] ?? "?"
+	);
+}
+
+/**
+ * Fetch and check out the upstream default branch of each vendored module.
+ * The submodule gitlink in this repo is left staged for the user to commit.
+ */
+function updateLibs(): void {
+	execSync("git submodule update --init", { stdio: "inherit" });
+	for (const [name, dir] of Object.entries(IWORKS_MODULES)) {
+		execSync(`git submodule update --remote --recursive ${dir}`, { stdio: "inherit" });
+		log("update-libs", `${name} <- ${dir} (version ${libVersion(dir)})`);
+	}
+	log("update-libs", "commit the new submodule pointers to finish the update");
+}
+
+// ---------------------------------------------------------------------------
+// Task: plugin-check — run WordPress.org Plugin Check (PCP) on a staged copy
+// ---------------------------------------------------------------------------
+
+/** Destination dir in the local WP installation; never commit there. */
+const LOCAL_WP_PATH = process.env.WPSMC_LOCAL_WP ?? "/var/virtuals/wordpress";
+const PCP_TMP = "pcp-tmp-" + SLUG;
+
+function pluginCheck(): void {
+	const stage = path.join("release", "wporg", VERSION, SLUG);
+	if (!existsSync(stage)) {
+		throw new Error(`no staged build at ${stage} — run "bun run build" first`);
+	}
+	const dest = path.join(LOCAL_WP_PATH, "wp-content", "plugins", PCP_TMP);
+	const logFile = "plugin-check.log";
+	rmSync(dest, { recursive: true, force: true });
+	let output: Buffer;
+	try {
+		mkdirSync(path.dirname(dest), { recursive: true });
+		cpSync(stage, dest, { recursive: true });
+		const proc = Bun.spawnSync(
+			["wp", `--path=${LOCAL_WP_PATH}`, "plugin", "check", PCP_TMP, `--slug=${SLUG}`],
+			{
+				stdout: "pipe",
+				stderr: "pipe",
+			},
+		);
+		// stderr carries PHP runtime deprecation noise from the WP-CLI phar;
+		// the check results arrive on stdout
+		output = proc.stdout;
+	} finally {
+		rmSync(dest, { recursive: true, force: true });
+	}
+	writeFileSync(logFile, output);
+	// summary from the log
+	const text = output.toString();
+	const errors = (text.match(/\tERROR\t/g) ?? []).length;
+	const warnings = (text.match(/\tWARNING\t/g) ?? []).length;
+	log("plugin-check", `${errors} errors, ${warnings} warnings -> ${logFile}`);
+}
+
+// ---------------------------------------------------------------------------
 // Runners
 // ---------------------------------------------------------------------------
 
@@ -432,8 +516,14 @@ if (import.meta.main) {
 		case "build:github":
 			await build("github");
 			break;
+		case "update-libs":
+			updateLibs();
+			break;
+		case "plugin-check":
+			pluginCheck();
+			break;
 		default:
-			console.error(`Unknown task: ${task}. Use: js | i18n | build | build:github`);
+			console.error(`Unknown task: ${task}. Use: js | i18n | build | build:github | update-libs | plugin-check`);
 			process.exit(1);
 	}
 }

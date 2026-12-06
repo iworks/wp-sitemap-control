@@ -29,6 +29,8 @@ bun run js         # concat + minify the admin script
 bun run i18n       # regenerate languages/*.pot, merge *.po, compile *.mo
 bun run build      # WordPress.org release zip -> release/wporg/
 bun run build:github  # GitHub release zip -> release/github/
+bun run update-libs   # advance the vendored iWorks module submodules
+bun run plugin-check  # Plugin Check on the staged build -> plugin-check.log
 bun test           # run unit tests
 ```
 
@@ -95,7 +97,7 @@ Other plugins can contribute excluded post IDs via the
 `sitemap_control_excluded_post_ids` filter (args: `int[] $ids`,
 `string $post_type`). The filter only fires on cache misses and only
 when the **"Respect noindex (Simple SEO Improvements)"** option is on;
-merge your IDs and return the array. Simple SEO Improvements 2.4.0+
+merge your IDs and return the array. Simple SEO Improvements 2.4.1+
 uses it to exclude entries marked `noindex`. Any post-meta your
 callback relies on is already covered by the cache invalidation hooks
 above (they fire on all post-meta changes).
@@ -103,18 +105,25 @@ above (they fire on all post-meta changes).
 ## Plugin Check
 
 Before a release, run [Plugin Check](https://wordpress.org/plugins/plugin-check/)
-against the built zip (requires a local WordPress with the Plugin Check plugin):
+against the staged build (requires a local WordPress at `WPSMC_LOCAL_WP`,
+default `/var/virtuals/wordpress`, with the Plugin Check plugin):
 
 ```bash
-unzip release/wporg/wp-sitemap-control.zip -d /tmp/pcp
-cp -r /tmp/pcp/wp-sitemap-control /path/to/wordpress/wp-content/plugins/pcp-tmp
-wp plugin check pcp-tmp --slug=wp-sitemap-control
-rm -rf /path/to/wordpress/wp-content/plugins/pcp-tmp
+bun run plugin-check
 ```
+
+The task copies `release/wporg/<version>/wp-sitemap-control` into the local
+installation as `pcp-tmp-wp-sitemap-control`, runs
+`wp plugin check --slug=wp-sitemap-control`, removes the temp copy, and writes
+the full report to `plugin-check.log` (git-ignored) with a console summary of
+error/warning counts.
 
 The goal is zero errors in plugin-owned code (vendored `includes/iworks/`
 libraries are upstream). Warnings on vendored code and query-performance
-notes are assessed per release.
+notes are assessed per release. The local run reports a few unavoidable
+prefix warnings even on correctly prefixed names (`$wpsmc_*` globals, the
+uninstall function) — the local phpcs config has no prefix list; the wp.org
+runtime resolves prefixes from the slug, so they pass there.
 
 The GitHub updater has a behavioral suite (`tests/github.test.ts` +
 `tests/fixtures/github-class-test.php`): the real PHP class is loaded under

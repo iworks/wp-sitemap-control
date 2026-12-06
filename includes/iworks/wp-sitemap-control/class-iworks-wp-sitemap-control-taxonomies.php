@@ -73,6 +73,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 			$term_query_args = array(
 				'taxonomy'   => $taxonomy,
 				'fields'     => 'ids',
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- exact-match lookup on the plugin's own term meta, required to exclude terms from the sitemap.
 				'meta_query' => array(
 					array(
 						'key'     => $this->exclude_meta_key,
@@ -86,6 +87,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 			if ( empty( $exclude_ids ) ) {
 				return $args;
 			}
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- bounded ID list from the term meta lookup; required to exclude terms from the sitemap.
 			$args['exclude'] = $exclude_ids;
 			return $args;
 		}

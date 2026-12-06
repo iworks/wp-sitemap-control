@@ -19,8 +19,11 @@ Sitemap Control allows you to easily manage which post types and taxonomies are 
 - Include or exclude selected post types and taxonomies from your sitemap.
 - Exclude individual taxonomy terms from the sitemap.
 - Exclude individual entries, such as the Privacy Policy page, from the sitemap.
+- Bulk actions ("Exclude from sitemap" / "Include in sitemap"), a "Sitemap" column, quick edit, and one-click row actions on the entries and terms list tables.
+- Optional integration with [Simple SEO Improvements][]: entries marked "noindex" are automatically excluded from the sitemap.
 - Include or exclude the authors (users) sitemap.
 - Optionally add the last modified date (`lastmod`) to sitemap entries.
+- Fast on large sites: exclusion lookups are cached and invalidated automatically when content changes.
 - Simple configuration via the WordPress admin menu.
 - Compatible with WordPress 6.0+ and PHP 8.0+.
 - Supports translation and is open source.
@@ -32,6 +35,8 @@ The configuration allows you to turn off individual content from the sitemap - a
 [sitemap]: https://make.wordpress.org/core/2020/07/22/new-xml-sitemaps-functionality-in-wordpress-5-5/
 [Learn about sitemaps]: https://developers.google.com/search/docs/advanced/sitemaps/overview
 [Simple SEO Improvements]: https://wordpress.org/plugins/simple-seo-improvements/
+[iWorks Options module]: https://github.com/iworks/wordpress-options-class
+[iWorks Rate module]: https://github.com/iworks/iworks-rate
 
 = See room for improvement? =
 
@@ -78,6 +83,10 @@ There are 3 ways to install this plugin:
 
 == Frequently Asked Questions ==
 
+= I do not see bulk actions / the "Sitemap" column on the entries list =
+
+Bulk actions, the "Sitemap" column, quick edit, and row actions appear only for post types with the **"Allow exclusion"** option enabled (Settings → Sitemap → the post type section). For taxonomy terms, the bulk actions appear on taxonomies with term exclusion fields enabled.
+
 = I do not see /wp-sitemap.xml =
 
 The site needs to be public. If you ask for no indexing, then a sitemap is not available.
@@ -102,10 +111,11 @@ Project maintained on github at [iworks/wp-sitemap-control](https://github.com/i
 
 = 1.2.3 - 2026-xx-xx =
 * **New**: Bulk actions "Exclude from sitemap" / "Include in sitemap" on the posts and terms list tables, a "Sitemap" column with quick-edit support on posts lists, and toggle row actions on both lists.
-* **New**: Optional integration with the Simple SEO Improvements plugin - entries marked "noindex" can be automatically excluded from the sitemap, via the new `sitemap_control_excluded_post_ids` filter (requires Simple SEO Improvements 2.4.0+).
+* **New**: Optional integration with the [Simple SEO Improvements][] plugin - entries marked "noindex" can be automatically excluded from the sitemap, via the new `sitemap_control_excluded_post_ids` filter (requires Simple SEO Improvements 2.4.1+).
 * **Performance**: The sitemap exclusion lookup is now cached in a transient (invalidated on post and meta changes) instead of running a query on every sitemap request.
 * **Security**: Added nonce verification and a capability check (`edit_term`) when saving the term "exclude from sitemap" setting, preventing CSRF.
 * **Security**: The per-entry "exclude from sitemap" meta is now saved only after checking `edit_post` capability, autosaves, and revisions.
+* **Dependencies**: Updated the [iWorks Options module][] to version 3.1.2 and the [iWorks Rate module][] to version 2.3.3.
 * **Fix**: The GitHub updater no longer interferes with updates of other plugins or themes - it only acts on its own upgrade and no longer moves unrelated download directories.
 * **Fix**: Hardened the updater HTTP transport (`wp_safe_remote_get` with a timeout) and fixed the plugin details popup path.
 * **Fix**: Escaped the sitemap `<link>` title and URL in the HTML head.

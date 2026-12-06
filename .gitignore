@@ -23,3 +23,6 @@ languages/*.mo
 
 # tests
 tests/php/.phpunit.result.cache
+
+# tooling
+plugin-check.log
