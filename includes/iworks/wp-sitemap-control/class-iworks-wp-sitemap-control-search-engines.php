@@ -17,14 +17,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Search-engine notifications for the sitemap.
  *
- * @since 1.2.4
+ * @since 1.3.0
  */
 class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control_base {
 
 	/**
 	 * Transient key queueing URLs for the next IndexNow submission.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @var string
 	 */
 	private $queue_key = 'wpsmc_indexnow_queue';
@@ -32,7 +32,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	/**
 	 * Transient key locking the scheduled submission batch.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @var string
 	 */
 	private $lock_key = 'wpsmc_indexnow_lock';
@@ -40,7 +40,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	/**
 	 * IndexNow endpoint (global; forwards to all participating engines).
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @var string
 	 */
 	private $endpoint = 'https://api.indexnow.org/indexnow';
@@ -48,7 +48,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	/**
 	 * Allowed host for outbound IndexNow requests.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @var string
 	 */
 	private $allowed_host = 'api.indexnow.org';
@@ -56,7 +56,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	/**
 	 * Register hooks.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @return void
 	 */
 	public function __construct() {
@@ -71,7 +71,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	/**
 	 * Runtime setup requiring translated/option context.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @return void
 	 */
 	public function init() {
@@ -82,7 +82,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	/**
 	 * Is the IndexNow integration enabled?
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @return bool True when enabled.
 	 */
 	private function is_indexnow_enabled() {
@@ -95,7 +95,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	 * The key is not secret; it only proves host control by being
 	 * publicly served at /{key}.txt.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @return string 32-character alphanumeric key.
 	 */
 	private function get_key() {
@@ -113,7 +113,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	 * Only an exact match with the stored key is served; anything else
 	 * is left to WordPress routing.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @return void
 	 */
 	private function serve_key_file() {
@@ -138,7 +138,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	 * Skips private sites (robots.txt already disallows everything) and
 	 * avoids duplicating an existing line for the same URL.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param string $output robots.txt content.
 	 * @param bool   $public Whether the site is public.
@@ -162,7 +162,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	 * (trash, draft) are queued as deletions per the IndexNow protocol.
 	 * Only public, sitemap-enabled post types are considered.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param string  $new_status New post status.
 	 * @param string  $old_status Previous post status.
@@ -192,7 +192,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	/**
 	 * Queue a deleted post's URL as a deletion.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param int $post_id Deleted post ID.
 	 * @return void
@@ -218,7 +218,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	 * The queue is de-duplicated and capped at the IndexNow batch limit.
 	 * A 60-second single cron event batches rapid successive edits.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param string $url   Absolute URL of this site.
 	 * @param string $type  IndexNow change type: 'updated' or 'deleted'.
@@ -256,7 +256,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	 * at enqueue time and re-validated here. Outbound requests go to the
 	 * hardcoded allowlisted endpoint via wp_safe_remote_post.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @return void
 	 */
 	public function submit_queue() {
@@ -310,7 +310,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 		/**
 		 * Fires after an IndexNow submission attempt.
 		 *
-		 * @since 1.2.4
+		 * @since 1.3.0
 		 *
 		 * @param int            $code     HTTP status code (0 on transport error).
 		 * @param string[]       $urls     Submitted URLs.

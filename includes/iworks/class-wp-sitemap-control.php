@@ -71,7 +71,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * Transient key holding the cached excluded-post-IDs map
 	 * (post type => IDs), so sitemap requests skip the lookup query.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @var string
 	 */
 	private $cache_key = 'wpsmc_excluded_post_ids';
@@ -101,7 +101,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		/**
 		 * Invalidate the excluded-posts cache on any post/meta change.
 		 *
-		 * @since 1.2.4
+		 * @since 1.3.0
 		 */
 		add_action( 'save_post', array( $this, 'flush_excluded_post_ids_cache' ), 1 );
 		add_action( 'deleted_post', array( $this, 'flush_excluded_post_ids_cache' ) );
@@ -258,7 +258,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		 * Bulk exclusion and quick edit on list tables of post types
 		 * with per-entry control enabled.
 		 *
-		 * @since 1.2.4
+		 * @since 1.3.0
 		 */
 		foreach ( $this->get_bulk_post_types() as $post_type ) {
 			add_filter( 'bulk_actions-edit-' . $post_type, array( $this, 'bulk_actions' ) );
@@ -277,7 +277,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	/**
 	 * Get post types with per-entry sitemap control enabled.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @return string[] Post type slugs with the `single_{type}` option on.
 	 */
@@ -295,7 +295,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	/**
 	 * Add sitemap include/exclude bulk actions to a posts list table.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param array $actions Bulk actions.
 	 * @return array Actions with the sitemap actions appended.
@@ -313,7 +313,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * this handler additionally requires `edit_post` for every ID.
 	 * "Include" deletes the meta (default state), "exclude" stores it.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param string $redirect_to Redirect URL after the bulk action.
 	 * @param string $doaction    Selected bulk action slug.
@@ -344,7 +344,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	/**
 	 * Add the sitemap state column to a posts list table.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param array $columns List table columns.
 	 * @return array Columns with the sitemap column appended.
@@ -357,7 +357,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	/**
 	 * Render the sitemap state column, exposing the value to quick edit.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param string $column  Column name.
 	 * @param int    $post_id Post ID.
@@ -385,7 +385,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * The field reuses the metabox meta name and nonce, so the existing
 	 * `save_data()` handler saves it without changes.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param string $column_name Column name.
 	 * @param string $post_type   Post type being quick-edited.
@@ -414,7 +414,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	/**
 	 * Print the bulk-action result notice.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @return void
 	 */
@@ -444,7 +444,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * Inline script that preselects the quick-edit sitemap value from
 	 * the list-table column.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @return string JavaScript.
 	 */
@@ -466,7 +466,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * Attach the quick-edit script on list-table screens of post types
 	 * with per-entry control enabled.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param string $hook Current admin page hook suffix.
 	 * @return void
@@ -490,7 +490,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * the current meta value. Only for post types with per-entry control
 	 * enabled and users who can edit the post.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param string[] $actions Row actions.
 	 * @param WP_Post  $post    Post of the current row.
@@ -533,7 +533,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * for the specific post; toggles the exclusion meta and redirects
 	 * back to the list table.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @return void
 	 */
@@ -968,7 +968,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * Improvements noindex) may add IDs via the
 	 * `sitemap_control_excluded_post_ids` filter.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @param string $post_type Post type being queried.
 	 * @return int[] Excluded post IDs (possibly empty).
@@ -998,7 +998,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		 * extra lookup happens solely on cache misses of the enabled
 		 * configuration.
 		 *
-		 * @since 1.2.4
+		 * @since 1.3.0
 		 *
 		 * @param int[]  $ids       Excluded post IDs.
 		 * @param string $post_type Post type being queried.
@@ -1015,7 +1015,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	/**
 	 * Check whether noindex integrations should contribute excluded IDs.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @return bool True when the `respect_noindex_ssi` option is on.
 	 */
@@ -1030,7 +1030,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * Hooked to post and post-meta changes so sitemap exclusions stay
 	 * in sync without running the lookup on every request.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 *
 	 * @return void
 	 */

@@ -124,7 +124,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 	/**
 	 * Add sitemap include/exclude bulk actions to a term list table.
 		 *
-		 * @since 1.2.4
+		 * @since 1.3.0
 		 *
 		 * @param array $actions Bulk actions.
 		 * @return array Actions with the sitemap actions appended.
@@ -142,7 +142,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		 * this handler additionally requires `edit_term` for every ID.
 		 * "Include" deletes the meta (default state), "exclude" stores it.
 		 *
-		 * @since 1.2.4
+		 * @since 1.3.0
 		 *
 		 * @param string $redirect_to Redirect URL after the bulk action.
 		 * @param string $doaction    Selected bulk action slug.
@@ -176,7 +176,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		 * Shows "Exclude from sitemap" or "Include in sitemap" depending
 		 * on the current meta value. Only for users who can edit the term.
 		 *
-		 * @since 1.2.4
+		 * @since 1.3.0
 		 *
 		 * @param string[] $actions Row actions.
 		 * @param WP_Term  $tag     Term of the current row.
@@ -217,7 +217,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		 * capability for the specific term; toggles the exclusion meta
 		 * and redirects back to the list table.
 		 *
-		 * @since 1.2.4
+		 * @since 1.3.0
 		 *
 		 * @return void
 		 */
