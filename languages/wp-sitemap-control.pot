@@ -1,14 +1,14 @@
-# Copyright (C) 2025 AUTHOR_NAME
+# Copyright (C) 2026 AUTHOR_NAME
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: 1.2.1\n"
+"Project-Id-Version: 1.2.2\n"
 "Report-Msgid-Bugs-To: http://iworks.pl\n"
-"POT-Creation-Date: 2025-10-17 04:19:29+00:00\n"
+"POT-Creation-Date: 2026-07-24 05:03:51+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2025-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Marcin Pietrzak <marcin@iworks.pl>\n"
 "Language-Team: iWorks <support@iworks.pl>\n"
 "Language: en\n"
@@ -29,7 +29,7 @@ msgstr ""
 msgid "Sitemap"
 msgstr ""
 
-#: etc/options.php:18 etc/options.php:161
+#: etc/options.php:18 etc/options.php:194
 msgid "We are waiting for your message"
 msgstr ""
 
@@ -41,51 +41,55 @@ msgstr ""
 msgid "Post Types"
 msgstr ""
 
-#: etc/options.php:41 etc/options.php:79
+#: etc/options.php:41 etc/options.php:112
 msgid "Switch all"
 msgstr ""
 
-#: etc/options.php:55 etc/options.php:90
+#: etc/options.php:56 etc/options.php:88 etc/options.php:123
 msgid "Enable"
 msgstr ""
 
-#: etc/options.php:63
+#: etc/options.php:64 etc/options.php:96
 msgid "Allow exclusion"
 msgstr ""
 
-#: etc/options.php:74
+#: etc/options.php:75
+msgid "Media"
+msgstr ""
+
+#: etc/options.php:107
 msgid "Taxonomies"
 msgstr ""
 
-#: etc/options.php:101 etc/options.php:105
+#: etc/options.php:134 etc/options.php:138
 msgid "Misc"
 msgstr ""
 
-#: etc/options.php:110
+#: etc/options.php:143
 msgid "Users"
 msgstr ""
 
-#: etc/options.php:118
+#: etc/options.php:151
 msgid "Last modified"
 msgstr ""
 
-#: etc/options.php:122
+#: etc/options.php:155
 msgid "Add the last modified date for entries."
 msgstr ""
 
-#: etc/options.php:145
+#: etc/options.php:178
 msgid "Below are some links to help spread this plugin to other users"
 msgstr ""
 
-#: etc/options.php:147
+#: etc/options.php:180
 msgid "Give it a five stars on WordPress.org"
 msgstr ""
 
-#: etc/options.php:148
+#: etc/options.php:181
 msgid "Link to it so others can easily find it"
 msgstr ""
 
-#: etc/options.php:163
+#: etc/options.php:196
 msgid "WordPress Help Forum"
 msgstr ""
 
@@ -99,7 +103,7 @@ msgid "Donate"
 msgstr ""
 
 #. Plugin Name of the plugin/theme
-msgid "WP Sitemap Control"
+msgid "Sitemap Control"
 msgstr ""
 
 #: includes/iworks/class-wp-sitemap-control.php:437
@@ -120,52 +124,58 @@ msgstr ""
 msgid "URL"
 msgstr ""
 
-#: includes/iworks/options/options.php:175
+#: includes/iworks/options/includes/class-iworks-options-logger.php:99
+msgid ""
+"Option \"{option_name}\" has been updated. From \"{old_value}\" to "
+"\"{new_value}\"."
+msgstr ""
+
+#: includes/iworks/options/options.php:247
 msgid "No Page Title"
 msgstr ""
 
-#: includes/iworks/options/options.php:340
+#: includes/iworks/options/options.php:419
 msgid "An error occurred while getting the configuration."
 msgstr ""
 
-#: includes/iworks/options/options.php:919
-#: includes/iworks/options/options.php:2407
+#: includes/iworks/options/options.php:998
+#: includes/iworks/options/options.php:2388
 msgid "Select Image"
 msgstr ""
 
-#: includes/iworks/options/options.php:924
+#: includes/iworks/options/options.php:1003
 msgid "Delete image"
 msgstr ""
 
-#: includes/iworks/options/options.php:1032
+#: includes/iworks/options/options.php:1111
 msgid "Save Changes"
 msgstr ""
 
-#: includes/iworks/options/options.php:2280
+#: includes/iworks/options/options.php:2261
 msgid "Country"
 msgstr ""
 
-#: includes/iworks/options/options.php:2281
+#: includes/iworks/options/options.php:2262
 msgid "City"
 msgstr ""
 
-#: includes/iworks/options/options.php:2282
+#: includes/iworks/options/options.php:2263
 msgid "Street"
 msgstr ""
 
-#: includes/iworks/options/options.php:2283
+#: includes/iworks/options/options.php:2264
 msgid "ZIP code"
 msgstr ""
 
-#: includes/iworks/options/options.php:2467
+#: includes/iworks/options/options.php:2448
 msgid "OFF"
 msgstr ""
 
-#: includes/iworks/options/options.php:2468
+#: includes/iworks/options/options.php:2449
 msgid "ON"
 msgstr ""
 
-#: includes/iworks/options/options.php:2533
+#: includes/iworks/options/options.php:2514
 msgid "Failed Security Check"
 msgstr ""
 
@@ -191,12 +201,12 @@ msgstr ""
 msgid "https://wordpress.org/plugins/og/"
 msgstr ""
 
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:21
+#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:19
 #: includes/iworks/rate/templates/happy-anniversary/first-year.php:21
 msgid "🎉 Happy Anniversary! 🎉"
 msgstr ""
 
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:23
+#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:21
 msgid ""
 "Wow, it’s already been a whole year since you’ve been using our "
 "plugin—thank you so much for being part of our journey! We truly appreciate "
@@ -204,7 +214,7 @@ msgid ""
 "enjoyable."
 msgstr ""
 
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:24
+#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:22
 #: includes/iworks/rate/templates/happy-anniversary/first-year.php:24
 msgid ""
 "If you’ve found our plugin helpful and would like to support its continued "
@@ -213,27 +223,27 @@ msgid ""
 "for awesome users like you!"
 msgstr ""
 
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:25
+#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:23
 #: includes/iworks/rate/templates/happy-anniversary/first-year.php:25
 msgid "☕ Buy Me a Coffee"
 msgstr ""
 
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:26
+#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:24
 #: includes/iworks/rate/templates/happy-anniversary/first-year.php:26
 msgid "Thank you for your support and for making this community amazing!"
 msgstr ""
 
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:30
+#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:28
 #: includes/iworks/rate/templates/happy-anniversary/first-year.php:30
 msgid "With gratitude"
 msgstr ""
 
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:34
+#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:32
 #: includes/iworks/rate/templates/happy-anniversary/first-year.php:34
 msgid "Marcin Pietrzak"
 msgstr ""
 
-#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:36
+#: includes/iworks/rate/templates/happy-anniversary/anniversary.php:34
 #: includes/iworks/rate/templates/happy-anniversary/first-year.php:36
 msgid "Plugin Author"
 msgstr ""
@@ -360,12 +370,12 @@ msgstr ""
 msgid "AUTHOR_URI"
 msgstr ""
 
-#: etc/options.php:148
+#: etc/options.php:181
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/wp-sitemap-control/"
 msgstr ""
 
-#: etc/options.php:163
+#: etc/options.php:196
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/wp-sitemap-control/"
 msgstr ""

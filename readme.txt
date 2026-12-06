@@ -1,4 +1,4 @@
-=== WP Sitemap Control ===
+=== Sitemap Control ===
 Contributors: iworks
 Donate link: https://ko-fi.com/iworks?utm_source=wp-sitemap-control&utm_medium=readme-donate
 Tags: sitemap.xml, sitemap, post type, post types
@@ -13,12 +13,14 @@ PLUGIN_TAGLINE
 
 == Description ==
 
-WP Sitemap Control allows you to easily manage which post types and taxonomies are included in your WordPress site's built-in [sitemap][]. By default, all public post types and taxonomies appear in the [sitemap][], but with this plugin, you can include or exclude specific content types to better control your site's SEO and indexing.
+Sitemap Control allows you to easily manage which post types and taxonomies are included in your WordPress site's built-in [sitemap][]. By default, all public post types and taxonomies appear in the [sitemap][], but with this plugin, you can include or exclude specific content types to better control your site's SEO and indexing.
 
 **Key Features:**
 - Include or exclude selected post types and taxonomies from your sitemap.
 - Exclude individual taxonomy terms from the sitemap.
 - Exclude individual entries, such as the Privacy Policy page, from the sitemap.
+- Include or exclude the authors (users) sitemap.
+- Optionally add the last modified date (`lastmod`) to sitemap entries.
 - Simple configuration via the WordPress admin menu.
 - Compatible with WordPress 6.0+ and PHP 8.0+.
 - Supports translation and is open source.
@@ -49,7 +51,7 @@ There are 3 ways to install this plugin:
 
 1. **Login** to your WordPress Admin panel.
 1. **Go to Plugins > Add New.**
-1. **Type** ‘WP Sitemap Control’ into the Search Plugins field and hit Enter. Once found, you can view details such as the point release, rating, and description.
+1. **Type** ‘Sitemap Control’ into the Search Plugins field and hit Enter. Once found, you can view details such as the point release, rating, and description.
 1. **Click** Install Now. After clicking the link, you’ll be asked if you’re sure you want to install the plugin.
 1. **Click** Yes, and WordPress completes the installation.
 1. **Activate** the plugin.
@@ -70,7 +72,7 @@ There are 3 ways to install this plugin:
 
 = The old and reliable way (FTP) =
 
-1. Upload `WP Sitemap Control` folder to the `/wp-content/plugins/` directory.
+1. Upload `Sitemap Control` folder to the `/wp-content/plugins/` directory.
 1. Activate the plugin through the 'Plugins' menu in WordPress.
 1. A new menu `Sitemap` in `Settings` will appear in your Admin Menu.
 
@@ -88,14 +90,23 @@ A sitemap is a file where you provide information about the pages, videos, and o
 == Screenshots ==
 
 1. Global configuration - post types settings.
-1. Global configuration - taxonomies settings.
-1. Global configuration - misc settings.
-1. Post edit screen - exclude from sitemap.xml
+2. Global configuration - taxonomies settings.
+3. Global configuration - misc settings.
+4. Post edit screen - exclude from sitemap.xml
+5. Taxonomy term edit screen - exclude from sitemap.xml
 
 
 == Changelog ==
 
 Project maintained on github at [iworks/wp-sitemap-control](https://github.com/iworks/wp-sitemap-control).
+
+= 1.2.3 - 2026-xx-xx =
+* **Security**: Added nonce verification and a capability check (`edit_term`) when saving the term "exclude from sitemap" setting, preventing CSRF.
+* **Security**: The per-entry "exclude from sitemap" meta is now saved only after checking `edit_post` capability, autosaves, and revisions.
+* **Fix**: The GitHub updater no longer interferes with updates of other plugins or themes - it only acts on its own upgrade and no longer moves unrelated download directories.
+* **Fix**: Hardened the updater HTTP transport (`wp_safe_remote_get` with a timeout) and fixed the plugin details popup path.
+* **Fix**: Escaped the sitemap `<link>` title and URL in the HTML head.
+* **Fix**: Corrected malformed `</label>` markup in the post edit metabox.
 
 = 1.2.2 - 2026-07-24 =
 * **Dependencies**: Updated the [iWorks Options](https://github.com/iworks/wordpress-options-class) module to version 3.1.1 and the [iWorks Rate](https://github.com/iworks/iworks-rate) module to version 2.3.2.

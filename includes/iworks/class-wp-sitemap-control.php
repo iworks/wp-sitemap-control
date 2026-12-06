@@ -69,7 +69,6 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		 */
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
 		add_action( 'admin_init', array( $this, 'admin_init' ) );
-		add_action( 'edit_attachment', array( $this, 'save_data' ) );
 		add_action( 'init', array( $this, 'action_init_setup' ) );
 		add_action( 'init', array( $this, 'register' ) );
 		add_action( 'init', array( $this, 'action_init_register_iworks_rate' ), PHP_INT_MAX );
@@ -126,8 +125,8 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	public function wp_head_add_sitemap() {
 		printf(
 			'<link rel="sitemap" type="application/xml" title="%s" href="%s" />%s',
-			_x( 'Sitemap', 'sitemap tag title in html head', 'wp-sitemap-control' ),
-			wp_make_link_relative( site_url( '/wp-sitemap.xml' ) ),
+			esc_attr_x( 'Sitemap', 'sitemap tag title in html head', 'wp-sitemap-control' ),
+			esc_url( wp_make_link_relative( site_url( '/wp-sitemap.xml' ) ) ),
 			PHP_EOL
 		);
 	}
@@ -393,7 +392,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		}
 		add_meta_box(
 			'wp-sitemap-control',
-			__( 'WP Sitemap Control', 'wp-sitemap-control' ),
+			__( 'Sitemap Control', 'wp-sitemap-control' ),
 			array( $this, 'meta_box_html' ),
 			$post_type,
 			'side',
@@ -435,7 +434,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 			checked( $value, 'include', false )
 		);
 		esc_html_e( 'Include in sitemap', 'wp-sitemap-control' );
-		echo '</label';
+		echo '</label>';
 		echo '</li>';
 		echo '<li>';
 		echo '<label>';
@@ -445,7 +444,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 			checked( $value, 'exclude', false )
 		);
 		esc_html_e( 'Exclude from sitemap', 'wp-sitemap-control' );
-		echo '</label';
+		echo '</label>';
 		echo '</li>';
 		echo '</ul>';
 	}
@@ -465,7 +464,16 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * @since 1.0.2
 	 */
 	public function save_data( $post_id ) {
+		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+			return;
+		}
+		if ( wp_is_post_revision( $post_id ) ) {
+			return;
+		}
 		if ( ! $this->check_nonce() ) {
+			return;
+		}
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 		$value = filter_input( INPUT_POST, $this->meta_name );
@@ -535,7 +543,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		do_action(
 			'iworks-register-plugin',
 			plugin_basename( $this->plugin_file ),
-			__( 'WP Sitemap Control', 'wp-sitemap-control' ),
+			__( 'Sitemap Control', 'wp-sitemap-control' ),
 			'wp-sitemap-control'
 		);
 	}

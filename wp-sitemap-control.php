@@ -1,6 +1,6 @@
 <?php
 /**
- * WP Sitemap Control
+ * Sitemap Control
  *
  * @package           PLUGIN_NAME
  * @author            AUTHOR_NAME
@@ -8,7 +8,7 @@
  * @license           GPL-2.0-or-later
  *
  * @wordpress-plugin
- * Plugin Name:       WP Sitemap Control
+ * Plugin Name:       Sitemap Control
  * Plugin URI:        PLUGIN_URI
  * Description:       PLUGIN_DESCRIPTION
  * Version:           PLUGIN_VERSION

@@ -52,7 +52,7 @@ class iworks_wp_sitemap_control_github {
 	 * @since 1.0.0
 	 * @var string
 	 */
-	private string $plugin_file = 'wp-sitemap-control.php';
+	private string $plugin_file = 'wp-sitemap-control/wp-sitemap-control.php';
 
 	/**
 	 * GitHub response
@@ -96,7 +96,12 @@ class iworks_wp_sitemap_control_github {
 			$this->repository
 		);
 		// Get the response from the API
-		$request = wp_remote_get( $request_uri );
+		$request = wp_safe_remote_get(
+			$request_uri,
+			array(
+				'timeout' => 15,
+			)
+		);
 		// If the API response has an error code, stop
 		$response_codes = wp_remote_retrieve_response_code( $request );
 		if ( $response_codes < 200 || $response_codes >= 300 ) {
@@ -154,7 +159,7 @@ class iworks_wp_sitemap_control_github {
 		if ( empty( $repo_info ) ) {
 			return $result;
 		}
-		$details = get_plugin_data( dirname( $this->base ) . '/wp-sitemap-control.php' );
+		$details = get_plugin_data( dirname( __DIR__, 3 ) . '/wp-sitemap-control.php' );
 		// Create array to hold the plugin data
 		$plugin = array(
 			'name'              => $details['Name'],
@@ -250,20 +255,38 @@ class iworks_wp_sitemap_control_github {
 	 * @return boolean|array $result
 	 */
 	public function install_update( $response, $hook_extra, $result ) {
+		/**
+		 * Only act on updates of this very plugin.
+		 */
+		if ( empty( $hook_extra['plugin'] ) || $hook_extra['plugin'] !== $this->plugin_file ) {
+			return $result;
+		}
+
 		global $wp_filesystem;
-		$directory = plugin_dir_path( $this->plugin_file );
+		if ( ! $wp_filesystem ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			WP_Filesystem();
+		}
+		if ( ! $wp_filesystem ) {
+			return $result;
+		}
 
 		// Get the correct directory name
-		$correct_directory_name = basename( $directory );
+		$correct_directory_name = basename( dirname( __DIR__, 3 ) );
 
 		// Get the path to the downloaded directory
-		$downloaded_directory_path = $result['destination'];
+		$downloaded_directory_path = untrailingslashit( $result['destination'] );
 
 		// Get the path to the parent directory
 		$parent_directory_path = dirname( $downloaded_directory_path );
 
 		// Construct the correct path
 		$correct_directory_path = $parent_directory_path . '/' . $correct_directory_name;
+
+		// Nothing to do if the destination is already correct
+		if ( untrailingslashit( $correct_directory_path ) === $downloaded_directory_path ) {
+			return $result;
+		}
 
 		// Move and rename the downloaded directory
 		$wp_filesystem->move( $downloaded_directory_path, $correct_directory_path );

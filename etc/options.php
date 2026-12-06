@@ -41,8 +41,9 @@ function sitemap_control_options() {
 		'th'      => __( 'Switch all', 'wp-sitemap-control' ),
 		'classes' => array( 'switch-button' ),
 	);
-	foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $slug => $obj ) {
-		if ( 'post_format' === $slug ) {
+	$post_types                    = get_post_types( array( 'public' => true ), 'objects' );
+	foreach ( $post_types as $slug => $obj ) {
+		if ( in_array( $slug, array( 'post_format', 'attachment' ) ) ) {
 			continue;
 		}
 		$options['index']['options'][] = array(
@@ -54,6 +55,38 @@ function sitemap_control_options() {
 			'type'              => 'checkbox',
 			'th'                => __( 'Enable', 'wp-sitemap-control' ),
 			'default'           => in_array( $slug, array( 'post', 'page' ) ),
+			'sanitize_callback' => 'absint',
+			'classes'           => array( 'switch-button post-type' ),
+		);
+		$options['index']['options'][] = array(
+			'name'              => 'single_' . $slug,
+			'type'              => 'checkbox',
+			'th'                => __( 'Allow exclusion', 'wp-sitemap-control' ),
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+			'classes'           => array( 'switch-button post-type' ),
+		);
+	}
+	/**
+	 * Media
+	 */
+	$options['index']['options'][] = array(
+		'type'  => 'heading',
+        'label' => __( 'Media', 'wp-sitemap-control' ),
+	);
+	foreach ( $post_types as $slug => $obj ) {
+		if ( ! in_array( $slug, array( 'attachment' ) ) ) {
+			continue;
+		}
+		$options['index']['options'][] = array(
+			'type'  => 'subheading',
+			'label' => $obj->label,
+		);
+		$options['index']['options'][] = array(
+			'name'              => 'post_type_' . $slug,
+			'type'              => 'checkbox',
+			'th'                => __( 'Enable', 'wp-sitemap-control' ),
+			'default'           => 1,
 			'sanitize_callback' => 'absint',
 			'classes'           => array( 'switch-button post-type' ),
 		);

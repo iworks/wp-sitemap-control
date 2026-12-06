@@ -1,14 +1,14 @@
 <?php
 /**
- * WP Sitemap Control - Taxonomies
+ * Sitemap Control - Taxonomies
  *
- * @package     WP Sitemap Control
+ * @package     Sitemap Control
  * @author      Marcin Pietrzak <marcin@iworks.pl>
  * @copyright   Copyright 2025 Marcin Pietrzak
  * @license     GPL-3.0-or-later
  *
  * @wordpress-plugin
- * Plugin Name: WP Sitemap Control - Taxonomies
+ * Plugin Name: Sitemap Control - Taxonomies
  * Description: Controls which taxonomies are included in the WordPress sitemap.
  * Version:     1.2.0
  * Author:      Marcin Pietrzak
@@ -37,6 +37,13 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		 * @var string
 		 */
 		private $exclude_meta_key = 'exclude_from_sitemap';
+
+		/**
+		 * Nonce name used on term forms.
+		 *
+		 * @var string
+		 */
+		private $nonce_name = 'wpsmc_term_exclude_nonce';
 
 		/**
 		 * Class constructor.
@@ -104,6 +111,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		 * @param string $taxonomy Taxonomy slug.
 		 */
 		public function add_taxonomy_field( $taxonomy ) {
+			wp_nonce_field( 'wpsmc_term_exclude', $this->nonce_name );
 			?>
 			<div class="form-field term-exclude-from-sitemap-wrap">
 				<label for="exclude_from_sitemap">
@@ -125,6 +133,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		 */
 		public function edit_taxonomy_field( $term, $taxonomy ) {
 			$exclude = get_term_meta( $term->term_id, $this->exclude_meta_key, true );
+			wp_nonce_field( 'wpsmc_term_exclude', $this->nonce_name );
 			?>
 			<tr class="form-field term-exclude-from-sitemap-wrap">
 				<th scope="row">
@@ -151,7 +160,14 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		 * @param string $taxonomy Taxonomy slug.
 		 */
 		public function save_taxonomy_meta( $term_id, $tt_id = '', $taxonomy = '' ) {
-			if ( isset( $_POST['exclude_from_sitemap'] ) ) {
+			if ( ! isset( $_POST[ $this->nonce_name ] )
+				|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $this->nonce_name ] ) ), 'wpsmc_term_exclude' ) ) {
+				return;
+			}
+			if ( ! current_user_can( 'edit_term', $term_id ) ) {
+				return;
+			}
+			if ( isset( $_POST['exclude_from_sitemap'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above
 				update_term_meta( $term_id, $this->exclude_meta_key, '1' );
 			} else {
 				delete_term_meta( $term_id, $this->exclude_meta_key );
