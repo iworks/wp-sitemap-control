@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Plugins - Sitemap Control - Development (trunk)\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dev-wp-sitemap-"
 "control\n"
-"POT-Creation-Date: 2026-12-06T11:22:05+00:00\n"
+"POT-Creation-Date: 2026-12-06T11:27:18+00:00\n"
 "PO-Revision-Date: 2025-07-07 21:47:03+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -40,82 +40,82 @@ msgstr ""
 msgid "AUTHOR_URI"
 msgstr ""
 
-#: etc/options.php:10
+#: etc/options.php:14
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:184
 msgid "Sitemap"
 msgstr "Mapa del sitio"
 
-#: etc/options.php:18 etc/options.php:194
+#: etc/options.php:22 etc/options.php:202
 msgid "We are waiting for your message"
 msgstr ""
 
-#: etc/options.php:24
+#: etc/options.php:28
 msgid "I love what I do!"
 msgstr ""
 
-#: etc/options.php:36
+#: etc/options.php:40
 msgid "Post Types"
 msgstr "Tipos de contenido"
 
-#: etc/options.php:41 etc/options.php:112
+#: etc/options.php:45 etc/options.php:118
 msgid "Switch all"
 msgstr ""
 
-#: etc/options.php:56 etc/options.php:88 etc/options.php:123
+#: etc/options.php:62 etc/options.php:94 etc/options.php:131
 msgid "Enable"
 msgstr ""
 
-#: etc/options.php:64 etc/options.php:96
+#: etc/options.php:70 etc/options.php:102
 msgid "Allow exclusion"
 msgstr ""
 
-#: etc/options.php:75
+#: etc/options.php:81
 msgid "Media"
 msgstr ""
 
-#: etc/options.php:107
+#: etc/options.php:113
 msgid "Taxonomies"
 msgstr "Taxonomías"
 
-#: etc/options.php:134 etc/options.php:138
+#: etc/options.php:142 etc/options.php:146
 msgid "Misc"
 msgstr "Varios"
 
-#: etc/options.php:143
+#: etc/options.php:151
 msgid "Users"
 msgstr "Usuarios"
 
-#: etc/options.php:151
+#: etc/options.php:159
 msgid "Last modified"
 msgstr "Última modificación"
 
-#: etc/options.php:155
+#: etc/options.php:163
 msgid "Add the last modified date for entries."
 msgstr "Añade a los registros la fecha de la última modificación."
 
-#: etc/options.php:178
+#: etc/options.php:186
 msgid "Below are some links to help spread this plugin to other users"
 msgstr ""
 
-#: etc/options.php:180
+#: etc/options.php:188
 msgid "Give it a five stars on WordPress.org"
 msgstr ""
 
-#: etc/options.php:181
+#: etc/options.php:189
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/wp-sitemap-control/"
 msgstr ""
 
-#: etc/options.php:181
+#: etc/options.php:189
 msgid "Link to it so others can easily find it"
 msgstr ""
 
-#: etc/options.php:196
+#: etc/options.php:204
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/wp-sitemap-control/"
 msgstr ""
 
-#: etc/options.php:196
+#: etc/options.php:204
 msgid "WordPress Help Forum"
 msgstr ""
 

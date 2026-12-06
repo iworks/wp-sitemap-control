@@ -29,9 +29,26 @@ bun run js         # concat + minify the admin script
 bun run i18n       # regenerate languages/*.pot, merge *.po, compile *.mo
 bun run build      # WordPress.org release zip -> release/wporg/
 bun run build:github  # GitHub release zip -> release/github/
+bun test           # run unit tests
 ```
+
+## Tests
+
+`bun test` runs the suites in `tests/`:
+
+- **build.test.ts** — placeholder substitution, per-target release excludes
+  (wp.org vs GitHub), `index.php` guards, git-artifact verification.
+- **security.test.ts** — static regression guards for the plugin's security
+  configuration: nonce + capability checks on every state-changing handler
+  (in the correct order), output escaping, safe HTTP transport, absence of
+  dangerous sinks (`eval`, `unserialize`, raw queries), direct-access guards,
+  and sanitize callbacks on every option.
+
+The security suite is source-level (no WordPress runtime needed): if a nonce,
+capability check, or escaper is removed or reordered, `bun test` fails.
 
 Release zips get version placeholders (version, tagline, tested-up-to) filled
 from `package.json` and an `index.php` guard in every directory.
+
 
 

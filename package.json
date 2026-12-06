@@ -40,7 +40,8 @@
         "js": "bun build.ts js",
         "i18n": "bun build.ts i18n",
         "build": "bun build.ts build",
-        "build:github": "bun build.ts build:github"
+        "build:github": "bun build.ts build:github",
+        "test": "bun test"
     },
     "devDependencies": {
         "archiver": "^8.0.0",

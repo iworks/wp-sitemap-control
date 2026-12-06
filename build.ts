@@ -167,7 +167,7 @@ const TARGET_EXCLUDES: Record<"wporg" | "github", string[]> = {
 	github: ["...base", "readme.txt"],
 };
 
-function resolveExcludes(target: "wporg" | "github"): string[] {
+export function resolveExcludes(target: "wporg" | "github"): string[] {
 	return TARGET_EXCLUDES[target].map((p) => (p === "...base" ? BASE_EXCLUDES : [p])).flat();
 }
 
@@ -223,21 +223,23 @@ const PATTERNS: Pattern[] = [
 	[/^Version: .*$/gm, `Version: ${VERSION}`],
 ];
 
+/** Apply all placeholder substitutions to a single file's content. */
+export function replaceContent(content: string): string {
+	let result = content;
+	for (const [re, value] of PATTERNS) {
+		result = result.replace(re, value);
+	}
+	return result;
+}
+
 function replacePlaceholders(stageDir: string): void {
 	let n = 0;
 	for (const rel of globSync(["**/*.php", "**/*.txt", "**/*.css", "**/*.js"], { cwd: stageDir, dot: true })) {
 		const file = path.join(stageDir, rel);
-		let content = readFileSync(file, "utf8");
-		let changed = false;
-		for (const [re, value] of PATTERNS) {
-			const next = content.replace(re, value);
-			if (next !== content) {
-				content = next;
-				changed = true;
-			}
-		}
-		if (changed) {
-			writeFileSync(file, content);
+		const content = readFileSync(file, "utf8");
+		const next = replaceContent(content);
+		if (next !== content) {
+			writeFileSync(file, next);
 			n++;
 		}
 	}
@@ -259,7 +261,7 @@ function listDirs(root: string): string[] {
 	return out;
 }
 
-function indexGuard(stageDir: string): void {
+export function indexGuard(stageDir: string): void {
 	let n = 0;
 	for (const dir of listDirs(stageDir)) {
 		const guard = path.join(dir, "index.php");
@@ -286,8 +288,8 @@ const GIT_ARTIFACTS = [
 	"**/*.rej",
 ];
 
-function verifyStage(stageDir: string): void {
-	const leaked = globSync(GIT_ARTIFACTS, { cwd: stageDir, dot: true });
+export function verifyStage(stageDir: string): void {
+	const leaked = globSync(GIT_ARTIFACTS, { cwd: stageDir, dot: true, onlyFiles: false });
 	if (leaked.length > 0) {
 		throw new Error(`git artifacts in release: ${leaked.join(", ")}`);
 	}
@@ -338,20 +340,22 @@ async function build(target: "wporg" | "github"): Promise<void> {
 
 const task = process.argv[2] ?? "build";
 
-switch (task) {
-	case "js":
-		await buildJs();
-		break;
-	case "i18n":
-		buildI18n();
-		break;
-	case "build":
-		await build("wporg");
-		break;
-	case "build:github":
-		await build("github");
-		break;
-	default:
-		console.error(`Unknown task: ${task}. Use: js | i18n | build | build:github`);
-		process.exit(1);
+if (import.meta.main) {
+	switch (task) {
+		case "js":
+			await buildJs();
+			break;
+		case "i18n":
+			buildI18n();
+			break;
+		case "build":
+			await build("wporg");
+			break;
+		case "build:github":
+			await build("github");
+			break;
+		default:
+			console.error(`Unknown task: ${task}. Use: js | i18n | build | build:github`);
+			process.exit(1);
+	}
 }

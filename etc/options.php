@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 function sitemap_control_options() {
 	$options = array();
 	/**
@@ -36,10 +40,12 @@ function sitemap_control_options() {
 		'label' => __( 'Post Types', 'wp-sitemap-control' ),
 	);
 	$options['index']['options'][] = array(
-		'name'    => 'post_type',
-		'type'    => 'checkbox',
-		'th'      => __( 'Switch all', 'wp-sitemap-control' ),
-		'classes' => array( 'switch-button' ),
+		'name'              => 'post_type',
+		'type'              => 'checkbox',
+		'th'                => __( 'Switch all', 'wp-sitemap-control' ),
+		'default'           => 0,
+		'sanitize_callback' => 'absint',
+		'classes'           => array( 'switch-button' ),
 	);
 	$post_types                    = get_post_types( array( 'public' => true ), 'objects' );
 	foreach ( $post_types as $slug => $obj ) {
@@ -107,10 +113,12 @@ function sitemap_control_options() {
 		'label' => __( 'Taxonomies', 'wp-sitemap-control' ),
 	);
 	$options['index']['options'][] = array(
-		'name'    => 'taxonomy',
-		'type'    => 'checkbox',
-		'th'      => __( 'Switch all', 'wp-sitemap-control' ),
-		'classes' => array( 'switch-button' ),
+		'name'              => 'taxonomy',
+		'type'              => 'checkbox',
+		'th'                => __( 'Switch all', 'wp-sitemap-control' ),
+		'default'           => 0,
+		'sanitize_callback' => 'absint',
+		'classes'           => array( 'switch-button' ),
 	);
 	foreach ( get_taxonomies( array( 'public' => true ), 'objects' ) as $slug => $obj ) {
 		$options['index']['options'][] = array(
