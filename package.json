@@ -40,6 +40,7 @@
         "js": "bun build.ts js",
         "i18n": "bun build.ts i18n",
         "build": "bun build.ts build",
+        "build:wporg": "bun build.ts build:wporg",
         "build:github": "bun build.ts build:github",
         "update-libs": "bun build.ts update-libs",
         "plugin-check": "bun build.ts plugin-check",

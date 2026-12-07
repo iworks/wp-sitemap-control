@@ -4,8 +4,9 @@
  * Tasks:
  *   bun run js           concat + minify admin script
  *   bun run i18n         update .pot / .po / .mo
- *   bun run build        wp.org release zip
- *   bun run build:github GitHub release zip
+ *   bun run build        wp.org + GitHub release zips
+ *   bun run build:wporg  wp.org release zip only
+ *   bun run build:github GitHub release zip only
  *   bun run update-libs  refresh vendored iWorks modules from GitHub
  *   bun run plugin-check run WordPress.org Plugin Check on the staged build
  *                        (override the local WP install with WPSMC_LOCAL_WP)
@@ -487,10 +488,6 @@ function pluginCheck(): void {
 // ---------------------------------------------------------------------------
 
 async function build(target: "wporg" | "github"): Promise<void> {
-	await runTests();
-	cleanTemp();
-	await buildJs();
-	buildI18n();
 	cleanTarget(target);
 	const stageDir = await copyTarget(target);
 	replacePlaceholders(stageDir);
@@ -498,6 +495,14 @@ async function build(target: "wporg" | "github"): Promise<void> {
 	verifyStage(stageDir);
 	await compress(target);
 	verifyZip(target);
+}
+
+/** Shared preparation, run once for all targets. */
+async function prepare(): Promise<void> {
+	await runTests();
+	cleanTemp();
+	await buildJs();
+	buildI18n();
 }
 
 const task = process.argv[2] ?? "build";
@@ -511,10 +516,17 @@ if (import.meta.main) {
 			buildI18n();
 			break;
 		case "build":
+			await prepare();
 			await build("wporg");
+			await build("github");
 			break;
 		case "build:github":
+			await prepare();
 			await build("github");
+			break;
+		case "build:wporg":
+			await prepare();
+			await build("wporg");
 			break;
 		case "update-libs":
 			updateLibs();
@@ -523,7 +535,7 @@ if (import.meta.main) {
 			pluginCheck();
 			break;
 		default:
-			console.error(`Unknown task: ${task}. Use: js | i18n | build | build:github | update-libs | plugin-check`);
+			console.error(`Unknown task: ${task}. Use: js | i18n | build | build:wporg | build:github | update-libs | plugin-check`);
 			process.exit(1);
 	}
 }
