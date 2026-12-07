@@ -23,6 +23,7 @@ languages/*.mo
 
 # tests
 tests/php/.phpunit.result.cache
+.playwright-mcp/
 
 # tooling
 plugin-check.log

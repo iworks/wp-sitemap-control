@@ -140,6 +140,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 			$filename = __DIR__ . '/wp-sitemap-control/class-iworks-wp-sitemap-control-' . $class . '.php';
 			if ( is_file( $filename ) ) {
 				include_once $filename;
+				$class = preg_replace( '/-/', '_', $class );
 				$class_name = 'iworks_wp_sitemap_control_' . $class;
 				new $class_name();
 			}

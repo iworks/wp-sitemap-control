@@ -57,7 +57,12 @@ function cleanTemp(): void {
 }
 
 function cleanTarget(target: "wporg" | "github"): void {
-	rmSync(path.join("release", target, VERSION), { recursive: true, force: true });
+	// Remove every staged version, not just the current one, so stale
+	// trees from previous builds never leak into releases.
+	for (const entry of readdirSync(path.join("release", target))) {
+		if (entry === `${SLUG}.zip`) continue;
+		rmSync(path.join("release", target, entry), { recursive: true, force: true });
+	}
 	rmSync(path.join("release", target, `${SLUG}.zip`), { force: true });
 	log("clean", target);
 }
@@ -180,6 +185,7 @@ const BASE_EXCLUDES = [
 	"**/.cursor/**",
 	"**/.aider*",
 	"**/.opencode*",
+	"**/.playwright-mcp/**",
 	"**/.windsurfrules",
 	"**/mcp.json",
 	"**/llms*.txt",
@@ -339,6 +345,7 @@ const GIT_ARTIFACTS = [
 	"**/.gitattributes",
 	"**/.gitmodules",
 	"**/.github/**",
+	"**/.playwright-mcp/**",
 	"**/.gitlab-ci.yml",
 	"**/*.orig",
 	"**/*.rej",

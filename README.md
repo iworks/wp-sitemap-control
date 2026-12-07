@@ -27,8 +27,9 @@ Requirements: [Bun](https://bun.sh) 1.x, [wp-cli](https://wp-cli.org/), `msgfmt`
 bun install        # install build dependencies
 bun run js         # concat + minify the admin script
 bun run i18n       # regenerate languages/*.pot, merge *.po, compile *.mo
-bun run build      # WordPress.org release zip -> release/wporg/
-bun run build:github  # GitHub release zip -> release/github/
+bun run build      # WordPress.org + GitHub release zips -> release/wporg/ and release/github/
+bun run build:wporg   # WordPress.org release zip only
+bun run build:github  # GitHub release zip only
 bun run update-libs   # advance the vendored iWorks module submodules
 bun run plugin-check  # Plugin Check on the staged build -> plugin-check.log
 bun test           # run unit tests
@@ -49,6 +50,10 @@ and pull request:
 
 - **build.test.ts** — placeholder substitution, per-target release excludes
   (wp.org vs GitHub), `index.php` guards, git-artifact verification.
+- **autoloader.test.ts** — guards the class loader's file-name-to-class-name
+  mapping: every registered slug must resolve to an existing class file
+  declaring the underscored class name, and the loader must convert dashes
+  to underscores when composing class names.
 - **security.test.ts** — static regression guards for the plugin's security
   configuration: nonce + capability checks on every state-changing handler
   (in the correct order), output escaping, safe HTTP transport, absence of

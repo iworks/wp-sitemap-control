@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T15:37:06+00:00\n"
+"POT-Creation-Date: 2026-12-07T08:02:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "language-team: iWorks <support@iworks.pl>\n"
@@ -18,8 +18,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-sitemap-control.php
-#: includes/iworks/class-wp-sitemap-control.php:788
-#: includes/iworks/class-wp-sitemap-control.php:1054
+#: includes/iworks/class-wp-sitemap-control.php:789
+#: includes/iworks/class-wp-sitemap-control.php:1055
 msgid "Sitemap Control"
 msgstr ""
 
@@ -44,8 +44,8 @@ msgid "AUTHOR_URI"
 msgstr ""
 
 #: etc/options.php:30
-#: includes/iworks/class-wp-sitemap-control.php:353
-#: includes/iworks/class-wp-sitemap-control.php:403
+#: includes/iworks/class-wp-sitemap-control.php:354
+#: includes/iworks/class-wp-sitemap-control.php:404
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:339
 msgid "Sitemap"
 msgstr ""
@@ -158,15 +158,15 @@ msgstr ""
 msgid "WordPress Help Forum"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:171
+#: includes/iworks/class-wp-sitemap-control.php:172
 msgctxt "sitemap tag title in html head"
 msgid "Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:304
-#: includes/iworks/class-wp-sitemap-control.php:406
-#: includes/iworks/class-wp-sitemap-control.php:523
-#: includes/iworks/class-wp-sitemap-control.php:858
+#: includes/iworks/class-wp-sitemap-control.php:305
+#: includes/iworks/class-wp-sitemap-control.php:407
+#: includes/iworks/class-wp-sitemap-control.php:524
+#: includes/iworks/class-wp-sitemap-control.php:859
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:133
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:207
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:265
@@ -174,50 +174,50 @@ msgstr ""
 msgid "Exclude from sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:305
-#: includes/iworks/class-wp-sitemap-control.php:405
-#: includes/iworks/class-wp-sitemap-control.php:522
-#: includes/iworks/class-wp-sitemap-control.php:848
+#: includes/iworks/class-wp-sitemap-control.php:306
+#: includes/iworks/class-wp-sitemap-control.php:406
+#: includes/iworks/class-wp-sitemap-control.php:523
+#: includes/iworks/class-wp-sitemap-control.php:849
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:134
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:206
 msgid "Include in sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:376
+#: includes/iworks/class-wp-sitemap-control.php:377
 msgctxt "sitemap state in list table"
 msgid "Excluded"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:377
+#: includes/iworks/class-wp-sitemap-control.php:378
 msgctxt "sitemap state in list table"
 msgid "Included"
 msgstr ""
 
 #. translators: %d: number of entries updated.
-#: includes/iworks/class-wp-sitemap-control.php:431
+#: includes/iworks/class-wp-sitemap-control.php:432
 #, php-format
 msgid "%d entry sitemap state updated."
 msgid_plural "%d entries sitemap state updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/iworks/class-wp-sitemap-control.php:548
+#: includes/iworks/class-wp-sitemap-control.php:549
 msgid "You are not allowed to edit this entry."
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:667
+#: includes/iworks/class-wp-sitemap-control.php:668
 msgid "Settings"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:671
+#: includes/iworks/class-wp-sitemap-control.php:672
 msgid "Donate"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:1072
+#: includes/iworks/class-wp-sitemap-control.php:1073
 msgid "WP Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:1084
+#: includes/iworks/class-wp-sitemap-control.php:1085
 msgid "URL"
 msgstr ""
 

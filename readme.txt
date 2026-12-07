@@ -110,6 +110,11 @@ A sitemap is a file where you provide information about the pages, videos, and o
 
 Project maintained on github at [iworks/wp-sitemap-control](https://github.com/iworks/wp-sitemap-control).
 
+= 1.3.1 - 2026-12-07 =
+* **Fix**: Fixed the class autoloader so class files with a dash in their name (e.g. the search-engines module) are instantiated with the correct class name.
+* **Tests**: Added an autoloader consistency test guarding the file-name-to-class-name mapping.
+* **Build**: `bun run build` now produces both the WordPress.org and GitHub release zips in one run, `build:wporg` builds the wp.org zip only; agent/session directories (e.g. `.playwright-mcp/`) are excluded from release packages and fail the build if found.
+
 = 1.3.0 - 2026-12-06 =
 * **New**: Bulk actions "Exclude from sitemap" / "Include in sitemap" on the posts and terms list tables, a "Sitemap" column with quick-edit support on posts lists, and toggle row actions on both lists.
 * **New**: Optional integration with the [Simple SEO Improvements][] plugin - entries marked "noindex" can be automatically excluded from the sitemap, via the new `sitemap_control_excluded_post_ids` filter (requires Simple SEO Improvements 2.4.1+).
