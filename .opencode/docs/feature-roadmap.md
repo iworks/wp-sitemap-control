@@ -44,6 +44,7 @@
 | Google News sitemap | GSG, Dynamic XML Sitemaps, ThinkRank | Separate provider on `wp-sitemap-news.xml` (posts ≤ 48h old, publication name); biggest scope item in this tier — spec first |
 | Stray-output guard for the sitemap XML | GSG 4.1.25 (CVE-style fix, 2026-09) | A blank line, UTF-8 BOM, or debug notice printed by a theme/plugin before the XML declaration breaks the whole sitemap ("XML parsing error: declaration not at the beginning"). Discard output still held in PHP output buffers before the sitemap renders; add a Site Health check that flags when stray output would break the XML (and where it likely comes from) |
 | Entries per sitemap page + resource limits | GSG ("links per page", memory/time limit settings) | Core hardcodes 2000 URLs per sitemap page; expose an option backed by the `wp_sitemaps_max_urls` filter (validated range, absint); optionally raise memory/time limits on sitemap requests for large sites; state in the Site Health Info section |
+| Daily sitemap availability check | (uptime monitors; no sitemap plugin does this) | Daily scheduled event (`wp_schedule_event`, single daily check; cron callback runs without a logged-in user — validate stored context, never trust cron URL params) fetching the sitemap URL with `wp_safe_remote_*` + `wp_http_validate_url` (SSRF-safe), 10s timeout; store last result (timestamp, HTTP code, body-sniff for valid `<urlset`/`<sitemapindex`, WP_Error message) as an option; on failure show a vivid admin notice (dashboard + plugins screen, dismissible per version, nonce-protected) and mark it in the Site Health Info section (red status). Success clears the error and stays silent (no "all good" spam). Skip the check when core sitemaps are disabled on purpose |
 | Onboarding notice after activation | Rank Math (wizard), SureRank | One-time notice: link to settings, mention robots.txt + IndexNow defaults; dismissible, nonce-protected |
 
 ### Multi site configuration (network support) — GSG, AIOSEO, Yoast (network-aware settings)
@@ -90,12 +91,13 @@ with proper restore; security pass via the multisite-security skill.
 3. **WP-CLI** (must, small) — ✓ shipped in 1.4.0.
 4. **Privacy Policy default exclusion** (must, small) → next release (**1.5.0**).
 5. **Stray-output guard** (ok, small, high value — protects every sitemap) → **1.5.0**.
-6. **XSL stylesheet + IndexNow log** (ok, small-medium, user-visible) → **1.5.0**.
-7. **Custom URLs** (ok, medium; needs its own security pass) → **1.5.0**.
-8. **Google News sitemap** (ok, large — write a spec before starting) → **1.6.0**.
+6. **Daily sitemap availability check** (ok, small-medium; cron + HTTP security pass) → **1.5.0**.
+7. **XSL stylesheet + IndexNow log** (ok, small-medium, user-visible) → **1.5.0**.
+8. **Custom URLs** (ok, medium; needs its own security pass) → **1.5.0**.
+9. **Google News sitemap** (ok, large — write a spec before starting) → **1.6.0**.
 
 ## Version mapping (versioning skill)
 
 - Items 1–3: fixes/small additions → one **1.4.0** (new user-visible features = MINOR). ✓ shipped.
-- Items 4–6 → **1.5.0** (item 5 may slip to 1.6.0 if scope grows).
+- Items 4–8 → **1.5.0** (the guard or availability check may slip to 1.6.0 if scope grows).
 - Google News → **1.6.0** or deferred to 2.0 if paired with breaking option reorganization.
