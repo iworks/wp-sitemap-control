@@ -58,12 +58,15 @@ function cleanTemp(): void {
 
 function cleanTarget(target: "wporg" | "github"): void {
 	// Remove every staged version, not just the current one, so stale
-	// trees from previous builds never leak into releases.
-	for (const entry of readdirSync(path.join("release", target))) {
+	// trees from previous builds never leak into releases. A fresh
+	// checkout has no release tree yet, so create it on demand.
+	const dir = path.join("release", target);
+	mkdirSync(dir, { recursive: true });
+	for (const entry of readdirSync(dir)) {
 		if (entry === `${SLUG}.zip`) continue;
-		rmSync(path.join("release", target, entry), { recursive: true, force: true });
+		rmSync(path.join(dir, entry), { recursive: true, force: true });
 	}
-	rmSync(path.join("release", target, `${SLUG}.zip`), { force: true });
+	rmSync(path.join(dir, `${SLUG}.zip`), { force: true });
 	log("clean", target);
 }
 

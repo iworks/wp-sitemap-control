@@ -42,6 +42,8 @@
 | Exclude URLs disallowed in robots.txt | GSG 4.1.2 | Parse our own robots_txt filter output; skip adding it as automated behavior if too clever — a settings-page warning is enough for v1 |
 | IndexNow log / last-submission status | SEOPress, SiteSEO, Auto Ping Booster | Store last batch result (timestamp, URL count, response code) as an option; show on settings page. Builds on existing `sitemap_control_indexnow_submitted` hook |
 | Google News sitemap | GSG, Dynamic XML Sitemaps, ThinkRank | Separate provider on `wp-sitemap-news.xml` (posts ≤ 48h old, publication name); biggest scope item in this tier — spec first |
+| Stray-output guard for the sitemap XML | GSG 4.1.25 (CVE-style fix, 2026-09) | A blank line, UTF-8 BOM, or debug notice printed by a theme/plugin before the XML declaration breaks the whole sitemap ("XML parsing error: declaration not at the beginning"). Discard output still held in PHP output buffers before the sitemap renders; add a Site Health check that flags when stray output would break the XML (and where it likely comes from) |
+| Entries per sitemap page + resource limits | GSG ("links per page", memory/time limit settings) | Core hardcodes 2000 URLs per sitemap page; expose an option backed by the `wp_sitemaps_max_urls` filter (validated range, absint); optionally raise memory/time limits on sitemap requests for large sites; state in the Site Health Info section |
 | Onboarding notice after activation | Rank Math (wizard), SureRank | One-time notice: link to settings, mention robots.txt + IndexNow defaults; dismissible, nonce-protected |
 
 ### Multi site configuration (network support) — GSG, AIOSEO, Yoast (network-aware settings)
@@ -68,6 +70,7 @@ with proper restore; security pass via the multisite-security skill.
 | HTML sitemap (front-end) | GSG, click5 | Different product (visitor-facing); would dilute "core sitemap control" focus — shortcode/block at most |
 | hreflang / WPML-Polylang alternates | GSG, SEOPress, TSF | Medium-high effort; only after a real request |
 | Gzipped / custom sitemap filename | GSG | Core serves dynamic XML; filename change breaks expectations — skip unless requested |
+| RSS sitemap | GSG (XML/HTML/RSS trio) | Extra non-standard sitemap type outside the core `wp-sitemap.xml` scope; park until asked |
 | IndexNow for media/taxonomy changes | CrawlWP | Extend enqueue beyond posts; small, but measure value first |
 | Abilities API exposure (read sitemap state, toggle exclusions) | Yoast, ThinkRank (MCP) | Forward-looking; wp-abilities-api skill; each ability bound to existing capabilities |
 
@@ -86,12 +89,13 @@ with proper restore; security pass via the multisite-security skill.
 2. **Password-protected exclusion** (must, small) — ✓ shipped in 1.4.0. **Empty-term exclusion** (must, small) — ✓ shipped in 1.4.0 (as an explicit option; core already excludes by default).
 3. **WP-CLI** (must, small) — ✓ shipped in 1.4.0.
 4. **Privacy Policy default exclusion** (must, small) → next release (**1.5.0**).
-5. **XSL stylesheet + IndexNow log** (ok, small-medium, user-visible) → **1.5.0**.
-6. **Custom URLs** (ok, medium; needs its own security pass) → **1.5.0**.
-7. **Google News sitemap** (ok, large — write a spec before starting) → **1.6.0**.
+5. **Stray-output guard** (ok, small, high value — protects every sitemap) → **1.5.0**.
+6. **XSL stylesheet + IndexNow log** (ok, small-medium, user-visible) → **1.5.0**.
+7. **Custom URLs** (ok, medium; needs its own security pass) → **1.5.0**.
+8. **Google News sitemap** (ok, large — write a spec before starting) → **1.6.0**.
 
 ## Version mapping (versioning skill)
 
 - Items 1–3: fixes/small additions → one **1.4.0** (new user-visible features = MINOR). ✓ shipped.
-- Items 4–6 → **1.5.0**.
+- Items 4–6 → **1.5.0** (item 5 may slip to 1.6.0 if scope grows).
 - Google News → **1.6.0** or deferred to 2.0 if paired with breaking option reorganization.

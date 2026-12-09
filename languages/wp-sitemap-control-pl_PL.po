@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Plugins - Sitemap Control - Stable (latest release)\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dev-wp-sitemap-"
 "control\n"
-"POT-Creation-Date: 2026-12-09T08:56:13+00:00\n"
+"POT-Creation-Date: 2026-12-09T12:01:47+00:00\n"
 "PO-Revision-Date: 2026-12-07 05:56:07+0000\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
@@ -252,50 +252,54 @@ msgstr "Mapa witryny WP"
 msgid "URL"
 msgstr "Adres url"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:65
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:79
+msgid "Manage the sitemap (exclusions, cache, status)."
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:86
 msgid "Show the current sitemap configuration and state."
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:72
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:93
 msgid "Flush the excluded-post-IDs cache."
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:79
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:100
 #, fuzzy
 msgid "Exclude one or more entries from the sitemap."
 msgstr "Wyklucz termin z mapy witryny"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:86
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:107
 #, fuzzy
 msgid "Include one or more entries in the sitemap again."
 msgstr "Wyklucz termin z mapy witryny"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:134
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:200
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:155
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:221
 #, fuzzy
 msgid "Sitemap Control is not active."
 msgstr "Kontrola nad mapą witryny"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:137
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:158
 msgid "Excluded-post-IDs cache flushed."
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:203
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:224
 msgid "No post IDs given."
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:220
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:241
 #, fuzzy
 msgid "Excluded"
 msgstr "Wykluczono"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:220
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:241
 #, fuzzy
 msgid "Included"
 msgstr "Dołączono"
 
 #. translators: 1: verb, 2: number of updated entries.
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:224
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:245
 #, php-format
 msgid "%1$s %2$d entry."
 msgid_plural "%1$s %2$d entries."
@@ -304,7 +308,7 @@ msgstr[1] ""
 msgstr[2] ""
 
 #. translators: %s: comma-separated list of skipped IDs.
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:233
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-cli.php:254
 #, php-format
 msgid "Skipped (not found): %s"
 msgstr ""

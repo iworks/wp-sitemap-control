@@ -58,6 +58,27 @@ class iworks_wp_sitemap_control_cli extends iworks_wp_sitemap_control_base {
 	 * @return void
 	 */
 	public function register_commands() {
+		/**
+		 * Register the parent explicitly: auto-creating it via the dotted
+		 * subcommands leaves its short description empty in `wp` and
+		 * `wp help` listings. The parent must be an object so WP-CLI
+		 * creates a CompositeCommand that can host the dotted
+		 * subcommands below, but with NO public methods (WP-CLI would
+		 * expose every public method as a callable subcommand) and no
+		 * __invoke (an invokable becomes a leaf Subcommand, which
+		 * "can't have subcommands"). A bare `wp sitemap-control` shows
+		 * the help listing.
+		 *
+		 * @since 1.4.0
+		 */
+		WP_CLI::add_command(
+			'sitemap-control',
+			new class() {
+			},
+			array(
+				'shortdesc' => __( 'Manage the sitemap (exclusions, cache, status).', 'wp-sitemap-control' ),
+			)
+		);
 		WP_CLI::add_command(
 			'sitemap-control status',
 			array( $this, 'status' ),
