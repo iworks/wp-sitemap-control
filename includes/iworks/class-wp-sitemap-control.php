@@ -129,6 +129,14 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 			'search-engines',
 			'health',
 		);
+		/**
+		 * WP-CLI commands only when running under WP-CLI.
+		 *
+		 * @since 1.3.2
+		 */
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			$classes[] = 'cli';
+		}
 		foreach ( $classes as $class ) {
 			$filename = __DIR__ . '/wp-sitemap-control/class-iworks-wp-sitemap-control-' . $class . '.php';
 			if ( is_file( $filename ) ) {
@@ -333,6 +341,33 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 			$updated++;
 		}
 		return add_query_arg( 'wpsmc_bulk', $updated, $redirect_to );
+	}
+
+	/**
+	 * Set or clear the sitemap include/exclude flag on a post.
+	 *
+	 * Shared by the list-table handlers and the WP-CLI commands;
+	 * validates the flag against an allowlist and flushes the
+	 * excluded-IDs cache.
+	 *
+	 * @since 1.3.2
+	 *
+	 * @param int    $post_id Post ID.
+	 * @param string $flag    'include' or 'exclude'.
+	 * @return bool True when the flag was written.
+	 */
+	public function set_post_sitemap_flag( $post_id, $flag ) {
+		$post_id = absint( $post_id );
+		if ( ! $post_id || ! in_array( $flag, array( 'include', 'exclude' ), true ) ) {
+			return false;
+		}
+		if ( 'exclude' === $flag ) {
+			update_post_meta( $post_id, $this->meta_name, 'exclude' );
+		} else {
+			delete_post_meta( $post_id, $this->meta_name );
+		}
+		$this->flush_excluded_post_ids_cache();
+		return true;
 	}
 
 	/**

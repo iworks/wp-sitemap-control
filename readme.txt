@@ -114,10 +114,11 @@ Project maintained on github at [iworks/wp-sitemap-control](https://github.com/i
 * **New**: Health panel on the settings page — detects active third-party sitemap generators (Yoast, Rank Math, AIOSEO, SEOPress, GSG, Slim SEO, JetPack), verifies core sitemaps are enabled and counts the Sitemap lines in robots.txt.
 * **New**: Option to exclude password protected entries from the sitemap (Misc → "Exclude password protected"; enabled by default).
 * **New**: "Exclude terms without published posts" option (Misc; enabled by default — the WordPress core default made explicit and toggleable; disabling keeps empty term archives in the sitemap).
+* **New**: WP-CLI commands: `wp sitemap-control status` (the same summary as the Site Health "Info" section, as a key/value table), `wp sitemap-control flush-cache`, and `wp sitemap-control exclude|include <id>...` (validated post IDs, per-ID success/skip report, excluded-IDs cache flush). Registered only under WP-CLI; no secrets printed.
 * **New**: "Sitemap Control" section on the Site Health "Info" tab summarizing the sitemap settings: sitemap URL, core sitemaps state, robots.txt Sitemap line, lastmod, IndexNow, noindex integration, included and excluded post types & taxonomies, media sitemap state, authors in the users sitemap, per-entry include/exclude counts and detected other sitemap plugins.
 * **Fix**: Declared the `$options` property in the base class so subclasses (search-engines, taxonomies) no longer trigger an "Undefined property" warning on load.
 * **Fix**: The `robots_txt` filter can fire before a module's `init` ran (core sitemaps init triggers the options layer, which renders the health panel re-entrantly); the search-engines module and the health panel now guard against this, eliminating an infinite recursion that could hang requests when combined with other robots.txt plugins (e.g. Simple SEO Improvements).
-* **Tests**: The autoloader consistency test now also guards base-class property declarations.
+* **Tests**: The autoloader consistency test now also guards base-class property declarations. New WP-CLI runtime suites cover the password-protected exclusion counter and the `wp sitemap-control` commands (skipped automatically when no local install is available).
 
 = 1.3.1 - 2026-12-07 =
 * **Fix**: Fixed the class autoloader so class files with a dash in their name (e.g. the search-engines module) are instantiated with the correct class name.

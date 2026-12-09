@@ -198,6 +198,28 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	 */
 	public function debug_information( $info ) {
 		$this->check_option_object();
+		$info['sitemap-control'] = array(
+			'label'       => __( 'Sitemap Control', 'wp-sitemap-control' ),
+			'description' => __( 'Sitemap settings provided by the Sitemap Control plugin.', 'wp-sitemap-control' ),
+			'fields'      => $this->get_summary_fields(),
+			'show_count'  => false,
+		);
+		return $info;
+	}
+
+	/**
+	 * Build the sitemap summary fields shared by Site Health and CLI.
+	 *
+	 * All values are plain display strings (translated Yes / No,
+	 * "None", counts, comma lists), ready for both the Site Health
+	 * renderer and the WP-CLI status table.
+	 *
+	 * @since 1.3.2
+	 *
+	 * @return array Field name => array( 'label', 'value' ).
+	 */
+	public function get_summary_fields() {
+		$this->check_option_object();
 
 		/**
 		 * Site Health renders raw values; booleans would show up as
@@ -392,13 +414,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 				: $no,
 		);
 
-		$info['sitemap-control'] = array(
-			'label'       => __( 'Sitemap Control', 'wp-sitemap-control' ),
-			'description' => __( 'Sitemap settings provided by the Sitemap Control plugin.', 'wp-sitemap-control' ),
-			'fields'      => $fields,
-			'show_count'  => false,
-		);
-		return $info;
+		return $fields;
 	}
 
 	/**

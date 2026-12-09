@@ -67,6 +67,17 @@ and pull request:
   capability + nonce checks with nonce-before-write ordering, escaped
   list-table output, prefixed meta names, and the absence of raw
   `$_GET`/`$_REQUEST` or unsanitized `$_POST` reads.
+- **password-protected.test.ts** — WP-CLI runtime suite (skips when no
+  local install is available) for the password-protected exclusion
+  counter: option off → `Disabled`, incremental counts for password
+  protected entries, no effect from regular entries, mixed entries
+  (password + exclude meta) counted by both counters, stale-fixture
+  cleanup.
+- **wp-cli.test.ts** — WP-CLI runtime suite (same skip behavior) for the
+  `wp sitemap-control` commands: `status` table output, `flush-cache`,
+  the exclude/include round-trip on a real post (meta flag verified via
+  `wp post meta get`), and the skip-with-warning path for nonexistent
+  IDs.
 
 The security suite is source-level (no WordPress runtime needed): if a nonce,
 capability check, or escaper is removed or reordered, `bun test` fails.
@@ -126,6 +137,39 @@ New module `class-iworks-wp-sitemap-control-search-engines.php`:
   and intentionally not used; hooks `sitemap_control_indexnow_submitted`
   (code, urls, response) allow logging.
 - Uninstall clears the queue/lock transients and the scheduled event.
+
+## WP-CLI
+
+Commands (registered only when WP-CLI is active; arguments are
+validated and no secrets are printed):
+
+```bash
+wp sitemap-control status                 # configuration & state table
+wp sitemap-control flush-cache            # flush the excluded-IDs cache
+wp sitemap-control exclude <id>...        # exclude entries (meta flag)
+wp sitemap-control include <id>...        # include entries again
+```
+
+`exclude`/`include` accept multiple IDs, report per-ID success and
+skip nonexistent IDs with a warning (never a fatal), and flush the
+excluded-IDs cache so the change is immediately visible in the
+sitemap.
+
+## Health
+
+- **Settings page** — a "Health" section probes for active third-party
+  sitemap generators (Yoast, Rank Math, AIOSEO, SEOPress, XML Sitemap
+  Generator, Slim SEO, JetPack), verifies core sitemaps are enabled,
+  and counts the `Sitemap:` lines in robots.txt.
+- **Site Health → Info** — a "Sitemap Control" section summarizes the
+  effective sitemap configuration (URL, core sitemaps state,
+  robots.txt line, lastmod, IndexNow, noindex integration, included
+  and excluded post types & taxonomies, media sitemap, authors in the
+  users sitemap, per-entry include/exclude counts, other detected
+  generators) — paste it into a support thread to debug a setup.
+- **Re-entrancy safety** — the robots.txt probe is guarded so the
+  panel can never recurse into the options layer mid-construction
+  (this was a real hang when combined with other robots.txt plugins).
 
 ## Plugin Check
 
