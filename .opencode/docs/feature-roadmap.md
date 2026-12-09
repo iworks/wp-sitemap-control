@@ -31,6 +31,7 @@
 | ~~Exclude password-protected posts~~ — ✓ **shipped in 1.4.0** | GSG (option), SmartCrawl | "Exclude password protected" option (on by default) folded into the cached `get_excluded_post_ids()` lookup via a direct `wp_posts.post_password` query; live counter in the Site Health Info section; runtime tests in `tests/password-protected.test.ts` |
 | ~~Exclude terms without published posts (empty term archives)~~ — ✓ **shipped in 1.4.0** | GSG fixes around empty categories | "Exclude terms without published posts" option (on by default, = core default, made explicit); disabling it keeps empty terms in the sitemap; state in the Site Health Info section. Note: the original roadmap idea was already core behavior (hide_empty=true) — the plugin adds the control |
 | ~~WP-CLI commands (`wp sitemap-control flush-cache`, `exclude <id>`, `include <id>`, `status`)~~ — ✓ **shipped in 1.4.0** | SEOPress (WP-CLI), GSG (rebuild) | `wp sitemap-control` command: `status` (config + state table), `flush-cache`, `exclude <id>...` / `include <id>...` (validated IDs, per-ID success/skip report, cache flush). Only registered under WP-CLI; no secrets printed |
+| Exclude the Privacy Policy page by default | GSG, Yoast (privacy policy excluded / flagged) | The page from `wp_page_for_privacy_policy` is excluded from the sitemap by default (option, default on), **independent of the per-type "allow exclusion" switch** — it applies even when exclusion is disabled for the page post type. Folded into the cached `get_excluded_post_ids()` lookup (option on → add the privacy page ID; re-check the option value when the option changes, flush the transient). When excluded: remove the "include in sitemap" quick-edit / row-action controls for that page in the list table, lock the per-entry switch on the edit screen (render as static/locked with an explanatory notice), and mark its state in the Site Health Info section. Option off restores normal behavior including per-entry flags |
 
 ## OK
 
@@ -84,12 +85,13 @@ with proper restore; security pass via the multisite-security skill.
 1. **Conflict check + health panel** (must, small) — ✓ shipped in 1.4.0.
 2. **Password-protected exclusion** (must, small) — ✓ shipped in 1.4.0. **Empty-term exclusion** (must, small) — ✓ shipped in 1.4.0 (as an explicit option; core already excludes by default).
 3. **WP-CLI** (must, small) — ✓ shipped in 1.4.0.
-4. **XSL stylesheet + IndexNow log** (ok, small-medium, user-visible).
-5. **Custom URLs** (ok, medium; needs its own security pass).
-6. **Google News sitemap** (ok, large — write a spec before starting).
+4. **Privacy Policy default exclusion** (must, small) → next release (**1.5.0**).
+5. **XSL stylesheet + IndexNow log** (ok, small-medium, user-visible) → **1.5.0**.
+6. **Custom URLs** (ok, medium; needs its own security pass) → **1.5.0**.
+7. **Google News sitemap** (ok, large — write a spec before starting) → **1.6.0**.
 
 ## Version mapping (versioning skill)
 
-- Items 1–3: fixes/small additions → one **1.4.0** (new user-visible features = MINOR).
-- Items 4–5 → **1.5.0**.
+- Items 1–3: fixes/small additions → one **1.4.0** (new user-visible features = MINOR). ✓ shipped.
+- Items 4–6 → **1.5.0**.
 - Google News → **1.6.0** or deferred to 2.0 if paired with breaking option reorganization.
