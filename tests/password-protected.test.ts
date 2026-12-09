@@ -1,10 +1,9 @@
 /**
  * Password-protected exclusion counter tests (bun test, runtime).
  *
- * Exercises sitemap-control's password-protected counter
- * (health module: count_password_protected) and the per-entry
- * excluded counter (count_meta_flag) through WP-CLI against the local
- * WordPress install, covering:
+ * Exercises the password-protected exclusion and the Site Health
+ * counters through the PUBLIC API (the debug_information filter) via
+ * WP-CLI against the local WordPress install, covering:
  *
  *  - option off            -> "Disabled"
  *  - zero entries          -> 0 (delta from baseline)
@@ -39,40 +38,35 @@ try {
 }
 
 describe.skipIf(!wpAvailable)("password-protected exclusion counter", () => {
-	test(
-		"counter states: 0 / some / only-pw / mixed, with option on and off",
-		() => {
+	test("counter states: 0 / some / only-pw / mixed, with option on and off", () => {
 		/**
 		 * The scenario runs inside a single `wp eval-file` call so the
-		 * fixture posts live only for its duration. It prints one JSON
-		 * object with all measured values; assertions happen here.
+		 * fixture posts live only for its duration. It reads the Site
+		 * Health counters through the debug_information filter (the
+		 * public contract shared with `wp sitemap-control status`) and
+		 * prints one JSON object; assertions happen here.
 		 */
 		const php = `<?php
 do_action( 'init' );
 $o = sitemap_control_get_options_object();
-$h = new iworks_wp_sitemap_control_health();
-$c = new sitemap_control();
 
-$rm_h = new ReflectionMethod( 'iworks_wp_sitemap_control_health', 'check_option_object' );
-$rm_h->setAccessible( true );
-$rm_h->invoke( $h );
-
-$rh = new ReflectionMethod( 'iworks_wp_sitemap_control_health', 'count_password_protected' );
-$rh->setAccessible( true );
-
-$rm = new ReflectionMethod( 'sitemap_control', 'get_excluded_post_ids' );
-$rm->setAccessible( true );
+function wpsmc_test_fields() {
+	$s = apply_filters( 'debug_information', array() );
+	$fields = array();
+	foreach ( $s['sitemap-control']['fields'] as $f ) {
+		$fields[ $f['label'] ] = (string) $f['value'];
+	}
+	return $fields;
+}
 
 $out = array();
 
 // --- option OFF -> Disabled
 $o->update_option( 'exclude_password_protected', 0 );
-$out['off'] = $rh->invoke( $h );
+$out['off'] = wpsmc_test_fields()['Password protected entries excluded'];
 
-// --- baseline with option ON (site may have pre-existing pw posts)
+// --- option ON; clean up fixtures leaked by interrupted runs first
 $o->update_option( 'exclude_password_protected', 1 );
-
-// clean up fixtures leaked by previously interrupted runs
 $stale = get_posts(
 	array(
 		'post_type'   => 'post',
@@ -87,14 +81,10 @@ foreach ( $stale as $pid ) {
 }
 delete_transient( 'wpsmc_excluded_post_ids' );
 
-$baseline = (int) $rh->invoke( $h );
+$fields          = wpsmc_test_fields();
+$baseline_pw     = (int) $fields['Password protected entries excluded'];
+$baseline_excl   = (int) $fields['Entries excluded'];
 
-$mk = array(
-	'post_type'    => 'post',
-	'post_status'  => 'publish',
-	'post_title'   => 'wpsmc-test',
-	'post_content' => 'x',
-);
 $mk = array(
 	'post_type'    => 'post',
 	'post_status'  => 'publish',
@@ -105,20 +95,26 @@ $mk = array(
 // only password protected entries added, one at a time
 $pw1 = wp_insert_post( array_merge( $mk, array( 'post_password' => 'a' ) ) );
 $pw2 = wp_insert_post( array_merge( $mk, array( 'post_password' => 'b' ) ) );
-$out['after_two'] = (int) $rh->invoke( $h ) - $baseline;
+$fields = wpsmc_test_fields();
+$out['after_two'] = (int) $fields['Password protected entries excluded'] - $baseline_pw;
 
 // a regular entry must not affect the pw counter
 $norm = wp_insert_post( $mk );
-$out['after_regular'] = (int) $rh->invoke( $h ) - $baseline;
+$fields = wpsmc_test_fields();
+$out['after_regular'] = (int) $fields['Password protected entries excluded'] - $baseline_pw;
 
 // mixed entry (pw + exclude meta): counted by the pw counter...
 $both = wp_insert_post( array_merge( $mk, array( 'post_password' => 'c' ) ) );
-$out['after_mixed'] = (int) $rh->invoke( $h ) - $baseline;
+$fields = wpsmc_test_fields();
+$out['after_mixed'] = (int) $fields['Password protected entries excluded'] - $baseline_pw;
 
-// ...and by the meta-flag counter (its post type lookup grows by 1)
-update_post_meta( $both, $c->get_meta_name( $o->get_option_name( 'include' ) ), 'exclude' );
+// ...and by the meta-flag counter (its count grows by 1)
+$fields = wpsmc_test_fields();
+$excl_before = (int) $fields['Entries excluded'];
+update_post_meta( $both, '__wpsmc_include', 'exclude' );
 delete_transient( 'wpsmc_excluded_post_ids' );
-$out['meta_flag_delta'] = (int) $rm->invoke( $c, 'post' ) - $excl_before;
+$fields = wpsmc_test_fields();
+$out['meta_flag_delta'] = (int) $fields['Entries excluded'] - $excl_before;
 
 // cleanup
 foreach ( array( $pw1, $pw2, $norm, $both ) as $pid ) {

@@ -42,7 +42,21 @@
 | IndexNow log / last-submission status | SEOPress, SiteSEO, Auto Ping Booster | Store last batch result (timestamp, URL count, response code) as an option; show on settings page. Builds on existing `sitemap_control_indexnow_submitted` hook |
 | Google News sitemap | GSG, Dynamic XML Sitemaps, ThinkRank | Separate provider on `wp-sitemap-news.xml` (posts ≤ 48h old, publication name); biggest scope item in this tier — spec first |
 | Onboarding notice after activation | Rank Math (wizard), SureRank | One-time notice: link to settings, mention robots.txt + IndexNow defaults; dismissible, nonce-protected |
-| Multisite network support | GSG, AIOSEO | Verify per-site options isolation; network-activate path; growing ask |
+
+### Multi site configuration (network support) — GSG, AIOSEO, Yoast (network-aware settings)
+
+Shared security baseline for every item below: `manage_network_options`
+capability + nonce on every network surface, no blog IDs from
+untrusted input, `switch_to_blog()`/`restore_current_blog()` pairs
+with proper restore; security pass via the multisite-security skill.
+
+| Sub-feature | Notes / approach |
+|---|---|
+| Network admin view | Network-level defaults with per-site override; per-site options stay isolated (per-blog by design); verify robots.txt line and IndexNow keys per site (e.g. aggregated `wp sitemap-control status` across sites) |
+| Network defaults for subsites | Single network-wide option set applied as the default on every subsite (new and existing); subsites may override individual options; deleting a subsite override falls back to the network default; network option stored via `site_option_*` with `sanitize_callback`-equivalent validation on the network settings screen |
+| Which values are network-manageable | Global toggles get network defaults with per-site override — post type & taxonomy switches (incl. per-type exclusion permission), media sitemap, users sitemap, lastmod, respect noindex (SSI), exclude password protected, exclude empty terms, robots.txt `Sitemap:` line, IndexNow on/off. Site-local by design (never network-wide): IndexNow key (per-site identity, secrets rule), per-entry include/exclude meta flags, per-term exclusions, anything depending on per-site content. Every network-manageable field validated with the same `absint` sanitize as the site screen |
+| Subsite-specific content (CPT/CT) | Post types and taxonomies are registered per subsite, so the options schema is rendered per site (`get_post_types`/`get_taxonomies` on that blog); network defaults only apply to types/taxonomies that exist on the subsite (common core types: post, page, category, tag…), while subsite-registered CPTs/CTs appear only on that subsite's screen and default to the core defaults (post/page on, rest per schema); the network screen never tries to enumerate every subsite's types (no `switch_to_blog` option-schema sweeps) — unknown types in a network default are ignored silently; new CPT/CT registration on a subsite after network defaults were saved picks the schema default, not the network row (absent = default) |
+| "Reset to multisite default" per subsite | A row action on the network Sites screen (plus a bulk action in the site list) that deletes the subsite's stored overrides (its plugin option row) so it falls back to the current network defaults; gated by `manage_network_options`, nonce-protected, with a confirm prompt (destructive to overrides); per-entry/term flags are content and are NOT reset; implementation deletes the subsite option (not zeroing it) so absent = network default; runs in `switch_to_blog` context with proper restore |
 
 ## Nice
 
