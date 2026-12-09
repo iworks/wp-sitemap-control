@@ -127,6 +127,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 			'github',
 			'taxonomies',
 			'search-engines',
+			'health',
 		);
 		foreach ( $classes as $class ) {
 			$filename = __DIR__ . '/wp-sitemap-control/class-iworks-wp-sitemap-control-' . $class . '.php';

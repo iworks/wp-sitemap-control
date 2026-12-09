@@ -111,7 +111,9 @@ A sitemap is a file where you provide information about the pages, videos, and o
 Project maintained on github at [iworks/wp-sitemap-control](https://github.com/iworks/wp-sitemap-control).
 
 = 1.3.2 - 2026-xx-xx =
+* **New**: Health panel on the settings page — detects active third-party sitemap generators (Yoast, Rank Math, AIOSEO, SEOPress, GSG, Slim SEO, JetPack), verifies core sitemaps are enabled and counts the Sitemap lines in robots.txt.
 * **Fix**: Declared the `$options` property in the base class so subclasses (search-engines, taxonomies) no longer trigger an "Undefined property" warning on load.
+* **Fix**: The `robots_txt` filter can fire before a module's `init` ran (core sitemaps init triggers the options layer, which renders the health panel re-entrantly); the search-engines module and the health panel now guard against this, eliminating an infinite recursion that could hang requests when combined with other robots.txt plugins (e.g. Simple SEO Improvements).
 * **Tests**: The autoloader consistency test now also guards base-class property declarations.
 
 = 1.3.1 - 2026-12-07 =

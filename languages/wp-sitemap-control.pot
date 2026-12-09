@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T08:02:42+00:00\n"
+"POT-Creation-Date: 2026-12-09T05:55:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "language-team: iWorks <support@iworks.pl>\n"
@@ -18,8 +18,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-sitemap-control.php
-#: includes/iworks/class-wp-sitemap-control.php:789
-#: includes/iworks/class-wp-sitemap-control.php:1055
+#: includes/iworks/class-wp-sitemap-control.php:782
+#: includes/iworks/class-wp-sitemap-control.php:1048
 msgid "Sitemap Control"
 msgstr ""
 
@@ -44,8 +44,8 @@ msgid "AUTHOR_URI"
 msgstr ""
 
 #: etc/options.php:30
-#: includes/iworks/class-wp-sitemap-control.php:354
-#: includes/iworks/class-wp-sitemap-control.php:404
+#: includes/iworks/class-wp-sitemap-control.php:347
+#: includes/iworks/class-wp-sitemap-control.php:397
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:339
 msgid "Sitemap"
 msgstr ""
@@ -158,15 +158,15 @@ msgstr ""
 msgid "WordPress Help Forum"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:172
+#: includes/iworks/class-wp-sitemap-control.php:165
 msgctxt "sitemap tag title in html head"
 msgid "Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:305
-#: includes/iworks/class-wp-sitemap-control.php:407
-#: includes/iworks/class-wp-sitemap-control.php:524
-#: includes/iworks/class-wp-sitemap-control.php:859
+#: includes/iworks/class-wp-sitemap-control.php:298
+#: includes/iworks/class-wp-sitemap-control.php:400
+#: includes/iworks/class-wp-sitemap-control.php:517
+#: includes/iworks/class-wp-sitemap-control.php:852
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:133
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:207
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:265
@@ -174,51 +174,105 @@ msgstr ""
 msgid "Exclude from sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:306
-#: includes/iworks/class-wp-sitemap-control.php:406
-#: includes/iworks/class-wp-sitemap-control.php:523
-#: includes/iworks/class-wp-sitemap-control.php:849
+#: includes/iworks/class-wp-sitemap-control.php:299
+#: includes/iworks/class-wp-sitemap-control.php:399
+#: includes/iworks/class-wp-sitemap-control.php:516
+#: includes/iworks/class-wp-sitemap-control.php:842
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:134
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:206
 msgid "Include in sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:377
+#: includes/iworks/class-wp-sitemap-control.php:370
 msgctxt "sitemap state in list table"
 msgid "Excluded"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:378
+#: includes/iworks/class-wp-sitemap-control.php:371
 msgctxt "sitemap state in list table"
 msgid "Included"
 msgstr ""
 
 #. translators: %d: number of entries updated.
-#: includes/iworks/class-wp-sitemap-control.php:432
+#: includes/iworks/class-wp-sitemap-control.php:425
 #, php-format
 msgid "%d entry sitemap state updated."
 msgid_plural "%d entries sitemap state updated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/iworks/class-wp-sitemap-control.php:549
+#: includes/iworks/class-wp-sitemap-control.php:542
 msgid "You are not allowed to edit this entry."
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:668
+#: includes/iworks/class-wp-sitemap-control.php:661
 msgid "Settings"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:672
+#: includes/iworks/class-wp-sitemap-control.php:665
 msgid "Donate"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:1073
+#: includes/iworks/class-wp-sitemap-control.php:1066
 msgid "WP Sitemap"
 msgstr ""
 
-#: includes/iworks/class-wp-sitemap-control.php:1085
+#: includes/iworks/class-wp-sitemap-control.php:1078
 msgid "URL"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:44
+msgid "Health"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:51
+msgid "Other sitemap plugins"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:59
+msgid "WordPress sitemaps"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:67
+msgid "robots.txt"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:112
+msgid "No conflicting sitemap plugins detected."
+msgstr ""
+
+#. translators: %s: comma-separated plugin names.
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:116
+#, php-format
+msgid "Detected: %s. They may also generate sitemaps and add their own Sitemap lines to robots.txt — keep only one sitemap source active."
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:132
+msgid "WordPress core sitemaps are disabled (for example by another plugin or a theme using the wp_sitemaps_enabled filter). This plugin has nothing to configure without them."
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:134
+msgid "WordPress core sitemaps are enabled."
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:160
+msgid "Evaluated during the current page load."
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:167
+msgid "No Sitemap line found in robots.txt. Enable the \"Add a Sitemap line to robots.txt\" option so search engines can discover the sitemap by themselves."
+msgstr ""
+
+#. translators: %d: number of Sitemap lines.
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:172
+#, php-format
+msgid "%d Sitemap line found in robots.txt. Multiple lines are allowed, but usually only one sitemap source is intended."
+msgid_plural "%d Sitemap lines found in robots.txt. Multiple lines are allowed, but usually only one sitemap source is intended."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:182
+msgid "Exactly one Sitemap line found in robots.txt."
 msgstr ""
 
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:236

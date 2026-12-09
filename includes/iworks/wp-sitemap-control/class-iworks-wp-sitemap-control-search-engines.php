@@ -145,6 +145,15 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 	 * @return string robots.txt content with the sitemap line appended.
 	 */
 	public function robots_txt( $output, $public ) {
+		/**
+		 * The robots_txt filter can fire before this module's `init`
+		 * ran (e.g. core sitemaps init triggers the options layer,
+		 * which renders the health panel re-entrantly), so make sure
+		 * the options object exists instead of assuming it.
+		 *
+		 * @since 1.3.2
+		 */
+		$this->check_option_object();
 		if ( ! $public || ! (bool) $this->options->get_option( 'robots_txt_sitemap' ) ) {
 			return $output;
 		}
