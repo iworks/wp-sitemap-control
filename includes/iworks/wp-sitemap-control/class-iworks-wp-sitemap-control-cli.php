@@ -30,7 +30,7 @@ class iworks_wp_sitemap_control_cli extends iworks_wp_sitemap_control_base {
 	 * expose every public method of the object (including inherited
 	 * helpers) as callable subcommands.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 */
 	public function __construct() {
 		parent::__construct();
@@ -40,7 +40,7 @@ class iworks_wp_sitemap_control_cli extends iworks_wp_sitemap_control_base {
 		 * domain too early (the translated short descriptions trigger
 		 * the _load_textdomain_just_in_time notice otherwise).
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		add_action( 'init', array( $this, 'register_commands' ) );
 	}
@@ -53,7 +53,7 @@ class iworks_wp_sitemap_control_cli extends iworks_wp_sitemap_control_base {
 	 * helpers) as callable subcommands. Registering the dotted
 	 * subcommands auto-creates the `sitemap-control` parent command.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return void
 	 */
@@ -97,7 +97,7 @@ class iworks_wp_sitemap_control_cli extends iworks_wp_sitemap_control_base {
 	 *
 	 * @subcommand status
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return void
 	 */
@@ -124,7 +124,7 @@ class iworks_wp_sitemap_control_cli extends iworks_wp_sitemap_control_base {
 	 *
 	 * @subcommand flush-cache
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return void
 	 */
@@ -152,7 +152,7 @@ class iworks_wp_sitemap_control_cli extends iworks_wp_sitemap_control_base {
 	 *
 	 * @subcommand exclude
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @param array $args Positional arguments: post IDs.
 	 * @return void
@@ -176,7 +176,7 @@ class iworks_wp_sitemap_control_cli extends iworks_wp_sitemap_control_base {
 	 *
 	 * @subcommand include
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @param array $args Positional arguments: post IDs.
 	 * @return void
@@ -188,7 +188,7 @@ class iworks_wp_sitemap_control_cli extends iworks_wp_sitemap_control_base {
 	/**
 	 * Apply an include/exclude flag to validated post IDs.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @param array  $args Positional arguments: post IDs.
 	 * @param string $flag 'include' or 'exclude'.

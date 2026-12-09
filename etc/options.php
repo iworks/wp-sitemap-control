@@ -190,7 +190,7 @@ function sitemap_control_options() {
 	/**
 	 * Password protected
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 */
 	$options['index']['options'][] = array(
 		'name'              => 'exclude_password_protected',
@@ -204,7 +204,7 @@ function sitemap_control_options() {
 	/**
 	 * Empty terms
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 */
 	$options['index']['options'][] = array(
 		'name'              => 'exclude_empty_terms',

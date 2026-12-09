@@ -24,7 +24,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	/**
 	 * Register the options-page filter.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 */
 	public function __construct() {
 		parent::__construct();
@@ -35,7 +35,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	/**
 	 * Append the health section to the settings page.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @param array $etc_options Settings page field definitions.
 	 * @return array Extended field definitions.
@@ -78,7 +78,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	 * Constant/class probes only — no filesystem or network checks, and
 	 * no plugin-basename guessing that other languages/installs break.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return string[] Names of detected generators (possibly empty).
 	 */
@@ -104,7 +104,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	/**
 	 * Build the third-party generators report.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return string Escaped HTML.
 	 */
@@ -124,7 +124,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	/**
 	 * Build the core sitemaps state report.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return string Escaped HTML.
 	 */
@@ -142,7 +142,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	 * Evaluates the same robots_txt filter WordPress uses to render the
 	 * virtual robots.txt, then counts the Sitemap lines in the result.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return string Escaped HTML.
 	 */
@@ -155,7 +155,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 		 * assigned only after the iworks_options constructor returns),
 		 * so report neutrally and stop the cycle.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		static $probing = false;
 		if ( $probing ) {
@@ -191,7 +191,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	 * robots.txt line, IndexNow) and detected third-party generators so
 	 * support threads can be debugged from a paste of the Info tab.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @param array $info Site Health debug information sections.
 	 * @return array Info sections with the sitemap section appended.
@@ -214,7 +214,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	 * "None", counts, comma lists), ready for both the Site Health
 	 * renderer and the WP-CLI status table.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return array Field name => array( 'label', 'value' ).
 	 */
@@ -225,7 +225,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 		 * Site Health renders raw values; booleans would show up as
 		 * "1" / empty string, so present them as translated Yes / No.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		$yes = __( 'Yes', 'wp-sitemap-control' );
 		$no  = __( 'No', 'wp-sitemap-control' );
@@ -274,7 +274,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 		 * Per-entry include/exclude decisions (list-table row actions,
 		 * bulk and quick edit), shown as counts.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		$fields['included-entries'] = array(
 			'label' => __( 'Entries explicitly included', 'wp-sitemap-control' ),
@@ -287,7 +287,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 		/**
 		 * Password protected exclusion state and live count.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		$fields['password-protected-excluded'] = array(
 			'label' => __( 'Password protected entries excluded', 'wp-sitemap-control' ),
@@ -310,7 +310,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 		 * them when enabled), and types hiding themselves from
 		 * sitemaps stay out.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		foreach ( $elements as $slug => $object ) {
 			if ( 'attachment' === $slug ) {
@@ -347,7 +347,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 		/**
 		 * Media (attachments) sitemap state.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		$fields['media'] = array(
 			'label' => __( 'Media sitemap', 'wp-sitemap-control' ),
@@ -384,7 +384,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 		/**
 		 * Terms without published posts in the sitemap.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		$fields['empty-terms'] = array(
 			'label' => __( 'Terms without published posts excluded', 'wp-sitemap-control' ),
@@ -394,7 +394,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 		 * User information: the users sitemap toggle plus the number of
 		 * authors (users with published posts) the users provider lists.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		$authors = new WP_User_Query(
 			array(
@@ -420,7 +420,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	/**
 	 * Are WordPress core sitemaps enabled?
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return bool True when the core sitemap server reports enabled.
 	 */
@@ -435,7 +435,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	 * Reads the same per-entry meta the list-table actions write, so
 	 * the Site Health report reflects exactly what is stored.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @param string $flag 'include' or 'exclude'.
 	 * @return string Entry count as a string, or "0".
@@ -467,7 +467,7 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	 * option is on, reports the live count of published entries carrying
 	 * a password; otherwise reports that the exclusion is disabled.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return string Translated count, or "Disabled".
 	 */

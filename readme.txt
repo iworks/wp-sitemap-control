@@ -110,7 +110,7 @@ A sitemap is a file where you provide information about the pages, videos, and o
 
 Project maintained on github at [iworks/wp-sitemap-control](https://github.com/iworks/wp-sitemap-control).
 
-= 1.3.2 - 2026-xx-xx =
+= 1.4.0 - 2026-12-09 =
 * **New**: Health panel on the settings page — detects active third-party sitemap generators (Yoast, Rank Math, AIOSEO, SEOPress, GSG, Slim SEO, JetPack), verifies core sitemaps are enabled and counts the Sitemap lines in robots.txt.
 * **New**: Option to exclude password protected entries from the sitemap (Misc → "Exclude password protected"; enabled by default).
 * **New**: "Exclude terms without published posts" option (Misc; enabled by default — the WordPress core default made explicit and toggleable; disabling keeps empty term archives in the sitemap).

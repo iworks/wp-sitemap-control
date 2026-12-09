@@ -132,7 +132,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		/**
 		 * WP-CLI commands only when running under WP-CLI.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			$classes[] = 'cli';
@@ -350,7 +350,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	 * validates the flag against an allowlist and flushes the
 	 * excluded-IDs cache.
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @param int    $post_id Post ID.
 	 * @param string $flag    'include' or 'exclude'.
@@ -1041,7 +1041,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		 * Runs on the same cache miss, adding entries of this post type
 		 * that carry a password.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 *
 		 * @param int[]  $ids       Excluded post IDs.
 		 * @param string $post_type Post type being queried.
@@ -1053,7 +1053,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 			 * direct prepared query is the cheapest exact lookup; it
 			 * runs on cache misses only (12h transient).
 			 *
-			 * @since 1.3.2
+			 * @since 1.4.0
 			 */
 			$password_ids = $wpdb->get_col(
 				$wpdb->prepare(
@@ -1084,7 +1084,7 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	/**
 	 * Should password protected entries be excluded?
 	 *
-	 * @since 1.3.2
+	 * @since 1.4.0
 	 *
 	 * @return bool True when the exclude_password_protected option is on.
 	 */

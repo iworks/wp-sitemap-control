@@ -151,7 +151,7 @@ class iworks_wp_sitemap_control_search_engines extends iworks_wp_sitemap_control
 		 * which renders the health panel re-entrantly), so make sure
 		 * the options object exists instead of assuming it.
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 */
 		$this->check_option_object();
 		if ( ! $public || ! (bool) $this->options->get_option( 'robots_txt_sitemap' ) ) {

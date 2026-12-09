@@ -76,7 +76,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 			 * that explicit and allows turning it off (for example to
 			 * get fresh, still-empty archives indexed).
 			 *
-			 * @since 1.3.2
+			 * @since 1.4.0
 			 */
 			$args['hide_empty'] = $this->should_exclude_empty_terms();
 			$term_query_args = array(
@@ -104,7 +104,7 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		/**
 		 * Should terms without published posts be excluded?
 		 *
-		 * @since 1.3.2
+		 * @since 1.4.0
 		 *
 		 * @return bool True when the exclude_empty_terms option is on.
 		 */
