@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Plugins - Sitemap Control - Stable (latest release)\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dev-wp-sitemap-"
 "control\n"
-"POT-Creation-Date: 2026-12-09T07:12:19+00:00\n"
+"POT-Creation-Date: 2026-12-09T07:25:46+00:00\n"
 "PO-Revision-Date: 2026-12-07 05:56:07+0000\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
@@ -17,8 +17,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: wp-sitemap-control.php includes/iworks/class-wp-sitemap-control.php:782
-#: includes/iworks/class-wp-sitemap-control.php:1048
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:378
+#: includes/iworks/class-wp-sitemap-control.php:1088
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:387
 msgid "Sitemap Control"
 msgstr "Kontrola nad mapą witryny"
 
@@ -48,7 +48,7 @@ msgstr ""
 msgid "Sitemap"
 msgstr "Mapa witryny"
 
-#: etc/options.php:38 etc/options.php:274
+#: etc/options.php:38 etc/options.php:288
 msgid "We are waiting for your message"
 msgstr "Czekamy na twoją wiadomość"
 
@@ -109,16 +109,26 @@ msgstr ""
 "Wyklucz z mapy strony wpisy oznaczone jako „noindex” przez wtyczkę „Proste "
 "ulepszenia SEO”."
 
-#: etc/options.php:197
+#: etc/options.php:198
+#, fuzzy
+msgid "Exclude password protected"
+msgstr "Uwzględnij w mapie witryny"
+
+#: etc/options.php:202
+#, fuzzy
+msgid "Exclude password protected entries from the sitemap."
+msgstr "Wyklucz termin z mapy witryny"
+
+#: etc/options.php:211
 msgid "Search engines"
 msgstr "Wyszukiwarki"
 
-#: etc/options.php:202
+#: etc/options.php:216
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:221
 msgid "Sitemap line in robots.txt"
 msgstr "Wiersz „Sitemap” w pliku robots.txt"
 
-#: etc/options.php:206
+#: etc/options.php:220
 msgid ""
 "Add a \"Sitemap:\" line to robots.txt pointing to wp-sitemap.xml. Used by "
 "Google, Bing, and other search engines to discover the sitemap."
@@ -127,11 +137,11 @@ msgstr ""
 "sitemap.xml. Jest on wykorzystywany przez Google, Bing i inne wyszukiwarki "
 "do znalezienia mapy strony."
 
-#: etc/options.php:211
+#: etc/options.php:225
 msgid "IndexNow notifications"
 msgstr "Powiadomienia IndexNow"
 
-#: etc/options.php:215
+#: etc/options.php:229
 msgid ""
 "Notify IndexNow search engines (Bing, Yandex, Seznam, Naver, Yep) when "
 "entries change. Google does not participate; it reads the sitemap and the "
@@ -141,29 +151,29 @@ msgstr ""
 "w wpisach. Google nie bierze w tym udziału – odczytuje mapę strony i "
 "powyższy wpis w pliku robots.txt."
 
-#: etc/options.php:248
+#: etc/options.php:262
 msgid "Below are some links to help spread this plugin to other users"
 msgstr "Poniższe odnośniki mogą pomóc innym w znalezieniu wtyczki"
 
-#: etc/options.php:250
+#: etc/options.php:264
 msgid "Give it a five stars on WordPress.org"
 msgstr "Daj wtyczce pięć gwiazdek na WordPress.org"
 
-#: etc/options.php:251
+#: etc/options.php:265
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/wp-sitemap-control/"
 msgstr "https://pl.wordpress.org/plugins/wp-sitemap-control/"
 
-#: etc/options.php:251
+#: etc/options.php:265
 msgid "Link to it so others can easily find it"
 msgstr "Odnośnik do wtyczki - żeby łatwo było znaleźć"
 
-#: etc/options.php:276
+#: etc/options.php:290
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/wp-sitemap-control/"
 msgstr "https://wordpress.org/support/plugin/wp-sitemap-control/"
 
-#: etc/options.php:276
+#: etc/options.php:290
 msgid "WordPress Help Forum"
 msgstr "Forum pomocy WordPressa"
 
@@ -223,11 +233,11 @@ msgstr "Ustawienia"
 msgid "Donate"
 msgstr "Złóż datek"
 
-#: includes/iworks/class-wp-sitemap-control.php:1066
+#: includes/iworks/class-wp-sitemap-control.php:1106
 msgid "WP Sitemap"
 msgstr "Mapa witryny WP"
 
-#: includes/iworks/class-wp-sitemap-control.php:1078
+#: includes/iworks/class-wp-sitemap-control.php:1118
 msgid "URL"
 msgstr "Adres url"
 
@@ -339,10 +349,10 @@ msgid "Other detected sitemap plugins"
 msgstr ""
 
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:246
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:310
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:314
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:347
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:351
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:319
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:323
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:356
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:360
 msgid "None"
 msgstr ""
 
@@ -355,38 +365,43 @@ msgstr ""
 msgid "Entries excluded"
 msgstr "Wykluczono"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:309
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:271
+#, fuzzy
+msgid "Password protected entries excluded"
+msgstr "Wyklucz termin z mapy witryny"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:318
 #, fuzzy
 msgid "Included post types"
 msgstr "Uwzględnij w mapie witryny"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:313
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:322
 #, fuzzy
 msgid "Excluded post types"
 msgstr "Uwzględnij w mapie witryny"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:322
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:331
 #, fuzzy
 msgid "Media sitemap"
 msgstr "Mapa witryny WP"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:346
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:355
 #, fuzzy
 msgid "Included taxonomies"
 msgstr "Uwzględnij w mapie witryny"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:350
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:359
 #, fuzzy
 msgid "Excluded taxonomies"
 msgstr "Uwzględnij w mapie witryny"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:367
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:376
 #, fuzzy
 msgid "Users (authors) in sitemap"
 msgstr "Mapa witryny WP"
 
 #. translators: %d: number of users.
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:371
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:380
 #, php-format
 msgid "%d user"
 msgid_plural "%d users"
@@ -394,9 +409,22 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:379
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:388
 msgid "Sitemap settings provided by the Sitemap Control plugin."
 msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:451
+msgid "Disabled"
+msgstr ""
+
+#. translators: %d: number of entries.
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:459
+#, php-format
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:236
 msgid "You are not allowed to edit this term."

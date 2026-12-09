@@ -1000,6 +1000,34 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 		if ( $this->should_respect_noindex_integration() ) {
 			$ids = apply_filters( 'sitemap_control_excluded_post_ids', $ids, $post_type );
 		}
+		/**
+		 * Exclude password protected entries.
+		 *
+		 * Runs on the same cache miss, adding entries of this post type
+		 * that carry a password.
+		 *
+		 * @since 1.3.2
+		 *
+		 * @param int[]  $ids       Excluded post IDs.
+		 * @param string $post_type Post type being queried.
+		 */
+		if ( $this->should_exclude_password_protected() ) {
+			global $wpdb;
+			/**
+			 * post_password is a wp_posts column, not post meta, so a
+			 * direct prepared query is the cheapest exact lookup; it
+			 * runs on cache misses only (12h transient).
+			 *
+			 * @since 1.3.2
+			 */
+			$password_ids = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT ID FROM {$wpdb->posts} WHERE post_type = %s AND post_status = 'publish' AND post_password != ''",
+					$post_type
+				)
+			);
+			$ids = array_unique( array_merge( array_map( 'intval', (array) $ids ), array_map( 'intval', (array) $password_ids ) ) );
+		}
 		$cache = is_array( $cache ) ? $cache : array();
 		$cache[ $post_type ] = $ids;
 		set_transient( $this->cache_key, $cache, 12 * HOUR_IN_SECONDS );
@@ -1016,6 +1044,18 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	private function should_respect_noindex_integration() {
 		$this->check_option_object();
 		return (bool) $this->options->get_option( 'respect_noindex_ssi' );
+	}
+
+	/**
+	 * Should password protected entries be excluded?
+	 *
+	 * @since 1.3.2
+	 *
+	 * @return bool True when the exclude_password_protected option is on.
+	 */
+	private function should_exclude_password_protected() {
+		$this->check_option_object();
+		return (bool) $this->options->get_option( 'exclude_password_protected' );
 	}
 
 	/**

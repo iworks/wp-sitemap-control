@@ -262,6 +262,15 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 			'label' => __( 'Entries excluded', 'wp-sitemap-control' ),
 			'value' => $this->count_meta_flag( 'exclude' ),
 		);
+		/**
+		 * Password protected exclusion state and live count.
+		 *
+		 * @since 1.3.2
+		 */
+		$fields['password-protected-excluded'] = array(
+			'label' => __( 'Password protected entries excluded', 'wp-sitemap-control' ),
+			'value' => $this->count_password_protected(),
+		);
 
 		/**
 		 * Post types and taxonomies included in the sitemap, mirroring
@@ -424,5 +433,31 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 			)
 		);
 		return (string) count( isset( $query->posts ) ? (array) $query->posts : array() );
+	}
+
+	/**
+	 * Count published password protected entries.
+	 *
+	 * Mirrors the exclusion lookup: when the exclude_password_protected
+	 * option is on, reports the live count of published entries carrying
+	 * a password; otherwise reports that the exclusion is disabled.
+	 *
+	 * @since 1.3.2
+	 *
+	 * @return string Translated count, or "Disabled".
+	 */
+	private function count_password_protected() {
+		if ( ! (bool) $this->options->get_option( 'exclude_password_protected' ) ) {
+			return __( 'Disabled', 'wp-sitemap-control' );
+		}
+		global $wpdb;
+		$count = (int) $wpdb->get_var(
+			"SELECT COUNT(ID) FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_password != ''"
+		);
+		return sprintf(
+			/* translators: %d: number of entries. */
+			_n( '%d entry', '%d entries', $count, 'wp-sitemap-control' ),
+			$count
+		);
 	}
 }
