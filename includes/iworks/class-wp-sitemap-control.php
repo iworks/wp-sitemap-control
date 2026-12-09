@@ -44,14 +44,6 @@ class sitemap_control extends iworks_wp_sitemap_control_base {
 	private $capability;
 
 	/**
-	 * Option class object (iworks_options).
-	 *
-	 * @since 1.0.2
-	 * @var iworks_options
-	 */
-	protected $options;
-
-	/**
 	 * Nonce name used on entry edit forms.
 	 *
 	 * @since 1.0.2

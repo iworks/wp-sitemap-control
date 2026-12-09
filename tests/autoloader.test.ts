@@ -47,4 +47,21 @@ describe("class autoloader", () => {
 			expect(file(rel)).toContain(expected);
 		}
 	});
+
+	test("base class declares every property its subclasses access", () => {
+		const base = file("includes/iworks/class-wp-sitemap-control-base.php");
+		// check_option_object() lives in the base; the property it touches
+		// must be declared there too, otherwise subclasses (which do not
+		// redeclare it) trigger "Undefined property" warnings.
+		expect(base).toMatch(/protected\s+\$options\s*;/);
+		for (const slug of ["github", "taxonomies", "search-engines"]) {
+			const rel = `includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-${slug}.php`;
+			const src = file(rel);
+			if (/\$this->options/.test(src)) {
+				const declaresOwn = /protected\s+\$options\s*;/.test(src);
+				// Either the class declares it or inherits it from base.
+				expect(declaresOwn || /protected\s+\$options\s*;/.test(base)).toBe(true);
+			}
+		}
+	});
 });

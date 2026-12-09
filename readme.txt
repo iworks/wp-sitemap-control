@@ -110,6 +110,10 @@ A sitemap is a file where you provide information about the pages, videos, and o
 
 Project maintained on github at [iworks/wp-sitemap-control](https://github.com/iworks/wp-sitemap-control).
 
+= 1.3.2 - 2026-xx-xx =
+* **Fix**: Declared the `$options` property in the base class so subclasses (search-engines, taxonomies) no longer trigger an "Undefined property" warning on load.
+* **Tests**: The autoloader consistency test now also guards base-class property declarations.
+
 = 1.3.1 - 2026-12-07 =
 * **Fix**: Fixed the class autoloader so class files with a dash in their name (e.g. the search-engines module) are instantiated with the correct class name.
 * **Tests**: Added an autoloader consistency test guarding the file-name-to-class-name mapping.

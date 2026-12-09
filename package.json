@@ -3,7 +3,7 @@
     "title": "Sitemap Control",
     "tagline": "Decide what appears in your WordPress sitemap — and what doesn't.",
     "description": "More control over post types on WordPress sitemap.xml.",
-    "version": "1.3.1",
+    "version": "1.3.2",
     "homepage": "http://iworks.pl/iw_plugin/wp-sitemap-control/",
     "repository": {
         "type": "git",

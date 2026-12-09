@@ -54,6 +54,17 @@ class iworks_wp_sitemap_control_base {
 	protected $plugin_file;
 
 	/**
+	 * Option class object (iworks_options), shared by all subclasses.
+	 *
+	 * Declared here so `check_option_object()` works for every class
+	 * extending the base, not only the main plugin class.
+	 *
+	 * @since 1.3.1
+	 * @var iworks_options
+	 */
+	protected $options;
+
+	/**
 	 * Set up static paths and the plugin basename.
 	 *
 	 * @since 1.0.0
