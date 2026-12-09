@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Plugins - Sitemap Control - Stable (latest release)\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dev-wp-sitemap-"
 "control\n"
-"POT-Creation-Date: 2026-12-09T05:55:48+00:00\n"
+"POT-Creation-Date: 2026-12-09T07:12:19+00:00\n"
 "PO-Revision-Date: 2026-12-07 05:56:07+0000\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
@@ -18,6 +18,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: wp-sitemap-control.php includes/iworks/class-wp-sitemap-control.php:782
 #: includes/iworks/class-wp-sitemap-control.php:1048
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:378
 msgid "Sitemap Control"
 msgstr "Kontrola nad mapą witryny"
 
@@ -96,6 +97,7 @@ msgid "Add the last modified date for entries."
 msgstr "Dodaj datę ostatniej modyfikacji treści."
 
 #: etc/options.php:184
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:237
 msgid "Respect noindex (Simple SEO Improvements)"
 msgstr "Uwzględnij atrybut „noindex” (Proste ulepszenia SEO)"
 
@@ -112,6 +114,7 @@ msgid "Search engines"
 msgstr "Wyszukiwarki"
 
 #: etc/options.php:202
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:221
 msgid "Sitemap line in robots.txt"
 msgstr "Wiersz „Sitemap” w pliku robots.txt"
 
@@ -228,51 +231,51 @@ msgstr "Mapa witryny WP"
 msgid "URL"
 msgstr "Adres url"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:44
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:46
 msgid "Health"
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:51
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:53
 msgid "Other sitemap plugins"
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:59
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:61
 #, fuzzy
 msgid "WordPress sitemaps"
 msgstr "Mapa witryny WP"
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:67
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:69
 msgid "robots.txt"
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:112
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:114
 msgid "No conflicting sitemap plugins detected."
 msgstr ""
 
 #. translators: %s: comma-separated plugin names.
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:116
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:118
 #, php-format
 msgid ""
 "Detected: %s. They may also generate sitemaps and add their own Sitemap "
 "lines to robots.txt — keep only one sitemap source active."
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:132
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:134
 msgid ""
 "WordPress core sitemaps are disabled (for example by another plugin or a "
 "theme using the wp_sitemaps_enabled filter). This plugin has nothing to "
 "configure without them."
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:134
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:136
 msgid "WordPress core sitemaps are enabled."
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:160
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:162
 msgid "Evaluated during the current page load."
 msgstr ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:167
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:169
 #, fuzzy
 msgid ""
 "No Sitemap line found in robots.txt. Enable the \"Add a Sitemap line to "
@@ -283,7 +286,7 @@ msgstr ""
 "do znalezienia mapy strony."
 
 #. translators: %d: number of Sitemap lines.
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:172
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:174
 #, php-format
 msgid ""
 "%d Sitemap line found in robots.txt. Multiple lines are allowed, but usually "
@@ -295,10 +298,105 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:182
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:184
 #, fuzzy
 msgid "Exactly one Sitemap line found in robots.txt."
 msgstr "Wiersz „Sitemap” w pliku robots.txt"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:208
+msgid "Yes"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:209
+msgid "No"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:213
+#, fuzzy
+msgid "Sitemap URL"
+msgstr "Mapa witryny"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:217
+#, fuzzy
+msgid "WordPress sitemaps enabled"
+msgstr "Mapa witryny WP"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:225
+msgid "Include last modification date"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:229
+#, fuzzy
+msgid "Users sitemap"
+msgstr "Mapa witryny WP"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:233
+msgid "IndexNow enabled"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:241
+msgid "Other detected sitemap plugins"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:246
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:310
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:314
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:347
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:351
+msgid "None"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:258
+msgid "Entries explicitly included"
+msgstr ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:262
+#, fuzzy
+msgid "Entries excluded"
+msgstr "Wykluczono"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:309
+#, fuzzy
+msgid "Included post types"
+msgstr "Uwzględnij w mapie witryny"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:313
+#, fuzzy
+msgid "Excluded post types"
+msgstr "Uwzględnij w mapie witryny"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:322
+#, fuzzy
+msgid "Media sitemap"
+msgstr "Mapa witryny WP"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:346
+#, fuzzy
+msgid "Included taxonomies"
+msgstr "Uwzględnij w mapie witryny"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:350
+#, fuzzy
+msgid "Excluded taxonomies"
+msgstr "Uwzględnij w mapie witryny"
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:367
+#, fuzzy
+msgid "Users (authors) in sitemap"
+msgstr "Mapa witryny WP"
+
+#. translators: %d: number of users.
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:371
+#, php-format
+msgid "%d user"
+msgid_plural "%d users"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-health.php:379
+msgid "Sitemap settings provided by the Sitemap Control plugin."
+msgstr ""
 
 #: includes/iworks/wp-sitemap-control/class-iworks-wp-sitemap-control-taxonomies.php:236
 msgid "You are not allowed to edit this term."

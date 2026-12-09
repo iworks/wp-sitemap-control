@@ -27,7 +27,9 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	 * @since 1.3.2
 	 */
 	public function __construct() {
+		parent::__construct();
 		add_filter( 'iworks/wp-sitemap-control/options', array( $this, 'filter_options' ) );
+		add_filter( 'debug_information', array( $this, 'debug_information' ) );
 	}
 
 	/**
@@ -180,5 +182,247 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 			return '<span style="color:#dba617;">⚠</span> ' . $message;
 		}
 		return '<span style="color:green;">✔</span> ' . esc_html__( 'Exactly one Sitemap line found in robots.txt.', 'wp-sitemap-control' );
+	}
+
+	/**
+	 * Add a sitemap summary section to the Site Health "Info" tab.
+	 *
+	 * Reports the effective sitemap.xml configuration (URL, providers,
+	 * robots.txt line, IndexNow) and detected third-party generators so
+	 * support threads can be debugged from a paste of the Info tab.
+	 *
+	 * @since 1.3.2
+	 *
+	 * @param array $info Site Health debug information sections.
+	 * @return array Info sections with the sitemap section appended.
+	 */
+	public function debug_information( $info ) {
+		$this->check_option_object();
+
+		/**
+		 * Site Health renders raw values; booleans would show up as
+		 * "1" / empty string, so present them as translated Yes / No.
+		 *
+		 * @since 1.3.2
+		 */
+		$yes = __( 'Yes', 'wp-sitemap-control' );
+		$no  = __( 'No', 'wp-sitemap-control' );
+
+		$fields = array(
+			'sitemap-url' => array(
+				'label' => __( 'Sitemap URL', 'wp-sitemap-control' ),
+				'value' => home_url( '/wp-sitemap.xml' ),
+			),
+			'core-enabled' => array(
+				'label' => __( 'WordPress sitemaps enabled', 'wp-sitemap-control' ),
+				'value' => $this->core_sitemaps_enabled() ? $yes : $no,
+			),
+			'robots-sitemap' => array(
+				'label' => __( 'Sitemap line in robots.txt', 'wp-sitemap-control' ),
+				'value' => (bool) $this->options->get_option( 'robots_txt_sitemap' ) ? $yes : $no,
+			),
+			'lastmod' => array(
+				'label' => __( 'Include last modification date', 'wp-sitemap-control' ),
+				'value' => (bool) $this->options->get_option( 'lastmod' ) ? $yes : $no,
+			),
+			'users' => array(
+				'label' => __( 'Users sitemap', 'wp-sitemap-control' ),
+				'value' => (bool) $this->options->get_option( 'users' ) ? $yes : $no,
+			),
+			'indexnow' => array(
+				'label' => __( 'IndexNow enabled', 'wp-sitemap-control' ),
+				'value' => (bool) $this->options->get_option( 'indexnow' ) ? $yes : $no,
+			),
+			'respect-noindex-ssi' => array(
+				'label' => __( 'Respect noindex (Simple SEO Improvements)', 'wp-sitemap-control' ),
+				'value' => ( (bool) $this->options->get_option( 'respect_noindex_ssi' ) && defined( 'SSI_VERSION' ) ) ? $yes : $no,
+			),
+			'other-generators' => array(
+				'label' => __( 'Other detected sitemap plugins', 'wp-sitemap-control' ),
+				'value' => $this->get_detected_generators(),
+			),
+		);
+		if ( empty( $fields['other-generators']['value'] ) ) {
+			$fields['other-generators']['value'] = __( 'None', 'wp-sitemap-control' );
+		} else {
+			$fields['other-generators']['value'] = implode( ', ', $fields['other-generators']['value'] );
+		}
+
+		/**
+		 * Per-entry include/exclude decisions (list-table row actions,
+		 * bulk and quick edit), shown as counts.
+		 *
+		 * @since 1.3.2
+		 */
+		$fields['included-entries'] = array(
+			'label' => __( 'Entries explicitly included', 'wp-sitemap-control' ),
+			'value' => $this->count_meta_flag( 'include' ),
+		);
+		$fields['excluded-entries'] = array(
+			'label' => __( 'Entries excluded', 'wp-sitemap-control' ),
+			'value' => $this->count_meta_flag( 'exclude' ),
+		);
+
+		/**
+		 * Post types and taxonomies included in the sitemap, mirroring
+		 * the provider-side filters (post_types() / taxonomies()): core
+		 * defaults plus/minus the post_type_{slug} / taxonomy_{slug}
+		 * option toggles. Defaults removed by a toggle are reported as
+		 * the excluded list.
+		 */
+		$included_types = array();
+		$excluded_types = array();
+		$elements       = get_post_types( array( 'public' => true ), 'objects' );
+		/**
+		 * Mirror core's provider defaults: attachments start out of the
+		 * sitemap (the post_type_attachment option loop below re-adds
+		 * them when enabled), and types hiding themselves from
+		 * sitemaps stay out.
+		 *
+		 * @since 1.3.2
+		 */
+		foreach ( $elements as $slug => $object ) {
+			if ( 'attachment' === $slug ) {
+				unset( $elements[ $slug ] );
+			}
+			if ( isset( $object->show_in_sitemaps ) && ! $object->show_in_sitemaps ) {
+				unset( $elements[ $slug ] );
+			}
+		}
+		foreach ( $this->options->get_all_options() as $name => $value ) {
+			if ( preg_match( '/^post_type_(.+)$/', $name, $matches ) ) {
+				$slug = $matches[1];
+				if ( $value ) {
+					if ( ! isset( $elements[ $slug ] ) ) {
+						$elements[ $slug ] = get_post_type_object( $slug );
+					}
+				} elseif ( isset( $elements[ $slug ] ) ) {
+					$excluded_types[] = isset( $elements[ $slug ]->labels->singular_name ) ? $elements[ $slug ]->labels->singular_name : $slug;
+					unset( $elements[ $slug ] );
+				}
+			}
+		}
+		foreach ( $elements as $slug => $object ) {
+			$included_types[] = isset( $object->labels->singular_name ) ? $object->labels->singular_name : $slug;
+		}
+		$fields['included-post-types'] = array(
+			'label' => __( 'Included post types', 'wp-sitemap-control' ),
+			'value' => empty( $included_types ) ? __( 'None', 'wp-sitemap-control' ) : implode( ', ', $included_types ),
+		);
+		$fields['excluded-post-types'] = array(
+			'label' => __( 'Excluded post types', 'wp-sitemap-control' ),
+			'value' => empty( $excluded_types ) ? __( 'None', 'wp-sitemap-control' ) : implode( ', ', $excluded_types ),
+		);
+		/**
+		 * Media (attachments) sitemap state.
+		 *
+		 * @since 1.3.2
+		 */
+		$fields['media'] = array(
+			'label' => __( 'Media sitemap', 'wp-sitemap-control' ),
+			'value' => (bool) $this->options->get_option( 'post_type_attachment' ) ? $yes : $no,
+		);
+
+		$included_taxonomies = array();
+		$excluded_taxonomies = array();
+		$elements            = get_taxonomies( array( 'public' => true ), 'objects' );
+		foreach ( $this->options->get_all_options() as $name => $value ) {
+			if ( preg_match( '/^taxonomy_(.+)$/', $name, $matches ) ) {
+				$slug = $matches[1];
+				if ( $value ) {
+					if ( ! isset( $elements[ $slug ] ) ) {
+						$elements[ $slug ] = get_taxonomy( $slug );
+					}
+				} elseif ( isset( $elements[ $slug ] ) ) {
+					$excluded_taxonomies[] = isset( $elements[ $slug ]->labels->singular_name ) ? $elements[ $slug ]->labels->singular_name : $slug;
+					unset( $elements[ $slug ] );
+				}
+			}
+		}
+		foreach ( $elements as $slug => $object ) {
+			$included_taxonomies[] = isset( $object->labels->singular_name ) ? $object->labels->singular_name : $slug;
+		}
+		$fields['included-taxonomies'] = array(
+			'label' => __( 'Included taxonomies', 'wp-sitemap-control' ),
+			'value' => empty( $included_taxonomies ) ? __( 'None', 'wp-sitemap-control' ) : implode( ', ', $included_taxonomies ),
+		);
+		$fields['excluded-taxonomies'] = array(
+			'label' => __( 'Excluded taxonomies', 'wp-sitemap-control' ),
+			'value' => empty( $excluded_taxonomies ) ? __( 'None', 'wp-sitemap-control' ) : implode( ', ', $excluded_taxonomies ),
+		);
+		/**
+		 * User information: the users sitemap toggle plus the number of
+		 * authors (users with published posts) the users provider lists.
+		 *
+		 * @since 1.3.2
+		 */
+		$authors = new WP_User_Query(
+			array(
+				'has_published_posts' => true,
+				'fields'              => 'ID',
+				'number'              => -1,
+			)
+		);
+		$fields['users-information'] = array(
+			'label' => __( 'Users (authors) in sitemap', 'wp-sitemap-control' ),
+			'value' => (bool) $this->options->get_option( 'users' )
+				? sprintf(
+					/* translators: %d: number of users. */
+					_n( '%d user', '%d users', count( $authors->get_results() ), 'wp-sitemap-control' ),
+					count( $authors->get_results() )
+				)
+				: $no,
+		);
+
+		$info['sitemap-control'] = array(
+			'label'       => __( 'Sitemap Control', 'wp-sitemap-control' ),
+			'description' => __( 'Sitemap settings provided by the Sitemap Control plugin.', 'wp-sitemap-control' ),
+			'fields'      => $fields,
+			'show_count'  => false,
+		);
+		return $info;
+	}
+
+	/**
+	 * Are WordPress core sitemaps enabled?
+	 *
+	 * @since 1.3.2
+	 *
+	 * @return bool True when the core sitemap server reports enabled.
+	 */
+	private function core_sitemaps_enabled() {
+		$server = wp_sitemaps_get_server();
+		return (bool) ( $server && $server->sitemaps_enabled() );
+	}
+
+	/**
+	 * Count entries carrying the given include/exclude meta flag.
+	 *
+	 * Reads the same per-entry meta the list-table actions write, so
+	 * the Site Health report reflects exactly what is stored.
+	 *
+	 * @since 1.3.2
+	 *
+	 * @param string $flag 'include' or 'exclude'.
+	 * @return string Entry count as a string, or "0".
+	 */
+	private function count_meta_flag( $flag ) {
+		if ( ! in_array( $flag, array( 'include', 'exclude' ), true ) ) {
+			return '0';
+		}
+		$meta_name = $this->get_meta_name( $this->options->get_option_name( 'include' ) );
+		$query     = new WP_Query(
+			array(
+				'fields'      => 'ids',
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- exact-match lookup on the plugin's own meta, admin-only report.
+				'meta_key'    => $meta_name,
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- exact match on the allowlisted flag literal.
+				'meta_value'  => $flag,
+				'nopaging'    => true,
+				'post_status' => 'any',
+				'post_type'   => 'any',
+			)
+		);
+		return (string) count( isset( $query->posts ) ? (array) $query->posts : array() );
 	}
 }
