@@ -70,6 +70,15 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 		 * @return array Modified query args.
 		 */
 		public function filter_wp_sitemaps_taxonomies_query_args( $args, $taxonomy ) {
+			/**
+			 * Core defaults to hide_empty = true, so terms without
+			 * published posts never reach the sitemap. The option makes
+			 * that explicit and allows turning it off (for example to
+			 * get fresh, still-empty archives indexed).
+			 *
+			 * @since 1.3.2
+			 */
+			$args['hide_empty'] = $this->should_exclude_empty_terms();
 			$term_query_args = array(
 				'taxonomy'   => $taxonomy,
 				'fields'     => 'ids',
@@ -90,6 +99,18 @@ if ( ! class_exists( 'iworks_wp_sitemap_control_taxonomies' ) ) {
 			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- bounded ID list from the term meta lookup; required to exclude terms from the sitemap.
 			$args['exclude'] = $exclude_ids;
 			return $args;
+		}
+
+		/**
+		 * Should terms without published posts be excluded?
+		 *
+		 * @since 1.3.2
+		 *
+		 * @return bool True when the exclude_empty_terms option is on.
+		 */
+		private function should_exclude_empty_terms() {
+			$this->check_option_object();
+			return (bool) $this->options->get_option( 'exclude_empty_terms' );
 		}
 
 		/**

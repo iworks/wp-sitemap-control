@@ -111,14 +111,14 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	private function get_generators_report() {
 		$found = $this->get_detected_generators();
 		if ( empty( $found ) ) {
-			return '<span style="color:green;">✔</span> ' . esc_html__( 'No conflicting sitemap plugins detected.', 'wp-sitemap-control' );
+			return '<span style="color:green;">✓</span> ' . esc_html__( 'No conflicting sitemap plugins detected.', 'wp-sitemap-control' );
 		}
 		$message = sprintf(
 			/* translators: %s: comma-separated plugin names. */
 			__( 'Detected: %s. They may also generate sitemaps and add their own Sitemap lines to robots.txt — keep only one sitemap source active.', 'wp-sitemap-control' ),
 			esc_html( implode( ', ', $found ) )
 		);
-		return '<span style="color:#d63638;">⚠</span> ' . $message;
+		return '<span style="color:#d63638;">!</span> ' . $message;
 	}
 
 	/**
@@ -131,9 +131,9 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 	private function get_core_sitemaps_report() {
 		$server = wp_sitemaps_get_server();
 		if ( ! $server || ! $server->sitemaps_enabled() ) {
-			return '<span style="color:#d63638;">⚠</span> ' . esc_html__( 'WordPress core sitemaps are disabled (for example by another plugin or a theme using the wp_sitemaps_enabled filter). This plugin has nothing to configure without them.', 'wp-sitemap-control' );
+			return '<span style="color:#d63638;">!</span> ' . esc_html__( 'WordPress core sitemaps are disabled (for example by another plugin or a theme using the wp_sitemaps_enabled filter). This plugin has nothing to configure without them.', 'wp-sitemap-control' );
 		}
-		return '<span style="color:green;">✔</span> ' . esc_html__( 'WordPress core sitemaps are enabled.', 'wp-sitemap-control' );
+		return '<span style="color:green;">✓</span> ' . esc_html__( 'WordPress core sitemaps are enabled.', 'wp-sitemap-control' );
 	}
 
 	/**
@@ -159,14 +159,14 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 		 */
 		static $probing = false;
 		if ( $probing ) {
-			return '<span style="color:green;">✔</span> ' . esc_html__( 'Evaluated during the current page load.', 'wp-sitemap-control' );
+			return '<span style="color:green;">✓</span> ' . esc_html__( 'Evaluated during the current page load.', 'wp-sitemap-control' );
 		}
 		$probing = true;
 		$robots  = (string) apply_filters( 'robots_txt', '', true );
 		$probing = false;
 		$count  = preg_match_all( '/^sitemap:/im', $robots );
 		if ( ! $count ) {
-			return '<span style="color:#dba617;">⚠</span> ' . esc_html__( 'No Sitemap line found in robots.txt. Enable the "Add a Sitemap line to robots.txt" option so search engines can discover the sitemap by themselves.', 'wp-sitemap-control' );
+			return '<span style="color:#dba617;">!</span> ' . esc_html__( 'No Sitemap line found in robots.txt. Enable the "Add a Sitemap line to robots.txt" option so search engines can discover the sitemap by themselves.', 'wp-sitemap-control' );
 		}
 		if ( $count > 1 ) {
 			$message = sprintf(
@@ -179,9 +179,9 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 				),
 				$count
 			);
-			return '<span style="color:#dba617;">⚠</span> ' . $message;
+			return '<span style="color:#dba617;">!</span> ' . $message;
 		}
-		return '<span style="color:green;">✔</span> ' . esc_html__( 'Exactly one Sitemap line found in robots.txt.', 'wp-sitemap-control' );
+		return '<span style="color:green;">✓</span> ' . esc_html__( 'Exactly one Sitemap line found in robots.txt.', 'wp-sitemap-control' );
 	}
 
 	/**
@@ -358,6 +358,15 @@ class iworks_wp_sitemap_control_health extends iworks_wp_sitemap_control_base {
 		$fields['excluded-taxonomies'] = array(
 			'label' => __( 'Excluded taxonomies', 'wp-sitemap-control' ),
 			'value' => empty( $excluded_taxonomies ) ? __( 'None', 'wp-sitemap-control' ) : implode( ', ', $excluded_taxonomies ),
+		);
+		/**
+		 * Terms without published posts in the sitemap.
+		 *
+		 * @since 1.3.2
+		 */
+		$fields['empty-terms'] = array(
+			'label' => __( 'Terms without published posts excluded', 'wp-sitemap-control' ),
+			'value' => (bool) $this->options->get_option( 'exclude_empty_terms' ) ? $yes : $no,
 		);
 		/**
 		 * User information: the users sitemap toggle plus the number of

@@ -202,6 +202,20 @@ function sitemap_control_options() {
 		'description'       => __( 'Exclude password protected entries from the sitemap.', 'wp-sitemap-control' ),
 	);
 	/**
+	 * Empty terms
+	 *
+	 * @since 1.3.2
+	 */
+	$options['index']['options'][] = array(
+		'name'              => 'exclude_empty_terms',
+		'type'              => 'checkbox',
+		'th'                => __( 'Exclude terms without published posts', 'wp-sitemap-control' ),
+		'default'           => 1,
+		'sanitize_callback' => 'absint',
+		'classes'           => array( 'switch-button' ),
+		'description'       => __( 'Terms without published posts are not added to the sitemap (WordPress default). Disable to include them, for example to get fresh, still-empty archives indexed.', 'wp-sitemap-control' ),
+	);
+	/**
 	 * Search engines
 	 *
 	 * @since 1.2.4

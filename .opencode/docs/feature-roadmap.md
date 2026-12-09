@@ -27,9 +27,9 @@
 
 | Feature | Who has it | Notes / approach |
 |---|---|---|
-| ~~Sitemap health / conflict check~~ — ✅ **shipped in 1.3.2** | GSG ("deactivate other generators"), XML Sitemaps Manager | Health section on the settings page: probes known generators (Yoast, Rank Math, AIOSEO, SEOPress, GSG, Slim SEO, JetPack), verifies core sitemaps are enabled, counts robots.txt Sitemap lines |
-| Exclude password-protected posts | GSG (option), SmartCrawl | Add an option adding `post_password_required` filtering to the cached exclusion lookup — fits the existing `get_excluded_post_ids()` path |
-| Exclude terms without published posts (empty term archives) | GSG fixes around empty categories | Option + provider/term filter; complements existing per-term exclusion |
+| ~~Sitemap health / conflict check~~ — ✓ **shipped in 1.3.2** | GSG ("deactivate other generators"), XML Sitemaps Manager | Health section on the settings page: probes known generators (Yoast, Rank Math, AIOSEO, SEOPress, GSG, Slim SEO, JetPack), verifies core sitemaps are enabled, counts robots.txt Sitemap lines |
+| ~~Exclude password-protected posts~~ — ✓ **shipped in 1.3.2** | GSG (option), SmartCrawl | "Exclude password protected" option (on by default) folded into the cached `get_excluded_post_ids()` lookup via a direct `wp_posts.post_password` query; live counter in the Site Health Info section; runtime tests in `tests/password-protected.test.ts` |
+| ~~Exclude terms without published posts (empty term archives)~~ — ✓ **shipped in 1.3.2** | GSG fixes around empty categories | "Exclude terms without published posts" option (on by default, = core default, made explicit); disabling it keeps empty terms in the sitemap; state in the Site Health Info section. Note: the original roadmap idea was already core behavior (hide_empty=true) — the plugin adds the control |
 | WP-CLI commands (`wp sitemap-control flush-cache`, `exclude <id>`, `include <id>`, `status`) | SEOPress (WP-CLI), GSG (rebuild) | Wraps existing cached lookup + meta writes; wp-cli-security skill rules apply |
 
 ## OK
@@ -67,8 +67,8 @@
 
 ## Suggested order
 
-1. **Conflict check + health panel** (must, small) — support-load killer.
-2. **Password-protected exclusion + empty-term exclusion** (must, small) — both fold into the cached lookup.
+1. **Conflict check + health panel** (must, small) — ✓ shipped in 1.3.2.
+2. **Password-protected exclusion** (must, small) — ✓ shipped in 1.3.2. **Empty-term exclusion** (must, small) — ✓ shipped in 1.3.2 (as an explicit option; core already excludes by default).
 3. **WP-CLI** (must, small).
 4. **XSL stylesheet + IndexNow log** (ok, small-medium, user-visible).
 5. **Custom URLs** (ok, medium; needs its own security pass).
